@@ -15,7 +15,7 @@
 .ps-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 22px;border:0;border-radius:14px;background:linear-gradient(110deg,#087f80,#4a4660);color:#fff;font-weight:800;font-size:16px;cursor:pointer;transition:transform .2s,filter .2s}
 .ps-btn svg{width:19px;height:19px}
 .ps-btn:disabled{opacity:.45;cursor:not-allowed}
-.ps-btn:focus-visible,.ps-choice:focus-visible{outline:3px solid #2ee6d6;outline-offset:3px}
+.ps-btn:focus-visible,.ps-choice:focus-visible{outline:3px solid #7aaaa1;outline-offset:3px}
 @media (hover:hover){.ps-btn:hover:not(:disabled){filter:brightness(1.1);transform:translateY(-1px)}}
 .ps-ghost{background:#fff;color:#4a4660;border:1px solid #cfe0e6}
 .ps-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}

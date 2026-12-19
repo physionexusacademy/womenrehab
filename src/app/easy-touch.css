@@ -96,9 +96,9 @@ body .lgx-fine, body .gm-fine, body .rvx-fine, body .hdc-kicker, body .hbk-kicke
 @media (max-width: 1000px) {
   .nx-foot-acc { border-top: 1px solid var(--nx-line, rgba(150, 190, 255, .16)); }
   .nx-foot-acc-btn { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 56px; padding: 10px 2px; text-align: left; background: transparent; border: 0; color: inherit; cursor: pointer; font: inherit; }
-  .nx-foot-acc-btn:focus-visible { outline: 3px solid #3cc8ff; outline-offset: 2px; border-radius: 8px; }
+  .nx-foot-acc-btn:focus-visible { outline: 3px solid #9cc3bb; outline-offset: 2px; border-radius: 8px; }
   .nx-foot-acc-tag { display: block; margin-top: 2px; font-size: 12px; color: var(--nx-dim, #7690ad); }
-  .nx-foot-acc-chev { flex: none; color: var(--nx-aqua, #2ee6d6); transition: transform .3s; }
+  .nx-foot-acc-chev { flex: none; color: var(--nx-aqua, #7aaaa1); transition: transform .3s; }
   .nx-foot-acc[data-open="true"] .nx-foot-acc-chev { transform: rotate(180deg); }
   .nx-foot-acc-body { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows .3s ease, visibility 0s .3s; }
   .nx-foot-acc[data-open="true"] .nx-foot-acc-body { grid-template-rows: 1fr; visibility: visible; transition: grid-template-rows .3s ease, visibility 0s; }

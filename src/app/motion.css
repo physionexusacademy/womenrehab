@@ -20,7 +20,7 @@
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  background: rgba(46, 230, 214, 0.5);
+  background: rgba(122, 170, 161, 0.5);
   animation: nx-live-ring 2.2s ease-out infinite;
   will-change: transform, opacity;
 }
@@ -33,7 +33,7 @@
 .nx-bar::after {
   right: auto;
   width: 45%;
-  background: linear-gradient(90deg, transparent, rgba(46, 230, 214, 0.9), rgba(143, 124, 255, 0.9), transparent);
+  background: linear-gradient(90deg, transparent, rgba(122, 170, 161, 0.9), rgba(143, 124, 255, 0.9), transparent);
   background-size: 100% 100%;
   animation: nx-beam-slide 9s linear infinite;
   will-change: transform;
@@ -174,15 +174,15 @@ button.nx-glass:active,
   inset: -1px;
   z-index: 1;
   pointer-events: none;
-  background: linear-gradient(115deg, transparent 36%, rgba(46, 230, 214, 0.2) 47%, rgba(143, 124, 255, 0.16) 53%, transparent 64%);
+  background: linear-gradient(115deg, transparent 36%, rgba(122, 170, 161, 0.2) 47%, rgba(143, 124, 255, 0.16) 53%, transparent 64%);
   transform: translateX(-135%);
   transition: transform 0.85s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 @media (hover: hover) and (pointer: fine) {
   .nx-holo:hover {
     transform: translateY(-3px);
-    border-color: rgba(46, 230, 214, 0.55);
-    box-shadow: 0 30px 70px -42px rgba(14, 165, 200, 0.6), 0 0 0 1px rgba(46, 230, 214, 0.3);
+    border-color: rgba(122, 170, 161, 0.55);
+    box-shadow: 0 30px 70px -42px rgba(14, 165, 200, 0.6), 0 0 0 1px rgba(122, 170, 161, 0.3);
   }
   .nx-holo:hover::after {
     transform: translateX(135%);
@@ -222,14 +222,14 @@ button.nx-glass:active,
   width: 8px;
   height: 8px;
   border-radius: 999px;
-  background: #2ee6d6;
+  background: #7aaaa1;
 }
 .nx-ping::after {
   content: "";
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  background: rgba(46, 230, 214, 0.6);
+  background: rgba(122, 170, 161, 0.6);
   animation: nx-live-ring 2.2s ease-out infinite;
 }
 

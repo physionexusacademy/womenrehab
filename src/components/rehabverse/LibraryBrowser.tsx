@@ -60,6 +60,7 @@ export function LibraryBrowser({ initialId, initialRegion }: { initialId?: strin
           ))}
         </div>
         {WOMEN_COLLECTIONS.find((c) => c.id === collection) ? <p className="rounded-xl bg-pink-50 px-3 py-2 text-[13.5px] leading-6 text-slate-700">{t(WOMEN_COLLECTIONS.find((c) => c.id === collection)!.blurb)}</p> : null}
+        {WOMEN_COLLECTIONS.find((c) => c.id === collection)?.caution ? <p role="note" className="rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-[13px] leading-6 text-amber-950">{t(WOMEN_COLLECTIONS.find((c) => c.id === collection)!.caution!)}</p> : null}
       </div>
       <div className={collection === "other" ? "flex flex-wrap items-center justify-between gap-3" : "hidden"}>
         <div className="flex flex-wrap gap-1.5" role="group" aria-label="Body region">
@@ -91,7 +92,7 @@ export function LibraryBrowser({ initialId, initialRegion }: { initialId?: strin
             <button key={p} type="button" onClick={() => setPosition(position === p ? null : p)} aria-pressed={position === p} className={"rv-pill " + (position === p ? "rv-pill-on" : "")}>{t(POSITION_LABEL[p])}</button>
           ))}
           <button type="button" onClick={() => setHomeOnly(!homeOnly)} aria-pressed={homeOnly} className={"rv-pill " + (homeOnly ? "rv-pill-on" : "")}>{lang === "ru" ? "Ghar ki cheezon se (koi khaas saman nahi)" : "No special equipment"}</button>
-          <button type="button" onClick={() => setMck(!mck)} aria-pressed={mck} className={"rv-pill " + (mck ? "rv-pill-on" : "")}>McKenzie ({MCKENZIE_IDS.length})</button>
+          
           {goal || position || homeOnly || mck || region !== "all" || query ? (
             <button type="button" onClick={() => { setGoal(null); setPosition(null); setHomeOnly(false); setMck(false); setRegion("all"); setQuery(""); setCollection("women"); }} className="ml-1 text-xs font-bold text-teal-700 underline">{lang === "ru" ? "Sab filters hatayein" : "Clear all"}</button>
           ) : null}

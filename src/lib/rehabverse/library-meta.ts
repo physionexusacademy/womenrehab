@@ -40,15 +40,18 @@ export function needsKit(e: ExerciseDef): boolean {
 
 /** Who the exercise is for, read from its indications and summary. */
 export const GOALS: { id: string; label: Bi; re: RegExp }[] = [
-  { id: "surgery", label: { en: "After surgery", ru: "Surgery ke baad" }, re: /surgery|surgical|operation|replacement|reconstruction|post-?op|arthroplasty|repair/i },
+  { id: "surgery", label: { en: "After surgery", ru: "Surgery ke baad" }, re: /surgery|surgical|operation|hysterectomy|caesarean|cesarean|abdominal|post-?op|arthroplasty|mastectomy|lymph node/i },
+  { id: "pelvic", label: { en: "Pelvic floor and bladder", ru: "Pelvic floor aur peshab ka control" }, re: /pelvic floor|pelvic pain|incontinence|bladder|prolapse|urgency|continence|leak/i },
+  { id: "pregnancy", label: { en: "Pregnancy", ru: "Hamal" }, re: /pregnan|antenatal/i },
+  { id: "postnatal", label: { en: "After delivery", ru: "Delivery ke baad" }, re: /postnatal|postpartum|childbirth|delivery|diastasis|abdominal separation/i },
+  { id: "bones", label: { en: "Menopause and bones", ru: "Menopause aur haddiyan" }, re: /menopause|bone|osteopor|fracture|muscle and bone/i },
+  { id: "bowel", label: { en: "Bowel habits", ru: "Pakhane ki aadat" }, re: /constipation|bowel|toilet|straining/i },
+  { id: "pain", label: { en: "Pelvic and back pain", ru: "Pelvic aur kamar ka dard" }, re: /pelvic pain|pelvic girdle|low back|back pain|tight hips/i },
+  { id: "arm", label: { en: "Arm and breast surgery care", ru: "Bazu aur breast surgery ke baad" }, re: /lymph|breast|arm swelling|axillary/i },
+  { id: "hands", label: { en: "Hands and wrists", ru: "Haath aur kalai" }, re: /carpal|tunnel|wrist|hand/i },
   { id: "arthritis", label: { en: "Arthritis and stiffness", ru: "Arthritis aur akdan" }, re: /arthritis|osteoarthritis|stiff|frozen|capsulitis/i },
-  { id: "sport", label: { en: "Sports and strains", ru: "Khel aur moch" }, re: /sprain|strain|tendin|athlet|sport|return to (play|run)/i },
-  { id: "nerve", label: { en: "Nerve pain", ru: "Nas ka dard" }, re: /sciatica|radicul|nerve|neural|tunnel/i },
-  { id: "posture", label: { en: "Desk work and posture", ru: "Desk ka kaam aur posture" }, re: /posture|desk|sitting|computer|forward head|screen/i },
   { id: "balance", label: { en: "Balance and falls", ru: "Balance aur girna" }, re: /balance|fall|stability|proprioce|unsteady|older adult/i },
-  { id: "breathing", label: { en: "Breathing", ru: "Saans" }, re: /breathless|COPD|asthma|pulmonary|chest expansion|breathing pattern/i },
-  { id: "pelvic", label: { en: "Pelvic floor and bladder", ru: "Pelvic floor aur peshab ka control" }, re: /pelvic floor|incontinence|bladder|postnatal|childbirth|prostate/i },
-  { id: "neuro", label: { en: "Stroke and Parkinson's", ru: "Falij (stroke) aur Parkinson's" }, re: /stroke|parkinson|neurolog|multiple sclerosis/i },
+  { id: "breathing", label: { en: "Breathing and relaxing", ru: "Saans aur sukoon" }, re: /breathless|breathing|relax|chest expansion/i },
 ];
 
 export function goalsOf(e: ExerciseDef): string[] {

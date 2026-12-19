@@ -8,5 +8,6 @@ export const FORMCHECK_EXERCISE_IDS: readonly string[] = [
   "standing-side-bend", "prone-on-elbows", "open-book", "seated-thoracic-rotation", "thoracic-extension-chair", "cat-camel", "quadruped-thoracic-rotation", "prone-thoracic-extension",
   "prone-press-up", "double-knees-to-chest", "standing-extension", "standing-flexion",
   "pelvic-floor-bridge",
+  "happy-baby", "heel-slide", "seated-marching", "sit-to-stand", "exhale-on-effort-sit-to-stand", "mini-squat", "deep-squat-hold", "arm-pumps-raised",
 ];
 export const hasFormCheck = (exerciseId: string) => FORMCHECK_EXERCISE_IDS.includes(exerciseId);

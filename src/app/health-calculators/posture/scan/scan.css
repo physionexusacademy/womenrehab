@@ -22,13 +22,13 @@
 .sv{display:grid;gap:10px}
 .sv-host{position:relative;width:100%;height:clamp(360px,62vh,520px);touch-action:pan-y;cursor:grab;border-radius:14px;outline-offset:2px}
 .sv-host:active{cursor:grabbing}
-.sv-host:focus-visible{outline:3px solid #2ee6d6}
+.sv-host:focus-visible{outline:3px solid #7aaaa1}
 .sv-canvas{display:block;width:100%;height:100%}
 .sv-load{height:clamp(360px,62vh,520px)}
 .sv-bar{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
 .sv-bar button{min-height:44px;padding:0 16px;border-radius:12px;border:1px solid #2c5a78;background:#0f2e4d;color:#dff5ee;font-weight:800;cursor:pointer}
-.sv-bar button[aria-pressed="true"]{background:#087f80;border-color:#2ee6d6}
-.sv-bar button:focus-visible{outline:3px solid #2ee6d6;outline-offset:2px}
+.sv-bar button[aria-pressed="true"]{background:#087f80;border-color:#7aaaa1}
+.sv-bar button:focus-visible{outline:3px solid #7aaaa1;outline-offset:2px}
 .sv-fail{padding:18px;border-radius:14px;background:#fff6e8;color:#7a4a0c;font-weight:700}
 .sc-legend{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;list-style:none;margin:6px 0;padding:0;font-size:13px;font-weight:700}
 .sc-legend i{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:-2px;margin-right:6px;background:#e8e0cc}
@@ -73,16 +73,16 @@
 .sc-glance{margin:14px 0 4px;padding:14px 16px;border-radius:14px;border:1px solid #2c5a78;background:linear-gradient(160deg,#0f2e4d,#0b2036)}
 .sc-glance strong{display:block;margin-bottom:6px;font-size:1rem;color:#9ff3e6}
 .sc-glance ul{margin:0;padding-left:18px;display:grid;gap:4px;color:#dff0f5;line-height:1.5}
-.sc-dir{margin:4px 0 0;font-weight:800;color:#2ee6d6}
+.sc-dir{margin:4px 0 0;font-weight:800;color:#7aaaa1}
 .sc-pdf{margin:22px 0 6px;padding:16px;border-radius:16px;border:1px solid #2c5a78;background:#0b2036}
 .sc-pdf h3{display:flex;align-items:center;gap:8px;margin:0 0 6px}
-.sc-pdf h3 svg{width:20px;height:20px;color:#2ee6d6}
+.sc-pdf h3 svg{width:20px;height:20px;color:#7aaaa1}
 .sc-pdf-fields{display:grid;gap:12px;margin:12px 0}
 .sc-pdf-fields label{display:grid;gap:6px;font-weight:700;color:#dff0f5}
 .sc-pdf-fields input[type=text],.sc-pdf-fields select{min-height:44px;padding:0 12px;border-radius:12px;border:1px solid #2c5a78;background:#0f2e4d;color:#eaf6ff;font:inherit}
-.sc-pdf-fields input:focus-visible,.sc-pdf-fields select:focus-visible{outline:3px solid #2ee6d6;outline-offset:2px}
+.sc-pdf-fields input:focus-visible,.sc-pdf-fields select:focus-visible{outline:3px solid #7aaaa1;outline-offset:2px}
 .sc-pdf-check{grid-template-columns:auto 1fr;align-items:start;gap:10px!important}
-.sc-pdf-check input{width:22px;height:22px;margin-top:2px;accent-color:#2ee6d6}
+.sc-pdf-check input{width:22px;height:22px;margin-top:2px;accent-color:#7aaaa1}
 .sc-pdf-check small{display:block;margin-top:2px;font-weight:400;color:#a9bfd6}
 @media print{.sc-pdf{display:none}}
 

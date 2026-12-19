@@ -83,12 +83,12 @@ function snapshot(video: HTMLVideoElement, lm: Landmark[] | null, view: ScanView
       const P = (i: number) => ({ x: lm[i].x * w, y: lm[i].y * h, ok: lm[i].v > 0.5 });
       const line = (a: number, b: number, color: string) => { const p = P(a), q = P(b); if (!p.ok || !q.ok) return; g.strokeStyle = color; g.lineWidth = 3; g.beginPath(); g.moveTo(p.x, p.y); g.lineTo(q.x, q.y); g.stroke(); };
       if (view === "front" || view === "back") {
-        line(11, 12, "#2ee6d6"); line(23, 24, "#ffd166"); if (view === "front") line(7, 8, "#ff8fab");
+        line(11, 12, "#7aaaa1"); line(23, 24, "#ffd166"); if (view === "front") line(7, 8, "#ff8fab");
         for (const i of [11, 12, 23, 24]) { const p = P(i); if (p.ok) { g.fillStyle = "#fff"; g.beginPath(); g.arc(p.x, p.y, 4, 0, 7); g.fill(); } }
       } else {
         const side = lm[11].v + lm[23].v + lm[25].v + lm[27].v >= lm[12].v + lm[24].v + lm[26].v + lm[28].v ? 0 : 1;
         const chain = side === 0 ? [7, 11, 23, 25, 27] : [8, 12, 24, 26, 28];
-        for (let k = 0; k < chain.length - 1; k++) line(chain[k], chain[k + 1], "#2ee6d6");
+        for (let k = 0; k < chain.length - 1; k++) line(chain[k], chain[k + 1], "#7aaaa1");
         for (const i of chain) { const p = P(i); if (p.ok) { g.fillStyle = "#fff"; g.beginPath(); g.arc(p.x, p.y, 4, 0, 7); g.fill(); } }
       }
     }
@@ -153,7 +153,7 @@ export default function ScanScreen() {
     g.strokeStyle = "rgba(255,255,255,0.35)"; g.lineWidth = 2; g.setLineDash([10, 10]);
     g.beginPath(); g.moveTo(w / 2, 0); g.lineTo(w / 2, h); g.stroke(); g.setLineDash([]);
     if (!landmarks) return;
-    g.fillStyle = "#2ee6d6";
+    g.fillStyle = "#7aaaa1";
     for (const i of [7, 8, 11, 12, 15, 16, 19, 20, 23, 24, 25, 26, 27, 28]) { const p = landmarks[i]; if (p && p.v > 0.5) { g.beginPath(); g.arc(p.x * w, p.y * h, 7, 0, Math.PI * 2); g.fill(); } }
   };
 

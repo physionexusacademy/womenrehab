@@ -9,7 +9,7 @@ import type { Bi, Metric } from "./types.ts";
  * Every number in a spec is PROVISIONAL: it is a starting value taken from the exercise's own demonstration. The validation study (docs/camera-form-check)
  * sets what the tool may show; until a movement type passes its pre-specified rules, patients see no angle for it, only counts, timers and position cues.
  */
-export type Region = "cervical" | "thoracic" | "lumbar";
+export type Region = "cervical" | "thoracic" | "lumbar" | "hip" | "knee" | "arm";
 /** A: the person sits or stands (angles can be offered once validated). B: lying, prone, side-lying or on all fours (counts, timers and position cues; an angle only if validated). */
 export type Tier = "A" | "B";
 export type Posture = "seated" | "standing" | "supine" | "prone" | "side-lying" | "quadruped";

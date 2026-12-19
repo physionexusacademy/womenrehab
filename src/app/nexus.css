@@ -13,15 +13,15 @@
   --nx-mute: #a9bfd6;
   --nx-dim: #7690ad;
   --nx-teal: #4d7e76;
-  --nx-aqua: #2ee6d6;
-  --nx-cyan: #3cc8ff;
+  --nx-aqua: #7aaaa1;
+  --nx-cyan: #9cc3bb;
   --nx-violet: #8f7cff;
   --nx-amber: #ffc65c;
   --nx-rose: #ff7aa2;
   --nx-line: rgba(150, 205, 255, 0.14);
   --nx-line-strong: rgba(150, 225, 255, 0.28);
   --nx-glass: linear-gradient(180deg, rgba(255, 255, 255, 0.085), rgba(255, 255, 255, 0.03));
-  --nx-grad: linear-gradient(110deg, #2ee6d6 0%, #3cc8ff 48%, #a08dff 100%);
+  --nx-grad: linear-gradient(110deg, #7aaaa1 0%, #9cc3bb 48%, #a08dff 100%);
   --nx-grad-btn: linear-gradient(110deg, #7aaaa1 0%, #1a9ee6 62%, #6f6cff 125%);
   --nx-shadow: 0 24px 70px -32px rgba(0, 0, 0, 0.75);
   --nx-header-h: 68px;
@@ -43,12 +43,12 @@ body {
   z-index: -1;
   pointer-events: none;
   background:
-    radial-gradient(640px 280px at 12% 0%, rgba(46, 230, 214, 0.16), transparent 70%),
+    radial-gradient(640px 280px at 12% 0%, rgba(122, 170, 161, 0.16), transparent 70%),
     radial-gradient(560px 260px at 88% 0%, rgba(143, 124, 255, 0.13), transparent 70%),
     linear-gradient(180deg, rgba(220, 240, 255, 0.55), rgba(244, 248, 252, 0));
 }
 ::selection {
-  background: rgba(46, 230, 214, 0.35);
+  background: rgba(122, 170, 161, 0.35);
   color: #021b2b;
 }
 
@@ -60,7 +60,7 @@ h1, h2, h3 {
 a.rounded-2xl.border:hover,
 a.rounded-3xl.border:hover {
   border-color: rgba(1, 130, 139, 0.45);
-  box-shadow: 0 0 0 1px rgba(46, 230, 214, 0.25), 0 18px 40px -22px rgba(1, 90, 110, 0.45);
+  box-shadow: 0 0 0 1px rgba(122, 170, 161, 0.25), 0 18px 40px -22px rgba(1, 90, 110, 0.45);
 }
 
 /* ---------- night-sky surfaces ---------- */
@@ -70,9 +70,9 @@ a.rounded-3xl.border:hover {
   overflow: hidden;
   color: var(--nx-ink);
   background:
-    radial-gradient(1100px 560px at 12% -12%, rgba(46, 230, 214, 0.2), transparent 62%),
+    radial-gradient(1100px 560px at 12% -12%, rgba(122, 170, 161, 0.2), transparent 62%),
     radial-gradient(900px 520px at 92% -6%, rgba(143, 124, 255, 0.24), transparent 62%),
-    radial-gradient(900px 600px at 50% 125%, rgba(60, 200, 255, 0.14), transparent 62%),
+    radial-gradient(900px 600px at 50% 125%, rgba(156, 195, 187, 0.14), transparent 62%),
     linear-gradient(180deg, #051329 0%, #fbf8f6 100%);
 }
 .nx-sky h1, .nx-sky h2, .nx-sky h3, .nx-sky h4 {
@@ -133,13 +133,13 @@ a.rounded-3xl.border:hover {
   flex: none;
   border-radius: 999px;
   background: var(--nx-aqua);
-  box-shadow: 0 0 0 0 rgba(46, 230, 214, 0.6);
+  box-shadow: 0 0 0 0 rgba(122, 170, 161, 0.6);
   animation: nx-pulse 2.2s ease-out infinite;
 }
 @keyframes nx-pulse {
-  0% { box-shadow: 0 0 0 0 rgba(46, 230, 214, 0.55); }
-  70% { box-shadow: 0 0 0 9px rgba(46, 230, 214, 0); }
-  100% { box-shadow: 0 0 0 0 rgba(46, 230, 214, 0); }
+  0% { box-shadow: 0 0 0 0 rgba(122, 170, 161, 0.55); }
+  70% { box-shadow: 0 0 0 9px rgba(122, 170, 161, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(122, 170, 161, 0); }
 }
 .nx-title {
   font-family: var(--font-heading);
@@ -176,7 +176,7 @@ a.nx-glass:hover,
 button.nx-glass:hover {
   transform: translateY(-3px);
   border-color: var(--nx-line-strong);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 0 0 1px rgba(46, 230, 214, 0.18), 0 28px 60px -30px rgba(46, 230, 214, 0.45);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 0 0 1px rgba(122, 170, 161, 0.18), 0 28px 60px -30px rgba(122, 170, 161, 0.45);
 }
 .nx-icon-tile {
   display: inline-flex;
@@ -188,12 +188,12 @@ button.nx-glass:hover {
   border-radius: 14px;
   color: #04121f;
   background: var(--nx-grad);
-  box-shadow: 0 10px 26px -12px rgba(46, 230, 214, 0.8);
+  box-shadow: 0 10px 26px -12px rgba(122, 170, 161, 0.8);
 }
 .nx-icon-tile-ghost {
   color: var(--nx-aqua);
-  background: rgba(46, 230, 214, 0.1);
-  box-shadow: inset 0 0 0 1px rgba(46, 230, 214, 0.25);
+  background: rgba(122, 170, 161, 0.1);
+  box-shadow: inset 0 0 0 1px rgba(122, 170, 161, 0.25);
 }
 
 /* ---------- buttons ---------- */
@@ -220,7 +220,7 @@ button.nx-glass:hover {
 }
 .nx-btn-primary:hover {
   transform: translateY(-2px);
-  box-shadow: 0 18px 38px -14px rgba(46, 230, 214, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  box-shadow: 0 18px 38px -14px rgba(122, 170, 161, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.3);
 }
 .nx-btn-ghost {
   color: var(--nx-ink);
@@ -228,8 +228,8 @@ button.nx-glass:hover {
   background: rgba(255, 255, 255, 0.05);
 }
 .nx-btn-ghost:hover {
-  border-color: rgba(46, 230, 214, 0.55);
-  background: rgba(46, 230, 214, 0.08);
+  border-color: rgba(122, 170, 161, 0.55);
+  background: rgba(122, 170, 161, 0.08);
 }
 .nx-btn-light {
   color: #04334a;
@@ -274,7 +274,7 @@ button.nx-glass:hover {
   right: 0;
   bottom: -1px;
   height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(46, 230, 214, 0.9), rgba(143, 124, 255, 0.9), transparent);
+  background: linear-gradient(90deg, transparent, rgba(122, 170, 161, 0.9), rgba(143, 124, 255, 0.9), transparent);
   background-size: 50% 100%;
   background-repeat: no-repeat;
   animation: nx-beam 9s linear infinite;
@@ -305,7 +305,7 @@ button.nx-glass:hover {
   background: #fff;
   padding: 3px;
   object-fit: contain;
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.2), 0 0 24px -4px rgba(46, 230, 214, 0.55);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.2), 0 0 24px -4px rgba(122, 170, 161, 0.55);
 }
 .nx-brand-name {
   display: block;
@@ -353,7 +353,7 @@ button.nx-glass:hover {
   background: rgba(255, 255, 255, 0.07);
 }
 .nx-wing-btn[data-active="true"] {
-  box-shadow: inset 0 0 0 1px rgba(46, 230, 214, 0.35);
+  box-shadow: inset 0 0 0 1px rgba(122, 170, 161, 0.35);
 }
 .nx-wing-btn svg.nx-chevron {
   width: 15px;
@@ -418,7 +418,7 @@ button.nx-glass:hover {
 }
 .nx-search-btn:hover {
   color: #fff;
-  border-color: rgba(46, 230, 214, 0.5);
+  border-color: rgba(122, 170, 161, 0.5);
 }
 .nx-search-btn kbd {
   font-family: inherit;
@@ -469,7 +469,7 @@ button.nx-glass:hover {
   background: rgba(255, 255, 255, 0.04);
 }
 .nx-pass:hover {
-  border-color: rgba(46, 230, 214, 0.5);
+  border-color: rgba(122, 170, 161, 0.5);
 }
 .nx-pass-orb {
   display: inline-flex;
@@ -552,7 +552,7 @@ button.nx-glass:hover {
   border-radius: 20px;
   border: 1px solid var(--nx-line);
   background:
-    radial-gradient(320px 200px at 0% 0%, rgba(46, 230, 214, 0.18), transparent 70%),
+    radial-gradient(320px 200px at 0% 0%, rgba(122, 170, 161, 0.18), transparent 70%),
     radial-gradient(320px 200px at 100% 100%, rgba(143, 124, 255, 0.18), transparent 70%),
     rgba(255, 255, 255, 0.03);
 }
@@ -575,8 +575,8 @@ button.nx-glass:hover {
   background: rgba(255, 255, 255, 0.05);
 }
 .nx-mega-link[aria-current="page"] {
-  border-color: rgba(46, 230, 214, 0.35);
-  background: rgba(46, 230, 214, 0.07);
+  border-color: rgba(122, 170, 161, 0.35);
+  background: rgba(122, 170, 161, 0.07);
 }
 .nx-mega-icon {
   display: inline-flex;
@@ -587,8 +587,8 @@ button.nx-glass:hover {
   height: 38px;
   border-radius: 12px;
   color: var(--nx-aqua);
-  background: rgba(46, 230, 214, 0.09);
-  box-shadow: inset 0 0 0 1px rgba(46, 230, 214, 0.22);
+  background: rgba(122, 170, 161, 0.09);
+  box-shadow: inset 0 0 0 1px rgba(122, 170, 161, 0.22);
 }
 .nx-mega-link strong {
   display: block;
@@ -617,7 +617,7 @@ button.nx-glass:hover {
   overscroll-behavior: contain;
   color: var(--nx-ink);
   background:
-    radial-gradient(500px 300px at 0% 0%, rgba(46, 230, 214, 0.14), transparent 70%),
+    radial-gradient(500px 300px at 0% 0%, rgba(122, 170, 161, 0.14), transparent 70%),
     radial-gradient(500px 300px at 100% 30%, rgba(143, 124, 255, 0.14), transparent 70%),
     #fbf8f6;
   transition: transform 0.32s var(--wr-ease-out), visibility 0.32s;
@@ -655,8 +655,8 @@ button.nx-glass:hover {
   background: rgba(255, 255, 255, 0.04);
 }
 .nx-drawer-link[aria-current="page"] {
-  border-color: rgba(46, 230, 214, 0.5);
-  background: rgba(46, 230, 214, 0.1);
+  border-color: rgba(122, 170, 161, 0.5);
+  background: rgba(122, 170, 161, 0.1);
 }
 .nx-drawer-link svg {
   flex: none;
@@ -703,10 +703,10 @@ body[data-nx-menu="open"] button[aria-label="Open Health for Her AI"] {
   border-radius: 24px;
   border: 1px solid var(--nx-line-strong);
   background:
-    radial-gradient(420px 220px at 0% 0%, rgba(46, 230, 214, 0.14), transparent 70%),
+    radial-gradient(420px 220px at 0% 0%, rgba(122, 170, 161, 0.14), transparent 70%),
     radial-gradient(420px 220px at 100% 0%, rgba(143, 124, 255, 0.16), transparent 70%),
     rgba(5, 16, 35, 0.98);
-  box-shadow: 0 0 0 1px rgba(46, 230, 214, 0.08), 0 40px 120px -30px rgba(0, 0, 0, 0.9);
+  box-shadow: 0 0 0 1px rgba(122, 170, 161, 0.08), 0 40px 120px -30px rgba(0, 0, 0, 0.9);
   animation: nx-drop 0.2s var(--wr-ease-out) both;
 }
 .nx-cmdk-input {
@@ -751,8 +751,8 @@ body[data-nx-menu="open"] button[aria-label="Open Health for Her AI"] {
   color: #e4f1ff;
 }
 .nx-cmdk-item[data-active="true"] {
-  background: rgba(46, 230, 214, 0.1);
-  box-shadow: inset 0 0 0 1px rgba(46, 230, 214, 0.3);
+  background: rgba(122, 170, 161, 0.1);
+  box-shadow: inset 0 0 0 1px rgba(122, 170, 161, 0.3);
 }
 .nx-cmdk-item small {
   display: block;
@@ -869,15 +869,15 @@ body[data-nx-menu="open"] button[aria-label="Open Health for Her AI"] {
   border: 1px solid var(--nx-line-strong) !important;
   -webkit-backdrop-filter: blur(18px) saturate(150%);
   backdrop-filter: blur(18px) saturate(150%);
-  box-shadow: 0 18px 50px -18px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(46, 230, 214, 0.06) !important;
+  box-shadow: 0 18px 50px -18px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(122, 170, 161, 0.06) !important;
 }
 .wr-mobile-dock-item {
   color: #a9bfd6 !important;
 }
 .wr-mobile-dock-item.is-active {
   color: #fff !important;
-  background: rgba(46, 230, 214, 0.12) !important;
-  border-color: rgba(46, 230, 214, 0.4) !important;
+  background: rgba(122, 170, 161, 0.12) !important;
+  border-color: rgba(122, 170, 161, 0.4) !important;
 }
 .wr-mobile-dock-item.is-active::before {
   background: var(--nx-grad) !important;
@@ -928,8 +928,8 @@ h2.font-serif {
   font-size: 0.88rem;
   line-height: 1.45;
   background: rgba(5, 15, 34, 0.94);
-  border: 1px solid rgba(46, 230, 214, 0.35);
-  box-shadow: 0 18px 44px -18px rgba(0, 0, 0, 0.8), 0 0 28px -12px rgba(46, 230, 214, 0.5);
+  border: 1px solid rgba(122, 170, 161, 0.35);
+  box-shadow: 0 18px 44px -18px rgba(0, 0, 0, 0.8), 0 0 28px -12px rgba(122, 170, 161, 0.5);
 }
 .mg-note p { margin: 0; }
 .mg-actions { grid-column: 2 / 4; display: flex; flex-wrap: wrap; gap: 8px; }
@@ -940,7 +940,7 @@ h2.font-serif {
   font-size: 0.86rem;
   font-weight: 800;
   color: #04202a;
-  background: linear-gradient(110deg, #2ee6d6, #3cc8ff);
+  background: linear-gradient(110deg, #7aaaa1, #9cc3bb);
 }
 .mg-actions .mg-keep { color: #eaf6ff; background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.22); }
 .mg-close { display: grid; place-items: center; width: 44px; height: 44px; margin: -8px -10px 0 0; border-radius: 12px; color: #9fb6cf; }

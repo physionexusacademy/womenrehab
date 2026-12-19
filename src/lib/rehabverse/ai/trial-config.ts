@@ -39,7 +39,7 @@ export type TrialAiConfig = {
  * feature is off (fails closed). Nothing else in the app knows which provider is used: the model id says it ("claude-..." goes to Anthropic, "groq:..." to Groq, "@cf/..." to Cloudflare).
  * Each profile carries its own settings because the providers differ (Anthropic rejects `temperature`; Groq's default is 0.4, written out here so it is frozen, not implied).
  */
-export type AiProfileName = "claude" | "groq";
+export type AiProfileName = "claude" | "groq" | "workers-ai";
 export const AI_PROFILES: Record<AiProfileName, Pick<TrialAiConfig, "provider" | "modelId" | "settings">> = {
   claude: {
     provider: "anthropic",
@@ -49,6 +49,16 @@ export const AI_PROFILES: Record<AiProfileName, Pick<TrialAiConfig, "provider" |
       intake: { maxTokens: 380, temperature: null, effort: "medium", timeoutMs: 16000 },
       coach: { maxTokens: 420, temperature: null, effort: "low", timeoutMs: 16000 },
       checkin: { maxTokens: 200, temperature: null, effort: "low", timeoutMs: 12000 },
+    },
+  },
+  "workers-ai": {
+    provider: "workers-ai",
+    // The free Cloudflare Workers AI plan: no API key, the site's own AI binding. Exact model id, never an alias.
+    modelId: "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    settings: {
+      intake: { maxTokens: 380, temperature: 0.4, effort: null, timeoutMs: 20000 },
+      coach: { maxTokens: 420, temperature: 0.4, effort: null, timeoutMs: 20000 },
+      checkin: { maxTokens: 200, temperature: 0.3, effort: null, timeoutMs: 16000 },
     },
   },
   groq: {
@@ -62,8 +72,8 @@ export const AI_PROFILES: Record<AiProfileName, Pick<TrialAiConfig, "provider" |
     },
   },
 };
-/** Which profile the trial runs on: Claude Haiku (owner's decision). The study AI still stays OFF until version 1 is registered in the Research Room: until then the database check says "not_registered". */
-export const ACTIVE_AI_PROFILE: AiProfileName = "claude";
+/** Which profile runs: the free Cloudflare Workers AI (owner's decision, no API key). The study AI still stays OFF until version 1 is registered in the Research Room: until then the database check says "not_registered". */
+export const ACTIVE_AI_PROFILE: AiProfileName = "workers-ai";
 
 export const TRIAL_AI_CONFIG: TrialAiConfig = {
   version: 1,

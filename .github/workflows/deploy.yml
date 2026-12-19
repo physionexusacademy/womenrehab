@@ -49,6 +49,9 @@ jobs:
         run: |
           npm run typecheck
           npm run check:branding
+      - name: Fetch camera form-check files
+        if: steps.auth.outputs.ready == 'true'
+        run: node scripts/fetch-formcheck-assets.mjs
       - name: Build
         if: steps.auth.outputs.ready == 'true'
         env:

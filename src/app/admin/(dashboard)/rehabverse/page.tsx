@@ -8,7 +8,7 @@ import { requireAdmin } from "@/lib/supabase/require-admin";
 import { MarkRead } from "./MarkRead";
 
 export const dynamic = "force-dynamic";
-export const metadata = { title: "WomenRehab — clinician inbox" };
+export const metadata = { title: "Health for Her — clinician inbox" };
 
 const dt = (iso: string) => new Date(iso).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
 const LEVEL = { emergency: "rv-chip-rose", urgent: "rv-chip-amber", none: "" } as const;
@@ -39,7 +39,7 @@ export default async function RehabVerseInbox() {
     <div className="space-y-5">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <p className="rv-h">WomenRehab</p>
+          <p className="rv-h">Health for Her</p>
           <h1 className="font-heading text-2xl font-bold text-navy-800">Clinician inbox</h1>
           <p className="text-[13.5px] text-slate-600">Assessments, feedback awaiting your decision, programmes and safety events.</p>
         </div>

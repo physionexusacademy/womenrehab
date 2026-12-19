@@ -1,7 +1,7 @@
 /**
  * The Guide's voice: recordings, not a synthesiser (browser only).
  *
- * Every fixed line the site can read aloud, in English and in Roman Urdu (the 3D guide and demonstrations, the WomenRehab guide and
+ * Every fixed line the site can read aloud, in English and in Roman Urdu (the 3D guide and demonstrations, the Health for Her guide and
  * exercise cues, and lessons as they are recorded), was read once, offline, with a free neural voice (Kokoro: "George" for English,
  * "Psi" for Urdu; Apache-2.0; see scripts/voice/README.md and public/voice/george/README.txt) and saved as small MP3 packs. Playing a line is only playing the
  * sentences' recordings one after another: nothing is generated on the visitor's device, so it starts at once on any phone, uses no

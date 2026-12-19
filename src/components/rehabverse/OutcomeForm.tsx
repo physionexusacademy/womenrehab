@@ -10,7 +10,7 @@ import { T, useRvLang } from "./useLang";
  * One questionnaire the physiotherapist chose. In Roman Urdu the official English wording is shown under every line, because the Roman Urdu is a help and not
  * a validated translation (the language shown is stored with the answers). Nothing is scored here for storage: the server scores the raw answers again.
  */
-const colour = (n: number, max = 10) => (n / max <= 0.3 ? "#0db3aa" : n / max <= 0.6 ? "#d99a00" : "#d6293a");
+const colour = (n: number, max = 10) => (n / max <= 0.3 ? "#7aaaa1" : n / max <= 0.6 ? "#d99a00" : "#d6293a");
 
 function Words({ text, className = "" }: { text: Bi; className?: string }) {
   const [lang] = useRvLang();

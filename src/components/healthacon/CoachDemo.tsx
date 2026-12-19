@@ -9,7 +9,7 @@ import type { ExerciseDef } from "@/lib/rehabverse/types";
 type Msg = { who: "me" | "bot" | "stop"; text: string };
 const list = (xs: Bi[], lang: "en" | "ru") => xs.map((x, i) => `${i + 1}. ${x[lang]}`).join("\n");
 
-/** The exercise coach. It explains today's exercise from the exercise's own approved text and screens every message for warning signs FIRST (the same site-wide rules as WomenRehab). */
+/** The exercise coach. It explains today's exercise from the exercise's own approved text and screens every message for warning signs FIRST (the same site-wide rules as Health for Her). */
 export function answer(def: ExerciseDef, text: string, lang: "en" | "ru", note: Bi): Msg {
   const t = text.toLowerCase();
   const safe = screenWarning(text);
@@ -42,7 +42,7 @@ export function CoachDemo({ def, note }: { def: ExerciseDef; note: Bi }) {
         <div ref={end} />
       </div>
       <form onSubmit={(e) => { e.preventDefault(); ask(text); }} className="hc-coach-in"><input value={text} onChange={(e) => setText(e.target.value)} maxLength={200} placeholder={lang === "ru" ? "Apna sawal likhein…" : "Type your question…"} aria-label="Question" /><button type="submit"><T en="Ask" ru="Poochein" /></button></form>
-      <p className="hc-fine"><T en="This demo answers from the exercise’s own approved text. In WomenRehab the live coach is an AI model held to the same rules, and the safety check always runs first." ru="Ye demo exercise ke apne manzoor shuda text se jawab deta hai. WomenRehab mein asli coach AI model hai jo inhi usoolon ka paband hai, aur safety check hamesha pehle chalta hai." /></p>
+      <p className="hc-fine"><T en="This demo answers from the exercise’s own approved text. In Health for Her the live coach is an AI model held to the same rules, and the safety check always runs first." ru="Ye demo exercise ke apne manzoor shuda text se jawab deta hai. Health for Her mein asli coach AI model hai jo inhi usoolon ka paband hai, aur safety check hamesha pehle chalta hai." /></p>
     </section>
   );
 }

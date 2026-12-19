@@ -1,4 +1,4 @@
-/** Shared by the three WomenRehab arcade games, the pages and the API, so all agree on names and limits. */
+/** Shared by the three Health for Her arcade games, the pages and the API, so all agree on names and limits. */
 export const GAME_IDS = ["nerve-runner", "reflex-hammer", "boss-battle", "neuro-clinic", "muscle-snap", "special-test", "clinic-tycoon", "chain-reaction", "dermatome-dash", "fracture-lane", "red-flag-rush"] as const;
 export type GameId = (typeof GAME_IDS)[number];
 /** Highest score a human can plausibly reach in one run. Anything above is rejected by the API. */

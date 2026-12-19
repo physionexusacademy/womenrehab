@@ -1,4 +1,4 @@
-.ps-page{--ps-navy:#0a1f3d;--ps-line:#dce9ed;color:var(--ps-navy);background:#fbfdfe}
+.ps-page{--ps-navy:#4a4660;--ps-line:#dce9ed;color:var(--ps-navy);background:#fbfdfe}
 .ps-hero{padding:44px 16px 34px;text-align:center;background:radial-gradient(ellipse at 80% 0,#d9f5ef 0,transparent 40%),linear-gradient(115deg,#f4fbff,#e9f8f5);border-bottom:1px solid #e0eff0}
 .ps-hero h1{font-size:clamp(28px,5vw,44px);line-height:1.1;letter-spacing:-.03em;margin:14px auto 10px;max-width:760px}
 .ps-hero>p{max-width:640px;margin-inline:auto;color:#587286;line-height:1.7}
@@ -12,12 +12,12 @@
 .ps-terms{display:grid;gap:12px;margin:0 0 18px;padding-left:1.2em;list-style:disc;line-height:1.6;font-size:16px}
 .ps-agree{display:flex;align-items:flex-start;gap:12px;margin:0 0 16px;font-weight:700;line-height:1.5}
 .ps-agree input{width:24px;height:24px;flex:none;margin-top:2px;accent-color:#087f80}
-.ps-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 22px;border:0;border-radius:14px;background:linear-gradient(110deg,#087f80,#0a1f3d);color:#fff;font-weight:800;font-size:16px;cursor:pointer;transition:transform .2s,filter .2s}
+.ps-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 22px;border:0;border-radius:14px;background:linear-gradient(110deg,#087f80,#4a4660);color:#fff;font-weight:800;font-size:16px;cursor:pointer;transition:transform .2s,filter .2s}
 .ps-btn svg{width:19px;height:19px}
 .ps-btn:disabled{opacity:.45;cursor:not-allowed}
 .ps-btn:focus-visible,.ps-choice:focus-visible{outline:3px solid #2ee6d6;outline-offset:3px}
 @media (hover:hover){.ps-btn:hover:not(:disabled){filter:brightness(1.1);transform:translateY(-1px)}}
-.ps-ghost{background:#fff;color:#0a1f3d;border:1px solid #cfe0e6}
+.ps-ghost{background:#fff;color:#4a4660;border:1px solid #cfe0e6}
 .ps-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
 .ps-choices{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
 @media (max-width:640px){.ps-choices{grid-template-columns:1fr}}
@@ -62,7 +62,7 @@
 .ps-ref input{min-height:44px;padding:0 12px;border:1px solid #cfe0e6;border-radius:10px;font-size:16px}
 .ps-valid{margin-top:22px;padding:16px;border-radius:16px;border:2px dashed #8f7cff;background:#f6f4ff}
 @media print{
-  header,footer,nav,[data-print-hide],.fixed,[aria-label="Open WomenRehab AI"]{display:none!important}
+  header,footer,nav,[data-print-hide],.fixed,[aria-label="Open Health for Her AI"]{display:none!important}
   .ps-hero{background:#fff;padding:0 0 8px;border:0}
   .ps-card{box-shadow:none;border:0;padding:0}
   .ps-result{break-inside:avoid}

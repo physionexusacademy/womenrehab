@@ -4,7 +4,7 @@ import { siteConfig } from "@/lib/site-config";
 
 export const metadata: Metadata = {
   title: "Medical Disclaimer for Educational Content",
-  description: "Medical disclaimer for WomenRehab educational content, appointments and home-visit requests.",
+  description: "Medical disclaimer for Health for Her educational content, appointments and home-visit requests.",
   alternates: {
     canonical: "https://womenrehab.example/legal/disclaimer",
   },

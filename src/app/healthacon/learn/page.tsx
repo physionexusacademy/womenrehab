@@ -4,13 +4,13 @@ import { DEFAULT_OG_IMAGES } from "@/lib/seo/og";
 import { EDU_CARDS, EDU_REVIEWED } from "@/lib/healthacon/education";
 
 const url = "https://womenrehab.example/healthacon/learn";
-const title = "Women's pelvic health in simple words | WomenRehab Home";
+const title = "Women's pelvic health in simple words | Health for Her";
 const description = "Plain English and Roman Urdu cards for women: what the pelvic floor is, how to squeeze the right muscle, daily habits, after delivery, after a hysterectomy, and when to see a doctor.";
 
 export const metadata: Metadata = {
   title, description,
   alternates: { canonical: url },
-  openGraph: { title, description, url, siteName: "WomenRehab", type: "website", images: DEFAULT_OG_IMAGES },
+  openGraph: { title, description, url, siteName: "Health for Her", type: "website", images: DEFAULT_OG_IMAGES },
   robots: { index: true, follow: true },
 };
 
@@ -18,7 +18,7 @@ export default function Page() {
   return (
     <main className="hc-page">
       <header className="hc-hero">
-        <p className="hc-eyebrow">WomenRehab · Women&apos;s health</p>
+        <p className="hc-eyebrow">Health for Her · Women&apos;s health</p>
         <h1>Pelvic health, in simple words.</h1>
         <p className="hc-lead">Short cards in English and simple Roman Urdu. Private and gentle: nothing here asks you to count anything.</p>
         {!EDU_REVIEWED ? <p className="hc-fine">These cards are original and have not yet been reviewed by a women&apos;s-health physiotherapist or doctor. They are education, not a diagnosis or treatment.</p> : null}
@@ -32,7 +32,7 @@ export default function Page() {
             {c.ur.body.map((p, i) => <p key={i} lang="ur-Latn">{p}</p>)}
           </article>
         ))}
-        <p><Link href="/healthacon">Back to the WomenRehab Home demo</Link> · <Link href="/rehabverse/start?pathway=women">Women&apos;s health start</Link></p>
+        <p><Link href="/healthacon">Back to the Health for Her demo</Link> · <Link href="/rehabverse/start?pathway=women">Women&apos;s health start</Link></p>
       </section>
     </main>
   );

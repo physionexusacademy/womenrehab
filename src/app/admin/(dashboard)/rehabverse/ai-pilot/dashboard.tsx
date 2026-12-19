@@ -39,7 +39,7 @@ export async function DashboardView() {
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <Link href="/admin/rehabverse" className="inline-flex items-center gap-1.5 text-[13px] font-bold text-teal-700 hover:underline"><ArrowLeft className="h-4 w-4" aria-hidden="true" /> Clinician inbox</Link>
-          <p className="rv-h mt-2">WomenRehab</p>
+          <p className="rv-h mt-2">Health for Her</p>
           <h1 className="font-heading text-2xl font-bold text-navy-800">AI pilot and sign-off</h1>
           <p className="max-w-2xl text-[13.5px] text-slate-600">Review what the AI assistants say, run them with a few patients first, and open them to everyone only when you are satisfied. You decide patient by patient who gets AI.</p>
         </div>

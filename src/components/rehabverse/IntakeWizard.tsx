@@ -21,7 +21,7 @@ const CLASSIC_STEPS = ["area", "history", "pain", "daily", "health", "safety"] a
 const CHECKER_STEPS = ["screen", "pain", "daily", "health", "safety"] as const;
 type Step = (typeof CLASSIC_STEPS)[number] | (typeof CHECKER_STEPS)[number];
 
-const painColour = (n: number) => (n <= 3 ? "#0db3aa" : n <= 6 ? "#d99a00" : "#d6293a");
+const painColour = (n: number) => (n <= 3 ? "#7aaaa1" : n <= 6 ? "#d99a00" : "#d6293a");
 
 type Form = {
   regions: string[]; symptoms: string[]; other_symptoms: string;
@@ -236,7 +236,7 @@ export function IntakeWizard({ initial, startStep, aiConversationId, notice, age
               <h1 className="font-heading text-2xl font-bold text-navy-800"><T en="Your answers need a clinician before any exercise." ru="Aap ke jawabat ke mutabiq exercise se pehle clinician ka check zaroori hai." /></h1>
               <p className="text-[15px] leading-7 text-slate-700"><T en="No exercise programme has been started. Your physiotherapist has been alerted and will follow this up." ru="Koi exercise programme shuru nahi kiya gaya. Aap ke physiotherapist ko alert bhej diya gaya hai aur wo is par follow-up karenge." /></p>
               <ul className="list-disc space-y-1.5 pl-5 text-[14px] leading-6 text-slate-700">
-                <li><T en="Book a clinical assessment with WomenRehab, or see your doctor." ru="WomenRehab se clinical assessment book karein, ya apne doctor ko dikhayein." /></li>
+                <li><T en="Book a clinical assessment with Health for Her, or see your doctor." ru="Health for Her se clinical assessment book karein, ya apne doctor ko dikhayein." /></li>
                 {result.red_flag_level === "emergency" ? (
                   <li className="font-bold text-[#a1121f]"><T en="Because of what you reported, please seek urgent medical care today — your local emergency number (for example 1122 in much of Pakistan) or the nearest emergency department." ru="Jo aap ne bataya uski wajah se aaj hi foran medical madad lein — apna local emergency number (jaise Pakistan mein aksar jagah 1122) ya qareebi emergency department." /></li>
                 ) : (
@@ -287,7 +287,7 @@ export function IntakeWizard({ initial, startStep, aiConversationId, notice, age
         {notice}
         <div className="mb-4 flex items-center gap-3">
           <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-slate-100" role="progressbar" aria-valuemin={1} aria-valuemax={STEPS.length} aria-valuenow={stepIndex + 1}>
-            <div className="h-full rounded-full bg-gradient-to-r from-[#0a1f3d] to-[#0db3aa] transition-[width] duration-300" style={{ width: `${((stepIndex + 1) / STEPS.length) * 100}%` }} />
+            <div className="h-full rounded-full bg-gradient-to-r from-[#4a4660] to-[#7aaaa1] transition-[width] duration-300" style={{ width: `${((stepIndex + 1) / STEPS.length) * 100}%` }} />
           </div>
           <span className="text-xs font-bold text-slate-500">{stepIndex + 1}/{STEPS.length}</span>
         </div>

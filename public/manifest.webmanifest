@@ -1,6 +1,6 @@
 {
-  "name": "WomenRehab",
-  "short_name": "WomenRehab",
+  "name": "Health for Her",
+  "short_name": "Health for Her",
   "description": "Guided home rehabilitation for women, led by a physiotherapist",
   "start_url": "/",
   "display": "standalone",

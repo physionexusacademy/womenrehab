@@ -11,10 +11,10 @@ const url = "https://womenrehab.example/rehab-games/piano-pinch";
 export const metadata: Metadata = {
   title: "Piano Pinch | Camera Exercise Game",
   description: "Touch your thumb to each finger to play piano notes. A hand opposition exercise game that watches your fingers with your camera. Free, runs in your browser.",
-  keywords: ["rehab games", "physiotherapy exercise game", "camera exercise game", "Piano Pinch", "WomenRehab"],
+  keywords: ["rehab games", "physiotherapy exercise game", "camera exercise game", "Piano Pinch", "Health for Her"],
   alternates: { canonical: url },
-  openGraph: { title: "Piano Pinch | WomenRehab", description: "Touch your thumb to each finger to play piano notes. A hand opposition exercise game that watches your fingers with your camera. Free, runs in your browser.", url, siteName: "WomenRehab", type: "website", images: DEFAULT_OG_IMAGES },
-  twitter: { card: "summary_large_image", title: "Piano Pinch | WomenRehab", description: "Touch your thumb to each finger to play piano notes. A hand opposition exercise game that watches your fingers with your camera. Free, runs in your browser.", images: ["https://womenrehab.example/images/wr-logo.png"] },
+  openGraph: { title: "Piano Pinch | Health for Her", description: "Touch your thumb to each finger to play piano notes. A hand opposition exercise game that watches your fingers with your camera. Free, runs in your browser.", url, siteName: "Health for Her", type: "website", images: DEFAULT_OG_IMAGES },
+  twitter: { card: "summary_large_image", title: "Piano Pinch | Health for Her", description: "Touch your thumb to each finger to play piano notes. A hand opposition exercise game that watches your fingers with your camera. Free, runs in your browser.", images: ["https://womenrehab.example/images/wr-logo.png"] },
   robots: { index: true, follow: true },
 };
 

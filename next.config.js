@@ -18,7 +18,7 @@ const nextConfig = {
   },
   // The home page is the women's-health landing page.
   async rewrites() {
-    return { beforeFiles: [{ source: '/', destination: '/healthacon' }], afterFiles: [], fallback: [] };
+    return { beforeFiles: [], afterFiles: [], fallback: [] };
   },
   async redirects() {
     return [{ source: '/health-calculators/posture', destination: '/health-calculators/posture/scan', permanent: true }];

@@ -1,5 +1,5 @@
 /**
- * WomenRehab follow-up helpers — pure and tested. They turn the history the patient already sees into
+ * Health for Her follow-up helpers — pure and tested. They turn the history the patient already sees into
  *  - the state of each recovery check-in (done / open now / opens later / missed), and
  *  - a plain pain trend. Nothing here decides anything clinical: the trend only describes what the patient reported.
  */

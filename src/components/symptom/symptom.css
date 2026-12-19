@@ -1,4 +1,4 @@
-/* WomenRehab MSK Screening Assistant — dark clinical console (2026-11). */
+/* Health for Her MSK Screening Assistant — dark clinical console (2026-11). */
 .sc-wrap { margin-top: 28px; scroll-margin-top: 84px; }
 .sc { --ink: #eaf6ff; --mute: #a9bfd6; --line: rgba(255, 255, 255, .13); --glass: rgba(255, 255, 255, .06); --teal: #2ee6d6; --warn: #ffc65c; --bad: #ff7aa2;
   position: relative; overflow: hidden; border-radius: 2rem; color: var(--ink);
@@ -211,7 +211,7 @@
 @keyframes sc-blink { 0%, 100% { opacity: 1; } 50% { opacity: .45; } }
 @media (prefers-reduced-motion: reduce) { .sc-body, .sc-card, .sc-headline, .sc-fit i, .sc-figure i, .sc-emergency svg { animation: none !important; } .sc-bar div, .sc-region { transition: none; } }
 
-/* The checker's questions embedded in another page (the WomenRehab assessment): no top gap, a little breathing room below. */
+/* The checker's questions embedded in another page (the Health for Her assessment): no top gap, a little breathing room below. */
 .sc-embedded.sc-wrap { margin-top: 0; }
 .sc-inline.sc { border-radius: 1.5rem; }
 .sc-inline .sc-body { padding: 18px 20px 20px; }

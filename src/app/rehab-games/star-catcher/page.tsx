@@ -11,10 +11,10 @@ const url = "https://womenrehab.example/rehab-games/star-catcher";
 export const metadata: Metadata = {
   title: "Star Catcher | Camera Exercise Game",
   description: "Lift your arm to catch glowing stars. A shoulder exercise you play with your body and your camera. Free, runs in your browser.",
-  keywords: ["rehab games", "physiotherapy exercise game", "camera exercise game", "Star Catcher", "WomenRehab"],
+  keywords: ["rehab games", "physiotherapy exercise game", "camera exercise game", "Star Catcher", "Health for Her"],
   alternates: { canonical: url },
-  openGraph: { title: "Star Catcher | WomenRehab", description: "Lift your arm to catch glowing stars. A shoulder exercise you play with your body and your camera. Free, runs in your browser.", url, siteName: "WomenRehab", type: "website", images: DEFAULT_OG_IMAGES },
-  twitter: { card: "summary_large_image", title: "Star Catcher | WomenRehab", description: "Lift your arm to catch glowing stars. A shoulder exercise you play with your body and your camera. Free, runs in your browser.", images: ["https://womenrehab.example/images/wr-logo.png"] },
+  openGraph: { title: "Star Catcher | Health for Her", description: "Lift your arm to catch glowing stars. A shoulder exercise you play with your body and your camera. Free, runs in your browser.", url, siteName: "Health for Her", type: "website", images: DEFAULT_OG_IMAGES },
+  twitter: { card: "summary_large_image", title: "Star Catcher | Health for Her", description: "Lift your arm to catch glowing stars. A shoulder exercise you play with your body and your camera. Free, runs in your browser.", images: ["https://womenrehab.example/images/wr-logo.png"] },
   robots: { index: true, follow: true },
 };
 

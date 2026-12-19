@@ -1,5 +1,5 @@
 /**
- * WomenRehab Form Check: the camera engine's shared types. Pure data, no browser or model code in this folder, so every rule can be tested
+ * Health for Her Form Check: the camera engine's shared types. Pure data, no browser or model code in this folder, so every rule can be tested
  * with plain numbers (scripts/validate-formcheck.ts) and the same code runs in the browser and in the validators.
  *
  * Coordinates: a pose model returns landmarks with x and y normalised to 0..1 of the image width and height and a visibility 0..1. Angles must be

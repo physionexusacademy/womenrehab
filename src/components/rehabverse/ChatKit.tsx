@@ -9,7 +9,7 @@ import { T, useRvLang } from "./useLang";
 import "./chat-kit.css";
 
 /**
- * The pieces every WomenRehab AI chat (intake, exercise coach, check-in) is built from, so all three look and behave the same and stay easy:
+ * The pieces every Health for Her AI chat (intake, exercise coach, check-in) is built from, so all three look and behave the same and stay easy:
  * who is talking, how it works (3 steps), the conversation with the open question highlighted, "Your turn" with answers to tap or a big box to
  * write in, and one big Send button. The chats keep their own logic; only the look and the helping hands live here.
  */

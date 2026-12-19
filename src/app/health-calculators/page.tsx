@@ -7,11 +7,11 @@ import { ReviewedBy } from "@/components/ReviewedBy";
 const url = "https://womenrehab.example/health-calculators";
 
 export const metadata: Metadata = {
-  title: "Health and Clinical Calculators | WomenRehab",
+  title: "Health and Clinical Calculators | Health for Her",
   description:
-    "Free BMI, heart rate zone, waist-hip ratio, one-rep max, daily energy and outcome-change calculators from WomenRehab, in your browser.",
+    "Free BMI, heart rate zone, waist-hip ratio, one-rep max, daily energy and outcome-change calculators from Health for Her, in your browser.",
   alternates: { canonical: url },
-  openGraph: { title: "Health and Clinical Calculators | WomenRehab", description: "BMI, heart rate zones, waist-hip ratio, one-rep max, daily energy, outcome change and a 3D posture scan.", url, siteName: "WomenRehab", type: "website", images: DEFAULT_OG_IMAGES },
+  openGraph: { title: "Health and Clinical Calculators | Health for Her", description: "BMI, heart rate zones, waist-hip ratio, one-rep max, daily energy, outcome change and a 3D posture scan.", url, siteName: "Health for Her", type: "website", images: DEFAULT_OG_IMAGES },
   robots: { index: true, follow: true },
 };
 

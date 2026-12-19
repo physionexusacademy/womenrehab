@@ -21,7 +21,7 @@
 .fc-hero-text { min-width: 0; flex: 1; }
 .fc-hero-text b { display: block; font-family: var(--font-heading, inherit); font-size: 22px; line-height: 1.2; font-weight: 900; }
 .fc-hero-text small { display: block; margin-top: 4px; font-size: 15px; line-height: 1.4; font-weight: 600; color: #c4f1ec; }
-.fc-hero-go { flex: none; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: #fff; color: #0a1f3d; box-shadow: 0 0 22px rgba(255, 255, 255, 0.35); }
+.fc-hero-go { flex: none; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: #fff; color: #4a4660; box-shadow: 0 0 22px rgba(255, 255, 255, 0.35); }
 .fc-hero-go svg { width: 24px; height: 24px; }
 .fc-privacy { display: flex; align-items: center; gap: 8px; margin: 0; padding: 0 8px; font-size: 14px; font-weight: 600; color: #475569; }
 .fc-privacy svg { width: 18px; height: 18px; flex: none; color: #0d9488; }

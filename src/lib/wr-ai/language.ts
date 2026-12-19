@@ -1,7 +1,7 @@
 /**
- * WomenRehab AI — language understanding tables.
+ * Health for Her AI — language understanding tables.
  * Roman Urdu body parts and symptoms, lay terms and clinical abbreviations are
- * expanded into the vocabulary used by WomenRehab's own pages. Pure data, no imports.
+ * expanded into the vocabulary used by Health for Her's own pages. Pure data, no imports.
  */
 
 /** Words that carry no topic meaning (English + Roman Urdu). */
@@ -116,7 +116,7 @@ export const URDU_TERMS: Expansion[] = [
 ];
 
 /**
- * Lay terms, synonyms and abbreviations → the words WomenRehab pages use.
+ * Lay terms, synonyms and abbreviations → the words Health for Her pages use.
  * Applied to the (translated) message; each match adds its expansion.
  */
 export const CLINICAL_TERMS: Expansion[] = [

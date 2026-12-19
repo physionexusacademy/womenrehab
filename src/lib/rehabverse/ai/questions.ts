@@ -3,14 +3,14 @@ import { ONSET_IDS, MAX_OWN_WORDS, MAX_TEXT, type FieldKey, type IntakeDraft, ty
 /**
  * The scripted side of the assistant: the greeting, the closing line, one warm question per field, and a plain-code way to read an answer when
  * the AI model is unavailable. When the model fails or its reply breaks a rule, the conversation continues from these, so a patient is never
- * stuck. (English and Roman Urdu; Roman Urdu is the natural spoken Urdu-English mix used across WomenRehab.)
+ * stuck. (English and Roman Urdu; Roman Urdu is the natural spoken Urdu-English mix used across Health for Her.)
  */
 type Bi = { en: string; ru: string };
 export const pick = (value: Bi, lang: Lang) => value[lang];
 
 export const GREETING: Bi = {
-  en: "Hello, I'm the WomenRehab assistant. I work alongside your physiotherapist, and my job is to listen carefully and understand what you're going through, so they have the full picture before they see you. I'm an AI, so I can't diagnose or prescribe, but there's no rush and I'm here to listen. To begin, could you tell me what has been bothering you?",
-  ru: "Assalam-o-alaikum, main WomenRehab assistant hoon. Main aap ke physiotherapist ke saath kaam karta hoon, aur mera kaam hai aap ki baat dhyan se sunna aur samajhna, taake unhein aap se milne se pehle poori tasveer mil jaye. Main AI hoon, is liye diagnose ya prescribe karna mere bas mein nahi, lekin koi jaldi nahi, main sun raha hoon. Shuru karne ke liye bataiye, aap ko kya takleef hai?",
+  en: "Hello, I'm the Health for Her assistant. I work alongside your physiotherapist, and my job is to listen carefully and understand what you're going through, so they have the full picture before they see you. I'm an AI, so I can't diagnose or prescribe, but there's no rush and I'm here to listen. To begin, could you tell me what has been bothering you?",
+  ru: "Assalam-o-alaikum, main Health for Her assistant hoon. Main aap ke physiotherapist ke saath kaam karta hoon, aur mera kaam hai aap ki baat dhyan se sunna aur samajhna, taake unhein aap se milne se pehle poori tasveer mil jaye. Main AI hoon, is liye diagnose ya prescribe karna mere bas mein nahi, lekin koi jaldi nahi, main sun raha hoon. Shuru karne ke liye bataiye, aap ko kya takleef hai?",
 };
 
 export const CLOSING: Bi = {

@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * The building blocks of the symptom checker, shared by the public checker page and the WomenRehab intake (which asks the same questions with the
+ * The building blocks of the symptom checker, shared by the public checker page and the Health for Her intake (which asks the same questions with the
  * same pictures). Everything here is presentation: the screening rules stay in src/lib/msk-symptom-checker.ts and the words in src/lib/symptom/.
  */
 import "./symptom.css";

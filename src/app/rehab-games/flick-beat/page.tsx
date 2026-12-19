@@ -11,10 +11,10 @@ const url = "https://womenrehab.example/rehab-games/flick-beat";
 export const metadata: Metadata = {
   title: "Flick Beat | Pelvic Floor Exercise Game",
   description: "A pelvic floor quick-flick rhythm game: squeeze quickly on each pulse and let go. It guides timing only. Free, runs in your browser.",
-  keywords: ["rehab games", "physiotherapy exercise game", "pelvic floor exercise game", "Kegel game", "Flick Beat", "WomenRehab"],
+  keywords: ["rehab games", "physiotherapy exercise game", "pelvic floor exercise game", "Kegel game", "Flick Beat", "Health for Her"],
   alternates: { canonical: url },
-  openGraph: { title: "Flick Beat | WomenRehab", description: "A pelvic floor quick-flick rhythm game: squeeze quickly on each pulse and let go. It guides timing only. Free, runs in your browser.", url, siteName: "WomenRehab", type: "website", images: DEFAULT_OG_IMAGES },
-  twitter: { card: "summary_large_image", title: "Flick Beat | WomenRehab", description: "A pelvic floor quick-flick rhythm game: squeeze quickly on each pulse and let go. It guides timing only. Free, runs in your browser.", images: ["https://womenrehab.example/images/wr-logo.png"] },
+  openGraph: { title: "Flick Beat | Health for Her", description: "A pelvic floor quick-flick rhythm game: squeeze quickly on each pulse and let go. It guides timing only. Free, runs in your browser.", url, siteName: "Health for Her", type: "website", images: DEFAULT_OG_IMAGES },
+  twitter: { card: "summary_large_image", title: "Flick Beat | Health for Her", description: "A pelvic floor quick-flick rhythm game: squeeze quickly on each pulse and let go. It guides timing only. Free, runs in your browser.", images: ["https://womenrehab.example/images/wr-logo.png"] },
   robots: { index: true, follow: true },
 };
 

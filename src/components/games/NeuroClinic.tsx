@@ -62,7 +62,7 @@ export default function NeuroClinic() {
     setScore((s) => s + pts2); setDone((d) => [...d, { level: c.level, guess: g, used, points: pts2 }]); setPhase("result");
   };
   const next = () => { if (i + 1 >= CASES_PER_RUN) { setPhase("over"); setBest((b) => Math.max(b, score)); return; } setI(i + 1); reset(); setPhase("exam"); };
-  const share = () => shareScore(`🧠 Neuro Exam on WomenRehab: ${score} points, found ${done.filter((d) => d.level === d.guess).length}/${CASES_PER_RUN} lesion levels. Can you do better?`);
+  const share = () => shareScore(`🧠 Neuro Exam on Health for Her: ${score} points, found ${done.filter((d) => d.level === d.guess).length}/${CASES_PER_RUN} lesion levels. Can you do better?`);
   const tabs: [Tab, string][] = [["power", tx("Power", "Taqat")], ["pin", tx("Sensation", "Ehsaas")], ["reflex", tx("Reflexes", "Reflexes")]];
 
   return (

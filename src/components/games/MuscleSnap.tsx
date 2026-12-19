@@ -137,7 +137,7 @@ export default function MuscleSnap() {
   const hit = (id: string, side: string) => (q?.type === "tap" && phase === "result" ? (id === q.lm && side === q.side ? "right" : picked === `${id}|${side}` ? "wrong" : "") : "");
   const correct = done.filter((d) => d.ok).length;
   const mult = 1 + Math.min(4, combo) * 0.25;
-  const share = () => shareScore(`💪 Muscle Snap on WomenRehab: ${score} points, ${correct}/${QUESTIONS_PER_RUN} right. Can you beat me?`);
+  const share = () => shareScore(`💪 Muscle Snap on Health for Her: ${score} points, ${correct}/${QUESTIONS_PER_RUN} right. Can you beat me?`);
 
   return (
     <div className="gm-wrap ms">

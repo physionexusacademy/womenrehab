@@ -1,5 +1,5 @@
 /**
- * The WomenRehab exercise library, split by region. The content is authored in TypeScript
+ * The Health for Her exercise library, split by region. The content is authored in TypeScript
  * (library/*.ts, see source.ts) and published as static JSON (public/rehabverse-data/<region>.json)
  * that the browser fetches when it needs it, so it never adds to the server bundle.
  * Exercises that serve two regions live in their main region's file and list both in `regions`.

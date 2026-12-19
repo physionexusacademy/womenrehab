@@ -11,7 +11,7 @@ export default function GlobalError({
       <body>
         <main style={{ minHeight: "100vh", display: "grid", placeItems: "center", padding: "2rem", fontFamily: "Arial, sans-serif", textAlign: "center" }}>
           <div style={{ maxWidth: "34rem" }}>
-            <p style={{ color: "#087f8c", fontWeight: 700, letterSpacing: "0.12em" }}>WomenRehab</p>
+            <p style={{ color: "#087f8c", fontWeight: 700, letterSpacing: "0.12em" }}>Health for Her</p>
             <h1 style={{ color: "#082f49", fontSize: "2rem" }}>We hit an unexpected error</h1>
             <p style={{ color: "#475569", lineHeight: 1.7 }}>The page could not be displayed. Please try again or return to the homepage.</p>
             <button onClick={() => reset()} style={{ margin: "0.5rem", border: 0, borderRadius: "0.5rem", padding: "0.8rem 1.2rem", background: "#087f8c", color: "#fff", fontWeight: 700, cursor: "pointer" }}>Try again</button>

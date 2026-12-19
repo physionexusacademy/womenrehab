@@ -3,7 +3,7 @@ import { LegalPage } from "@/components/LegalPage";
 
 export const metadata: Metadata = {
   title: "Privacy Policy: How Your Information Is Used",
-  description: "How WomenRehab handles information submitted through forms, registrations, student accounts and weekly clinical quizzes.",
+  description: "How Health for Her handles information submitted through forms, registrations, student accounts and weekly clinical quizzes.",
   alternates: {
     canonical: "https://womenrehab.example/legal/privacy",
   },
@@ -42,14 +42,14 @@ export default function PrivacyPage() {
         whether you open these e-mails, and we do not share your address with anyone.
       </p>
 
-      <h2>Student Accounts (My WomenRehab)</h2>
+      <h2>Student Accounts (My Health for Her)</h2>
       <p>
         If you create a free student account, we store your name, email address, study stage,
         goal and (optionally) university and city, together with a record of the learning you
         complete while signed in: the activity name, the area of the academy, the XP earned, any
         score and the date. This record is private to your account: other students and the
         public cannot see it. It is used to show you your own progress and insights. You can
-        download or permanently delete your record at any time from the My WomenRehab page. Visitors
+        download or permanently delete your record at any time from the My Health for Her page. Visitors
         without an account keep their progress only on their own device.
       </p>
 

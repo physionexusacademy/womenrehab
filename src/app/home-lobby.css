@@ -1,5 +1,5 @@
 /* ==========================================================================
-   WomenRehab Lobby — the homepage of the academy (uses tokens from nexus.css)
+   Health for Her Lobby — the homepage of the academy (uses tokens from nexus.css)
    ========================================================================== */
 
 /* ---------- hero ---------- */
@@ -194,7 +194,7 @@
   scroll-margin-top: calc(var(--nx-header-h) + 8px);
   padding: 0 0 clamp(36px, 5vw, 64px);
   border-radius: 0 0 36px 36px;
-  background: linear-gradient(180deg, #030a17 0%, #041127 100%);
+  background: linear-gradient(180deg, #fbf8f6 0%, #041127 100%);
 }
 .lobby-pass {
   display: grid;
@@ -365,7 +365,7 @@
   font-size: clamp(2rem, 4vw, 3rem);
   line-height: 1.05;
   letter-spacing: -0.035em;
-  color: #0a1f3d;
+  color: #4a4660;
 }
 .wr-sig-header p {
   max-width: 560px;
@@ -432,7 +432,7 @@
   box-shadow: 0 0 0 1px color-mix(in srgb, var(--pw-a) 30%, transparent), 0 28px 50px -30px rgba(10, 80, 110, 0.55);
 }
 .wr-vision-pathway.is-selected {
-  border-color: color-mix(in srgb, var(--pw-a) 80%, #0a1f3d);
+  border-color: color-mix(in srgb, var(--pw-a) 80%, #4a4660);
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--pw-a) 35%, transparent), 0 28px 50px -30px rgba(10, 80, 110, 0.6);
 }
 .wr-vision-pathway:focus-visible {
@@ -469,7 +469,7 @@
   font-weight: 700;
   line-height: 1.18;
   letter-spacing: -0.02em;
-  color: #0a1f3d;
+  color: #4a4660;
   text-wrap: balance;
 }
 .wr-vision-pathway > span:nth-child(3) {
@@ -532,7 +532,7 @@
   height: 38px;
   border-radius: 50%;
   color: #fff;
-  background: #0a1f3d;
+  background: #4a4660;
   box-shadow: 0 10px 20px -10px rgba(5, 30, 60, 0.7);
 }
 .wr-vision-pathway.is-selected .wr-vision-pathway-arrow {
@@ -599,7 +599,7 @@
   font-weight: 700;
   line-height: 1.12;
   letter-spacing: -0.03em;
-  color: #0a1f3d;
+  color: #4a4660;
 }
 .wr-sig-detail-lead {
   font-size: 0.9rem;
@@ -730,7 +730,7 @@
   font-size: 1.3rem;
   line-height: 1.2;
   letter-spacing: -0.02em;
-  color: #0a1f3d;
+  color: #4a4660;
 }
 .lobby-news-episode .lobby-news-title {
   color: #fff;
@@ -818,7 +818,7 @@
   .wr-sig-detail-head-main { max-width: 92%; }
   .wr-sig-detail-art { opacity: 0.14; right: -12%; width: 56%; }
   /* keep WhatsApp clear of the mobile dock on the lobby */
-  body:has(.wr-sig-explore) a[aria-label="Chat with WomenRehab on WhatsApp"] {
+  body:has(.wr-sig-explore) a[aria-label="Chat with Health for Her on WhatsApp"] {
     right: 9px;
     bottom: calc(112px + env(safe-area-inset-bottom));
   }
@@ -867,7 +867,7 @@
   font-family: var(--font-heading);
   font-size: 1.15rem;
   font-weight: 800;
-  color: #0a1f3d;
+  color: #4a4660;
 }
 .home-dir-patient .home-dir-heading svg { color: #e5484d; }
 .home-dir-learn .home-dir-heading svg { color: #0d9488; }
@@ -889,7 +889,7 @@
   min-height: 60px;
   padding: 10px 14px;
   border-radius: 16px;
-  background: #0a1f3d;
+  background: #4a4660;
   color: #fff;
   transition: background 0.15s var(--wr-ease), transform 0.15s var(--wr-ease);
 }
@@ -929,7 +929,7 @@
   background: #e6fffb;
   color: #0f766e;
 }
-.home-dir-tile strong { margin-top: 10px; font-size: 0.95rem; font-weight: 800; line-height: 1.25; color: #0a1f3d; }
+.home-dir-tile strong { margin-top: 10px; font-size: 0.95rem; font-weight: 800; line-height: 1.25; color: #4a4660; }
 .home-dir-tile small { margin-top: 3px; font-size: 0.76rem; line-height: 1.35; color: #64748b; }
 .home-dir-tile-arrow { position: absolute; right: 12px; bottom: 10px; color: #0d9488; }
 .home-dir-more {
@@ -946,7 +946,7 @@
   border-radius: 999px;
   border: 1px solid #dbe7ee;
   background: #fff;
-  color: #0a1f3d;
+  color: #4a4660;
   font-weight: 600;
 }
 .home-dir-more a:hover { border-color: #5eead4; color: #0f766e; }

@@ -1,7 +1,7 @@
 import type { Bi, ChoiceItem, Instrument } from "./types.ts";
 
 /**
- * The catalogue of outcome measures a WomenRehab physiotherapist can choose from. Every entry says where it comes from, whether its wording may be given to
+ * The catalogue of outcome measures a Health for Her physiotherapist can choose from. Every entry says where it comes from, whether its wording may be given to
  * a patient yet, and what a change means. Roman Urdu is natural spoken Roman Urdu used as a help beside the official English wording (it is not a validated
  * translation; the language used is stored with each answer). Never edit the wording of a validated instrument casually: raise its version, so older answers
  * stay tied to the exact words they were given with.

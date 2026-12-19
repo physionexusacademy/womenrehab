@@ -1,7 +1,7 @@
 /**
  * Motion policy of the whole site, in one place.
  *
- * The site's animations and 3D demonstrations (the feature tour, the cards, the Skills Lab, the Guide and its patient, WomenRehab's guide)
+ * The site's animations and 3D demonstrations (the feature tour, the cards, the Skills Lab, the Guide and its patient, Health for Her's guide)
  * are part of what it teaches with, so they PLAY BY DEFAULT, also on computers whose system setting asks for "reduced motion" (many Windows PCs
  * and laptops have it on without anybody having chosen it, and every demonstration then froze or lost the patient). A visitor who wants calm
  * says so once: with the footer switch, or with the small note shown the first time a device asks for less motion. That choice is kept in the

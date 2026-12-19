@@ -1,7 +1,7 @@
 import { BadgeCheck } from "lucide-react";
 
 /**
- * The clinical sign-off shown on teaching and patient content: WomenRehab's clinical lead has checked the content and its references.
+ * The clinical sign-off shown on teaching and patient content: Health for Her's clinical lead has checked the content and its references.
  * Server-safe (no hooks), so it costs nothing on static pages.
  */
 export const CLINICAL_REVIEWER = "the clinic";

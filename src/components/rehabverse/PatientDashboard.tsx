@@ -122,7 +122,7 @@ export function PatientDashboard({ overview, history, notifications, followup = 
     <div className="container-content pb-20 pt-6 sm:pt-9">
       <header className="rv-hero">
         <div className="rv-hero-text">
-          <p className="rv-hero-kicker">WomenRehab · <span>{patient.reference_code}</span></p>
+          <p className="rv-hero-kicker">Health for Her · <span>{patient.reference_code}</span></p>
           <h1><T en={`Hello, ${firstName}`} ru={`Assalam-o-alaikum, ${firstName}`} /></h1>
           {programme ? <p className="rv-hero-sub">{programme.title}{programme.goal ? ` — ${programme.goal}` : ""}</p> : null}
           {live && sessions.length ? <p className="rv-hero-day"><i aria-hidden="true" /> <T en={`Day ${Math.min(sessions.length, done.length + 1)} of ${sessions.length}`} ru={`Din ${Math.min(sessions.length, done.length + 1)} / ${sessions.length}`} /></p> : null}
@@ -152,7 +152,7 @@ export function PatientDashboard({ overview, history, notifications, followup = 
       <div className="mt-6 grid gap-6 lg:grid-cols-[1.15fr_0.85fr] lg:items-start">
         <div className="order-2 space-y-5 lg:order-1">
           {outcomesDue > 0 ? (
-            <Link href="/rehabverse/me/outcomes" className="rv-glass flex items-center justify-between gap-3 border-l-4 !border-l-[#0db3aa] p-4 hover:shadow-md" data-testid="outcomes-card">
+            <Link href="/rehabverse/me/outcomes" className="rv-glass flex items-center justify-between gap-3 border-l-4 !border-l-[#7aaaa1] p-4 hover:shadow-md" data-testid="outcomes-card">
               <span className="flex items-center gap-3"><ClipboardList className="h-6 w-6 shrink-0 text-teal-600" aria-hidden="true" /><span><b className="block text-[15px] text-navy-800"><T en="Questions from your physiotherapist" ru="Aap ke physiotherapist ke sawal" /></b><span className="text-[13px] text-slate-600"><T en={`${outcomesDue} short questionnaire(s) waiting for you`} ru={`${outcomesDue} chhote sawalnaame aap ke intezar mein`} /></span></span></span>
               <span className="rv-btn rv-btn-primary !min-h-[38px] !text-[13px]"><T en="Answer" ru="Jawab dein" /></span>
             </Link>
@@ -194,7 +194,7 @@ export function PatientDashboard({ overview, history, notifications, followup = 
                   { done: false, en: ["Start Day 1", "3D demos for every exercise. Feedback opens the next day."], ru: ["Din 1 shuru karein", "Har exercise ka 3D demo. Feedback se agla din khulta hai."] },
                 ].map((st, i) => (
                   <li key={i} className={"flex gap-3 " + (st.done || st.now ? "" : "opacity-60")}>
-                    <span className={"grid h-7 w-7 shrink-0 place-items-center rounded-full text-xs font-extrabold " + (st.done ? "bg-teal-500 text-white" : st.now ? "bg-[#0a1f3d] text-white" : "bg-slate-200 text-slate-500")}>{st.done ? <CheckCircle2 className="h-4 w-4" aria-hidden="true" /> : i + 1}</span>
+                    <span className={"grid h-7 w-7 shrink-0 place-items-center rounded-full text-xs font-extrabold " + (st.done ? "bg-teal-500 text-white" : st.now ? "bg-[#4a4660] text-white" : "bg-slate-200 text-slate-500")}>{st.done ? <CheckCircle2 className="h-4 w-4" aria-hidden="true" /> : i + 1}</span>
                     <span><b className="block text-[14px] text-navy-800"><T en={st.en[0]} ru={st.ru[0]} /></b><span className="block text-[13px] leading-5 text-slate-600"><T en={st.en[1]} ru={st.ru[1]} /></span></span>
                   </li>
                 ))}
@@ -253,7 +253,7 @@ export function PatientDashboard({ overview, history, notifications, followup = 
                   const clickable = s.status !== "locked";
                   const body = (
                     <>
-                      <span className={"grid h-9 w-9 shrink-0 place-items-center rounded-xl text-sm font-extrabold " + (s.status === "reviewed" ? "bg-[#0a1f3d] text-white" : s.status === "unlocked" ? "bg-teal-500 text-white" : s.status === "awaiting_review" ? "bg-amber-100 text-amber-800" : "bg-slate-100 text-slate-400")}>
+                      <span className={"grid h-9 w-9 shrink-0 place-items-center rounded-xl text-sm font-extrabold " + (s.status === "reviewed" ? "bg-[#4a4660] text-white" : s.status === "unlocked" ? "bg-teal-500 text-white" : s.status === "awaiting_review" ? "bg-amber-100 text-amber-800" : "bg-slate-100 text-slate-400")}>
                         {s.status === "locked" ? <Lock className="h-4 w-4" aria-hidden="true" /> : s.status === "reviewed" ? <CheckCircle2 className="h-4.5 w-4.5" aria-hidden="true" /> : s.day_number}
                       </span>
                       <span className="min-w-0 flex-1">
@@ -298,8 +298,8 @@ export function PatientDashboard({ overview, history, notifications, followup = 
                     series={[
                       { name: lang === "ru" ? "Pehle" : "Before", colour: "#94a3b8", points: logged.map((d) => point(d, "before")) },
                       { name: lang === "ru" ? "Dauran" : "During", colour: "#d99a00", points: logged.map((d) => point(d, "during")) },
-                      { name: lang === "ru" ? "Foran baad" : "After", colour: "#0db3aa", points: logged.map((d) => point(d, "immediately_after")) },
-                      ...(history?.baseline_pain !== null && history?.baseline_pain !== undefined ? [{ name: lang === "ru" ? "Shuru ka dard" : "Starting pain", colour: "#0a1f3d", dashed: true, points: logged.map(() => history.baseline_pain) }] : []),
+                      { name: lang === "ru" ? "Foran baad" : "After", colour: "#7aaaa1", points: logged.map((d) => point(d, "immediately_after")) },
+                      ...(history?.baseline_pain !== null && history?.baseline_pain !== undefined ? [{ name: lang === "ru" ? "Shuru ka dard" : "Starting pain", colour: "#4a4660", dashed: true, points: logged.map(() => history.baseline_pain) }] : []),
                     ]}
                   />
                 </div>
@@ -310,8 +310,8 @@ export function PatientDashboard({ overview, history, notifications, followup = 
                     labels={labels.map((l) => l.replace(/^(Day|Din) /, "D"))}
                     series={[
                       { name: lang === "ru" ? "Usi din baad" : "Later that day", colour: "#7c8cf8", points: logged.map((d) => point(d, "later_same_day")) },
-                      { name: lang === "ru" ? "Agle din" : "Next day", colour: "#0db3aa", points: logged.map((d) => point(d, "24h")) },
-                      { name: lang === "ru" ? "48 ghante" : "48 hours", colour: "#0a1f3d", points: logged.map((d) => point(d, "48h")) },
+                      { name: lang === "ru" ? "Agle din" : "Next day", colour: "#7aaaa1", points: logged.map((d) => point(d, "24h")) },
+                      { name: lang === "ru" ? "48 ghante" : "48 hours", colour: "#4a4660", points: logged.map((d) => point(d, "48h")) },
                     ]}
                   />
                 </div>
@@ -361,7 +361,7 @@ export function PatientDashboard({ overview, history, notifications, followup = 
                 setDataNote(lang === "ru" ? "Aap ki copy download ho gayi." : "Your copy was downloaded.");
               })}><Download className="h-4 w-4" aria-hidden="true" /> <T en="Download my data" ru="Mera data download karein" /></button>
               <button type="button" className="rv-btn rv-btn-danger !min-h-[40px] !text-[13px]" disabled={pending} onClick={() => {
-                if (!window.confirm(lang === "ru" ? "Kya aap clinic se apna WomenRehab account aur record delete karne ko kehna chahte hain?" : "Ask the clinic to delete your WomenRehab account and records?")) return;
+                if (!window.confirm(lang === "ru" ? "Kya aap clinic se apna Health for Her account aur record delete karne ko kehna chahte hain?" : "Ask the clinic to delete your Health for Her account and records?")) return;
                 startTransition(async () => {
                   const r = await requestDeletionAction();
                   setDataNote(r.ok ? (lang === "ru" ? "Aap ki request clinic ko bhej di gayi. Wo aap se email par rabta karenge." : "Your request was sent to the clinic. They will contact you by email.") : (lang === "ru" ? "Request nahi bheji ja saki. Dobara koshish karein." : "Could not send the request. Please try again."));

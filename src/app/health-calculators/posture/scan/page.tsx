@@ -11,23 +11,23 @@ export const metadata: Metadata = {
   title: "Full Posture Scan (3D) With Your Phone | 4 Views",
   description:
     "Free four-view posture scan with your phone (front, side, back, forward bend) on a 3D skeleton, every number with its margin of error. Nothing is uploaded.",
-  keywords: ["posture scan", "3D posture", "posture assessment app", "forward head posture", "shoulder level", "physiotherapy posture screen", "WomenRehab"],
+  keywords: ["posture scan", "3D posture", "posture assessment app", "forward head posture", "shoulder level", "physiotherapy posture screen", "Health for Her"],
   alternates: { canonical: url },
-  openGraph: { title: "Full Posture Scan (3D) | WomenRehab", description: "Four phone views turned into angles and an illustrative 3D skeleton, with every number shown with its margin of error. Nothing leaves your device.", url, siteName: "WomenRehab", type: "website", images: [{ url: "https://womenrehab.example/images/founder-dr-author.jpg", width: 1200, height: 630, alt: "WomenRehab full posture scan" }] },
+  openGraph: { title: "Full Posture Scan (3D) | Health for Her", description: "Four phone views turned into angles and an illustrative 3D skeleton, with every number shown with its margin of error. Nothing leaves your device.", url, siteName: "Health for Her", type: "website", images: [{ url: "https://womenrehab.example/images/founder-dr-author.jpg", width: 1200, height: 630, alt: "Health for Her full posture scan" }] },
   robots: { index: true, follow: true },
 };
 
 const toolJsonLd = {
   "@context": "https://schema.org",
   "@type": "WebApplication",
-  name: "WomenRehab Full Posture Scan",
+  name: "Health for Her Full Posture Scan",
   description: "A free four-view posture screen read from a phone camera on the user's own device, with an illustrative 3D skeleton, for students and the public. A screening aid, not a diagnosis.",
   url,
   applicationCategory: "HealthApplication",
   operatingSystem: "Any",
   isAccessibleForFree: true,
   offers: { "@type": "Offer", price: "0", priceCurrency: "PKR" },
-  provider: { "@type": "Organization", name: "WomenRehab", url: "https://womenrehab.example" },
+  provider: { "@type": "Organization", name: "Health for Her", url: "https://womenrehab.example" },
 };
 
 export default function Page() {

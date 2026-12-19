@@ -1,5 +1,5 @@
 /**
- * WomenRehab Full Posture Scan: four short captures (front, side, back, forward bend) put together into one picture of how a person stands.
+ * Health for Her Full Posture Scan: four short captures (front, side, back, forward bend) put together into one picture of how a person stands.
  *
  * Pure functions on the pose model's landmarks (no browser code), like measures.ts, so every number can be tested with worked examples
  * (scripts/validate-posture-scan.ts). The front and side views are read by measures.ts; this file adds the BACK view, the FORWARD BEND

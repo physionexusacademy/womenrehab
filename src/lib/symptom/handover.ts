@@ -1,5 +1,5 @@
 /**
- * Carrying the public symptom checker's answers over to a WomenRehab assessment. The answers travel only in this browser tab (sessionStorage), never to a
+ * Carrying the public symptom checker's answers over to a Health for Her assessment. The answers travel only in this browser tab (sessionStorage), never to a
  * server until the person sends the assessment, and the receiving side checks every id against the checker's own lists, because anything in storage can be edited.
  */
 import { commonHistoryOptions, type RegionId } from "../msk-symptom-checker.ts";
@@ -10,7 +10,7 @@ const MAX_AGE_MS = 6 * 60 * 60 * 1000;
 
 export type Handover = { v: 1; region: RegionId; answers: string[]; language: "en" | "ru"; at: number };
 
-/** What the WomenRehab questions can be pre-filled with: its own "how did it start" ids (only where the meaning is the same), the impact id, location and clues. */
+/** What the Health for Her questions can be pre-filled with: its own "how did it start" ids (only where the meaning is the same), the impact id, location and clues. */
 export type HandoverFlow = { region: RegionId; onset: string; impact: string; location: string; clues: string[] };
 
 const ONSET_FROM_CHECKER: Record<string, string> = { onset_trauma: "sudden", onset_gradual: "gradual" };

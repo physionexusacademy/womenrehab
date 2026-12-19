@@ -20,7 +20,7 @@ const ONSET: Record<string, { en: string; ru: string }> = {
 };
 
 /**
- * Talking to the WomenRehab assistant instead of filling in the form. It fills in the same assessment form as the conversation goes on; at the
+ * Talking to the Health for Her assistant instead of filling in the form. It fills in the same assessment form as the conversation goes on; at the
  * end the patient reviews what was noted and the normal questionnaire (with its safety questions) takes over, so nothing is submitted
  * without the patient checking it. "Use the normal form" is always one tap away.
  */
@@ -162,8 +162,8 @@ export function IntakeChat({ ageYears, womenLine: women }: { ageYears?: number; 
   const answered = messages.some((m) => m.role === "patient");
   return (
     <div className="mx-auto grid max-w-5xl gap-6 lg:grid-cols-[1.3fr_0.7fr] lg:items-start">
-      <section className="rv-glass ck-card ck-card--fixed" aria-label="Conversation with the WomenRehab assistant">
-        <ChatTop title={<T en="WomenRehab assistant" ru="WomenRehab assistant" />} onAction={() => toForm("area", "abandoned")} actionLabel={<T en="Use the normal form" ru="Normal form istemal karein" />} />
+      <section className="rv-glass ck-card ck-card--fixed" aria-label="Conversation with the Health for Her assistant">
+        <ChatTop title={<T en="Health for Her assistant" ru="Health for Her assistant" />} onAction={() => toForm("area", "abandoned")} actionLabel={<T en="Use the normal form" ru="Normal form istemal karein" />} />
         {!answered ? <HowItWorks /> : null}
         <Progress done={prog.done} total={prog.total} />
         <ChatLog messages={messages} sending={sending} typingLabel="The assistant is typing" highlightLast={!finished} />
@@ -191,7 +191,7 @@ export function IntakeChat({ ageYears, womenLine: women }: { ageYears?: number; 
         <p className="text-[12.5px] font-extrabold uppercase tracking-wide text-teal-800"><T en="What I have noted so far" ru="Ab tak maine kya note kiya" /></p>
         <div className="flex items-center gap-3">
           <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-slate-100" role="progressbar" aria-valuemin={0} aria-valuemax={prog.total} aria-valuenow={prog.done}>
-            <div className="h-full rounded-full bg-gradient-to-r from-[#0a1f3d] to-[#0db3aa] transition-[width] duration-300" style={{ width: `${(prog.done / prog.total) * 100}%` }} />
+            <div className="h-full rounded-full bg-gradient-to-r from-[#4a4660] to-[#7aaaa1] transition-[width] duration-300" style={{ width: `${(prog.done / prog.total) * 100}%` }} />
           </div>
           <span className="text-xs font-bold text-slate-500">{prog.done}/{prog.total}</span>
         </div>

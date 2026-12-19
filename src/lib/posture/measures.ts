@@ -1,5 +1,5 @@
 /**
- * WomenRehab posture screen: what is measured from one phone picture, and how.
+ * Health for Her posture screen: what is measured from one phone picture, and how.
  *
  * Pure functions on the pose model's landmarks (no browser code), so every number can be tested with worked examples (scripts/validate-posture.ts) and the same code runs
  * in the page and in the validators. Everything is worked out in PIXELS (x times width, y times height), never in the normalised square, and every distance is given as

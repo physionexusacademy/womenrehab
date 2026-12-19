@@ -1,5 +1,5 @@
 /**
- * Pure movement maths for WomenRehab exercise demonstrations (no three.js): turns an exercise's
+ * Pure movement maths for Health for Her exercise demonstrations (no three.js): turns an exercise's
  * poses into a repeating timeline and samples the body pose at any moment.
  */
 import type { JointAngles, Pose, Side } from "../virtual-patient/engine.ts";

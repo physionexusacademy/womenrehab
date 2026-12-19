@@ -1,5 +1,5 @@
 /**
- * The warm-up before a WomenRehab day.
+ * The warm-up before a Health for Her day.
  *
  * Group with the camera layer (the AI group): a short Rehab Game picked from the body region of today's exercises. The game page reports back through this browser's
  * sessionStorage (no database column, no extra research event), so nothing here changes the study's record.

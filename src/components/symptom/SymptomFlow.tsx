@@ -1,8 +1,8 @@
 "use client";
 
 /**
- * The symptom checker's questions inside the WomenRehab assessment: the same body pictures, the same location choices and the same symptom
- * clues as the public checker (same dark console look), but with WomenRehab's own "how did it start / how long" options and without a second
+ * The symptom checker's questions inside the Health for Her assessment: the same body pictures, the same location choices and the same symptom
+ * clues as the public checker (same dark console look), but with Health for Her's own "how did it start / how long" options and without a second
  * safety step (the assessment has its own, fuller safety questions) or a result (the result comes after the physiotherapist's form is sent).
  *
  * It only collects answers; the wizard turns them into the assessment and the server builds the screening snapshot from the raw answers.
@@ -19,7 +19,7 @@ import { ageBandForYears } from "@/lib/symptom/snapshot";
 
 export type FlowAnswers = {
   region: RegionId | null;
-  /** WomenRehab ids (INTAKE_ONSET / INTAKE_DURATION) and the checker's own impact id. */
+  /** Health for Her ids (INTAKE_ONSET / INTAKE_DURATION) and the checker's own impact id. */
   onset: string;
   duration: string;
   impact: string;

@@ -1,7 +1,7 @@
-WomenRehab recorded voice (female)
+Health for Her recorded voice (female)
 ==================================
 
-These files are recordings of synthetic female voices reading the WomenRehab guide, the exercise cues and the women's health content
+These files are recordings of synthetic female voices reading the Health for Her guide, the exercise cues and the women's health content
 (intake step and learn cards): English with the voice "af_heart" and Roman Urdu with the Hindi/Urdu female voice "hf_alpha".
 No real person's voice was recorded or cloned. Nothing is generated on the visitor's device: the browser only plays these small files.
 

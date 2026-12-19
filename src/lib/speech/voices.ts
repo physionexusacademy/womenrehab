@@ -2,7 +2,7 @@
  * Reading text aloud: the Guide's recorded voice (see recorded.ts). The therapist is a man, so the voice is a man's (George).
  *
  * There is no speech synthesiser any more, neither the device's nor a built-in one: a synthetic voice sounded robotic, and a neural voice
- * is too heavy to run on a visitor's phone. So a line is spoken only when it was recorded (the 3D guide and demonstrations, the WomenRehab
+ * is too heavy to run on a visitor's phone. So a line is spoken only when it was recorded (the 3D guide and demonstrations, the Health for Her
  * guide and exercise cues, and lessons as they are recorded), in English (George) and in Roman Urdu (Psi); otherwise it is shown as text.
  * Everything here is safe to import on the server: the helpers simply do nothing there.
  */

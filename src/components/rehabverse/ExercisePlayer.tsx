@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * WomenRehab 3D exercise demonstration. The WomenRehab virtual physiotherapist guide performs the real
+ * Health for Her 3D exercise demonstration. The Health for Her virtual physiotherapist guide performs the real
  * movement (poses over time on the Virtual Patient model): starting position, controlled movement,
  * end position, return, with views, slow motion, replay, optional "common mistake" and subtitles.
  * Reuses the shared exam-room engine (one patient model per page).
@@ -228,11 +228,11 @@ export function buildRig(room: ExamRoom, exercise: ExerciseDef, side: Side, faul
   const lateral = (s: number) => new THREE.Vector3(s * (side === "left" ? 1 : -1), 0, 0).applyQuaternion(root.quaternion);
   if (lying) {
     const box = room.bounds();
-    const mat = mesh(new THREE.BoxGeometry(0.64, 0.016, 1.8), "#0db3aa", 0.7);
+    const mat = mesh(new THREE.BoxGeometry(0.64, 0.016, 1.8), "#7aaaa1", 0.7);
     mat.position.set((box.min.x + box.max.x) / 2, 0.008, (box.min.z + box.max.z) / 2);
     mat.visible = !onPlinth;
   } else if (pos === "kneeling") {
-    const mat = mesh(new THREE.BoxGeometry(0.62, 0.016, 0.9), "#0db3aa", 0.7);
+    const mat = mesh(new THREE.BoxGeometry(0.62, 0.016, 0.9), "#7aaaa1", 0.7);
     mat.position.set(rootPos.x, 0.008, rootPos.z);
   }
   let stepTop = 0;
@@ -791,7 +791,7 @@ export default function ExercisePlayer({ exercise, lang, side: sideProp, reps, a
               <p className="text-sm font-bold leading-5 text-navy-800">{title}</p>
             </div>
             <div className="pointer-events-none absolute right-2.5 top-2.5 flex flex-col items-end gap-1.5">
-              {reps_ ? <span className="rounded-full bg-[#0a1f3d]/90 px-2.5 py-1 text-xs font-bold text-white">{lang === "ru" ? "Rep" : "Rep"} {Math.min(rep, reps_)}/{reps_}</span> : null}
+              {reps_ ? <span className="rounded-full bg-[#4a4660]/90 px-2.5 py-1 text-xs font-bold text-white">{lang === "ru" ? "Rep" : "Rep"} {Math.min(rep, reps_)}/{reps_}</span> : null}
               {breath ? <span className="rounded-full bg-white/90 px-2.5 py-1 text-[11px] font-bold text-teal-800">{text(lang, BREATH_LABEL[breath])}</span> : null}
             </div>
             {showMistake && hasMistake ? (
@@ -799,7 +799,7 @@ export default function ExercisePlayer({ exercise, lang, side: sideProp, reps, a
                 <AlertTriangle className="mr-1 inline h-3.5 w-3.5" aria-hidden="true" /> {text(lang, exercise.motion.mistake!.text)}
               </p>
             ) : null}
-            <div className="pointer-events-none absolute inset-x-2.5 bottom-2.5 rounded-2xl rounded-bl-sm bg-[#0a1f3d]/90 px-3 py-2 text-[13px] font-semibold leading-5 text-white shadow-lg" aria-live="polite">
+            <div className="pointer-events-none absolute inset-x-2.5 bottom-2.5 rounded-2xl rounded-bl-sm bg-[#4a4660]/90 px-3 py-2 text-[13px] font-semibold leading-5 text-white shadow-lg" aria-live="polite">
               <span className="mr-1 text-teal-300">{lang === "ru" ? "Guide:" : "Guide:"}</span> {line}
             </div>
           </>
@@ -815,14 +815,14 @@ export default function ExercisePlayer({ exercise, lang, side: sideProp, reps, a
           </button>
           <div className="inline-flex rounded-full border border-slate-200 p-0.5" role="group" aria-label="Speed">
             {[1, 0.5, 0.25].map((s) => (
-              <button key={s} type="button" onClick={() => setSpeed(s)} aria-pressed={speed === s} className={"rounded-full px-2.5 py-1 text-xs font-bold " + (speed === s ? "bg-[#0a1f3d] text-white" : "text-slate-600")}>
+              <button key={s} type="button" onClick={() => setSpeed(s)} aria-pressed={speed === s} className={"rounded-full px-2.5 py-1 text-xs font-bold " + (speed === s ? "bg-[#4a4660] text-white" : "text-slate-600")}>
                 {s === 1 ? "1×" : s === 0.5 ? "½×" : "¼×"}
               </button>
             ))}
           </div>
           <div className="inline-flex rounded-full border border-slate-200 p-0.5" role="group" aria-label="View">
             {views.map((v) => (
-              <button key={v} type="button" onClick={() => setView(v)} aria-pressed={view === v} className={"rounded-full px-2.5 py-1 text-xs font-bold " + (view === v ? "bg-[#0a1f3d] text-white" : "text-slate-600")}>
+              <button key={v} type="button" onClick={() => setView(v)} aria-pressed={view === v} className={"rounded-full px-2.5 py-1 text-xs font-bold " + (view === v ? "bg-[#4a4660] text-white" : "text-slate-600")}>
                 {text(lang, VIEW_LABEL[v])}
               </button>
             ))}
@@ -830,7 +830,7 @@ export default function ExercisePlayer({ exercise, lang, side: sideProp, reps, a
           {exercise.motion.sided ? (
             <div className="inline-flex rounded-full border border-slate-200 p-0.5" role="group" aria-label="Side">
               {(["left", "right"] as Side[]).map((s) => (
-                <button key={s} type="button" onClick={() => setSide(s)} aria-pressed={side === s} className={"rounded-full px-2.5 py-1 text-xs font-bold capitalize " + (side === s ? "bg-[#0a1f3d] text-white" : "text-slate-600")}>
+                <button key={s} type="button" onClick={() => setSide(s)} aria-pressed={side === s} className={"rounded-full px-2.5 py-1 text-xs font-bold capitalize " + (side === s ? "bg-[#4a4660] text-white" : "text-slate-600")}>
                   {lang === "ru" ? (s === "left" ? "Left" : "Right") : s}
                 </button>
               ))}

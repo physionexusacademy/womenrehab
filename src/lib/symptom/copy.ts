@@ -1,6 +1,6 @@
 /**
  * Every word the checker screen says itself (the medical content is in ru.ts). Kept apart from the screen so the public checker and the
- * WomenRehab intake can show the same questions with the same words. "ru" is natural spoken Roman Urdu mixed with English, the way a
+ * Health for Her intake can show the same questions with the same words. "ru" is natural spoken Roman Urdu mixed with English, the way a
  * clinic talks, never formal Urdu. scripts/validate-symptom-checker-ru.ts checks both languages have every key.
  */
 import type { CheckerLang } from "./ru.ts";
@@ -65,7 +65,7 @@ export type CheckerCopy = {
     handoverButton: string;
   };
   language: string;
-  /** The words only the WomenRehab intake adds around the same questions. */
+  /** The words only the Health for Her intake adds around the same questions. */
   rehab: {
     kicker: string;
     historyTitle: string;
@@ -90,7 +90,7 @@ export type CheckerCopy = {
 const en: CheckerCopy = {
   emergencyLead: "Emergency?",
   emergencyBody: "Chest pain, trouble breathing, sudden weakness or numbness, or loss of bladder/bowel control — call your local emergency number now (1122 in much of Pakistan). This tool is not for emergencies.",
-  kicker: "WomenRehab MSK Screening Assistant",
+  kicker: "Health for Her MSK Screening Assistant",
   badge: "Adults 18+ · Clinical screening",
   steps: ["Body area", "Your history", "Pain location", "Symptoms", "Safety check", "Result"],
   stepOf: (n, total) => `Step ${n} / ${total}`,
@@ -157,16 +157,16 @@ const en: CheckerCopy = {
     noneTitle: "No single pattern stands out strongly",
     noneBody: "Your answers are not specific enough for a useful ranking. An in-person assessment can clarify the source of symptoms.",
     exercisesTitle: (area) => `See gentle ${area} exercises in 3D`,
-    exercisesBody: (count) => `${count} exercises performed step by step by the WomenRehab virtual physiotherapist, in English or Roman Urdu. They are for learning, not a prescription: stop if pain increases, and have it assessed if it is not settling.`,
+    exercisesBody: (count) => `${count} exercises performed step by step by the Health for Her virtual physiotherapist, in English or Roman Urdu. They are for learning, not a prescription: stop if pain increases, and have it assessed if it is not settling.`,
     exercisesLink: "Open the exercise library",
     needTitle: "Need a professional assessment?",
-    needBody: "Book with WomenRehab for examination, confirmation of the clinical pattern and an individualized management plan.",
+    needBody: "Book with Health for Her for examination, confirmation of the clinical pattern and an individualized management plan.",
     book: "Book Appointment",
     home: "Request Home Visit",
     disclaimer: "This screening result does not replace physical examination, neurologic/vascular testing, imaging when indicated, or medical diagnosis. Your answers stay in this browser tab and are not saved.",
     handoverTitle: "Want a physiotherapist to look at this?",
-    handoverBody: "Continue in WomenRehab: your answers are carried over, you check them and add a few more details, and your physiotherapist reviews everything and prepares a programme. You need a WomenRehab account (the clinic approves new accounts).",
-    handoverButton: "Send to a physiotherapist in WomenRehab",
+    handoverBody: "Continue in Health for Her: your answers are carried over, you check them and add a few more details, and your physiotherapist reviews everything and prepares a programme. You need a Health for Her account (the clinic approves new accounts).",
+    handoverButton: "Send to a physiotherapist in Health for Her",
   },
   language: "Language",
   rehab: {
@@ -193,7 +193,7 @@ const en: CheckerCopy = {
 const ru: CheckerCopy = {
   emergencyLead: "Emergency hai?",
   emergencyBody: "Seene mein dard, saans lene mein mushkil, achanak kamzori ya sunn ho jana, ya peshab/pakhane par control na rehna — abhi emergency number par call karein (Pakistan mein aam tor par 1122). Yeh tool emergency ke liye nahi hai.",
-  kicker: "WomenRehab MSK Screening Assistant",
+  kicker: "Health for Her MSK Screening Assistant",
   badge: "Adults 18+ · Clinical screening",
   steps: ["Body ka hissa", "Aap ki history", "Dard ki jagah", "Symptoms", "Safety check", "Result"],
   stepOf: (n, total) => `Step ${n} / ${total}`,
@@ -260,16 +260,16 @@ const ru: CheckerCopy = {
     noneTitle: "Koi ek pattern wazeh tor par nazar nahi aa raha",
     noneBody: "Aap ke jawab itne specific nahi ke kaam ki ranking ban sake. In-person assessment se masle ka source saaf ho sakta hai.",
     exercisesTitle: (area) => `Halki ${area} exercises 3D mein dekhein`,
-    exercisesBody: (count) => `${count} exercises, WomenRehab ka virtual physiotherapist step by step karke dikhata hai, English ya Roman Urdu mein. Yeh seekhne ke liye hain, prescription nahi: dard barhe to ruk jayein, aur agar theek na ho raha ho to assess karwayein.`,
+    exercisesBody: (count) => `${count} exercises, Health for Her ka virtual physiotherapist step by step karke dikhata hai, English ya Roman Urdu mein. Yeh seekhne ke liye hain, prescription nahi: dard barhe to ruk jayein, aur agar theek na ho raha ho to assess karwayein.`,
     exercisesLink: "Exercise library kholein",
     needTitle: "Professional assessment chahiye?",
-    needBody: "WomenRehab ke saath book karein: examination, clinical pattern ki confirmation aur aap ke liye individualized management plan.",
+    needBody: "Health for Her ke saath book karein: examination, clinical pattern ki confirmation aur aap ke liye individualized management plan.",
     book: "Appointment Book Karein",
     home: "Home Visit Request Karein",
     disclaimer: "Yeh screening result physical examination, neurologic/vascular testing, zaroorat par imaging ya medical diagnosis ka badal nahi hai. Aap ke jawab sirf is browser tab mein rehte hain, save nahi hote.",
     handoverTitle: "Chahte hain koi physiotherapist isay dekhe?",
-    handoverBody: "WomenRehab mein aage barhein: aap ke jawab saath chale jate hain, aap unhein check karke kuch aur tafseel dete hain, aur aap ka physiotherapist sab kuch review karke programme tayyar karta hai. Iske liye WomenRehab account chahiye (naye account ko clinic approve karta hai).",
-    handoverButton: "WomenRehab mein physiotherapist ko bhejein",
+    handoverBody: "Health for Her mein aage barhein: aap ke jawab saath chale jate hain, aap unhein check karke kuch aur tafseel dete hain, aur aap ka physiotherapist sab kuch review karke programme tayyar karta hai. Iske liye Health for Her account chahiye (naye account ko clinic approve karta hai).",
+    handoverButton: "Health for Her mein physiotherapist ko bhejein",
   },
   language: "Zubaan",
   rehab: {

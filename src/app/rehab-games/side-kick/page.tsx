@@ -11,10 +11,10 @@ const url = "https://womenrehab.example/rehab-games/side-kick";
 export const metadata: Metadata = {
   title: "Side Kick | Camera Exercise Game",
   description: "Swing your leg out to the side to hit glowing balls. A hip abduction exercise game that measures your leg angle with your camera. Free, runs in your browser.",
-  keywords: ["rehab games", "physiotherapy exercise game", "camera exercise game", "Side Kick", "WomenRehab"],
+  keywords: ["rehab games", "physiotherapy exercise game", "camera exercise game", "Side Kick", "Health for Her"],
   alternates: { canonical: url },
-  openGraph: { title: "Side Kick | WomenRehab", description: "Swing your leg out to the side to hit glowing balls. A hip abduction exercise game that measures your leg angle with your camera. Free, runs in your browser.", url, siteName: "WomenRehab", type: "website", images: DEFAULT_OG_IMAGES },
-  twitter: { card: "summary_large_image", title: "Side Kick | WomenRehab", description: "Swing your leg out to the side to hit glowing balls. A hip abduction exercise game that measures your leg angle with your camera. Free, runs in your browser.", images: ["https://womenrehab.example/images/wr-logo.png"] },
+  openGraph: { title: "Side Kick | Health for Her", description: "Swing your leg out to the side to hit glowing balls. A hip abduction exercise game that measures your leg angle with your camera. Free, runs in your browser.", url, siteName: "Health for Her", type: "website", images: DEFAULT_OG_IMAGES },
+  twitter: { card: "summary_large_image", title: "Side Kick | Health for Her", description: "Swing your leg out to the side to hit glowing balls. A hip abduction exercise game that measures your leg angle with your camera. Free, runs in your browser.", images: ["https://womenrehab.example/images/wr-logo.png"] },
   robots: { index: true, follow: true },
 };
 

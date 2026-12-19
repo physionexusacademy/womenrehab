@@ -1,4 +1,4 @@
-/** Shapes returned by the WomenRehab database functions (see supabase/migrations/20261114120000_rehabverse.sql). */
+/** Shapes returned by the Health for Her database functions (see supabase/migrations/20261114120000_rehabverse.sql). */
 
 export type AssessmentStatus =
   | "submitted" | "needs_clinical_assessment" | "in_review" | "cleared_for_programme" | "programme_created" | "closed";

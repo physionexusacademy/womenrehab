@@ -38,7 +38,7 @@ export async function ReviewView() {
     <div className="space-y-4" data-ai-review-page data-pack-version={pack.version}>
       <div>
         <Link href="/admin/rehabverse/ai-pilot" className="inline-flex items-center gap-1.5 text-[13px] font-bold text-teal-700 hover:underline"><ArrowLeft className="h-4 w-4" aria-hidden="true" /> AI pilot</Link>
-        <p className="rv-h mt-2">WomenRehab</p>
+        <p className="rv-h mt-2">Health for Her</p>
         <h1 className="font-heading text-2xl font-bold text-navy-800">AI review pack</h1>
         <p className="max-w-3xl text-[13.5px] text-slate-600">
           Everything the three AI assistants say and are told, built from the code that is live right now, so it cannot drift from what patients see. Version <code className="rounded bg-slate-100 px-1.5 py-0.5 text-[13px]">{pack.version}</code>: any change to a prompt, a sentence, a rule or a sample changes this number, and a sign-off always names the version it covers.

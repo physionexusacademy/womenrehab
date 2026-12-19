@@ -1,5 +1,5 @@
 /**
- * The bridge from "where does it hurt?" to the 3D exercise library: which WomenRehab region belongs to a body area on the homepage body map,
+ * The bridge from "where does it hurt?" to the 3D exercise library: which Health for Her region belongs to a body area on the homepage body map,
  * a region of the symptom checker, or an area of the Conditions guide. Small and static (no exercise data), so any page can import it.
  * `REGION_COUNTS` is the number of exercises the library shows for a region; scripts/validate-rehabverse-library.ts fails when it is stale.
  */

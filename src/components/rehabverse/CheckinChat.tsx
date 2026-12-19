@@ -104,7 +104,7 @@ export function CheckinChat({ sessionId, point, onFill, onConversation }: { sess
   if (phase === "closed") {
     return (
       <button type="button" onClick={() => setPhase("notice")} className="rv-glass flex w-full items-center gap-3 p-3.5 text-left" data-rv-checkin="closed">
-        <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-gradient-to-br from-[#0a1f3d] to-[#0db3aa] text-white"><Sparkles className="h-5 w-5" aria-hidden="true" /></span>
+        <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-gradient-to-br from-[#4a4660] to-[#7aaaa1] text-white"><Sparkles className="h-5 w-5" aria-hidden="true" /></span>
         <span className="min-w-0 flex-1"><span className="block font-heading text-[15px] font-bold text-navy-800"><T en="Answer by chat instead" ru="Chat ke zariye jawab dein" /> <span className="rv-chip ml-1 align-middle text-[11px]">AI</span></span><span className="block text-[13px] leading-5 text-slate-600"><T en="An AI assistant asks the questions one at a time and fills in this form for you to check." ru="Ek AI assistant sawal ek ek karke poochta hai aur ye form bhar deta hai taake aap check kar lein." /></span></span>
         <ChevronDown className="h-5 w-5 shrink-0 text-slate-400" aria-hidden="true" />
       </button>

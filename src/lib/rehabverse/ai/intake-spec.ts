@@ -1,7 +1,7 @@
 import { INTAKE_DURATION, INTAKE_REGIONS, INTAKE_SYMPTOMS } from "../intake.ts";
 
 /**
- * What the intake assistant collects: exactly the fields of the WomenRehab assessment form, so a conversation fills the same record a patient
+ * What the intake assistant collects: exactly the fields of the Health for Her assessment form, so a conversation fills the same record a patient
  * would fill by hand. Pure code (no server imports) so the validator can test every rule without a model.
  */
 export type Lang = "en" | "ru";

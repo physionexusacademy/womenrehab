@@ -113,7 +113,7 @@ export const NOTED_FOR_PHYSIO: Record<Lang, string> = {
   ru: "Maine ye aap ke physiotherapist ke liye note kar liya hai.",
 };
 
-/** The pain answer reuses the wording of the guide that is already shown throughout WomenRehab (src/lib/rehabverse/guide.ts, TOPIC_PAIN). */
+/** The pain answer reuses the wording of the guide that is already shown throughout Health for Her (src/lib/rehabverse/guide.ts, TOPIC_PAIN). */
 const PAIN: Record<Lang, string> = {
   en: "A mild to moderate ache or stretch can be normal while you get stronger. But sharp, severe or worsening pain is not okay: stop, rest, and tell your physiotherapist in your feedback. Your physiotherapist sets the limit that is right for you. If you felt a pop, tearing, dizziness, chest pain or new numbness or weakness, stop now and get help.",
   ru: "Halka se darmiyana dard ya khinchao exercise mein normal ho sakta hai jab aap mazboot ho rahe hon. Lekin tez, shadeed ya barhta hua dard theek nahi: ruk jayein, aaram karein aur apne physiotherapist ko feedback mein bataein. Aap ke liye sahi hadd aap ke physiotherapist tay karte hain. Agar pop, phatne jaisa ehsas, chakkar, seene mein dard ya naya sunn-pan ya kamzori mehsoos hui to abhi ruk jayein aur madad lein.",

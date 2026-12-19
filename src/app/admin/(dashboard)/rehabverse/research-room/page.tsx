@@ -14,7 +14,7 @@ import { StudySetup } from "@/components/rehabverse/research-room/StudySetup";
 import { requireAdmin } from "@/lib/supabase/require-admin";
 
 export const dynamic = "force-dynamic";
-export const metadata = { title: "WomenRehab — Research Room" };
+export const metadata = { title: "Health for Her — Research Room" };
 
 export default async function ResearchRoom() {
   await requireAdmin();
@@ -38,7 +38,7 @@ export default async function ResearchRoom() {
     <div className="space-y-5">
       <div>
         <Link href="/admin/rehabverse" className="text-[13px] font-bold text-teal-700 hover:underline">← Inbox</Link>
-        <p className="rv-h mt-2">WomenRehab</p>
+        <p className="rv-h mt-2">Health for Her</p>
         <h1 className="flex items-center gap-2 font-heading text-2xl font-bold text-navy-800"><FlaskConical className="h-6 w-6 text-teal-600" aria-hidden="true" /> Research Room</h1>
         <p className="text-[13.5px] text-slate-600">Run the randomised trial here: set up the study, keep the allocation list hidden, screen and enrol people, and follow recruitment. The <Link href="/admin/rehabverse/research" className="font-bold text-teal-700 underline">research record</Link> holds the de-identified data.</p>
       </div>

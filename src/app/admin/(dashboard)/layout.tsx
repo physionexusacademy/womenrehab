@@ -1,4 +1,4 @@
-// Generated for the RehabVerse-only build: a lean clinician area (the WomenRehab admin sections do not exist here).
+// Generated for the RehabVerse-only build: a lean clinician area (the Health for Her admin sections do not exist here).
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
@@ -26,7 +26,7 @@ export default async function RehabVerseAdminLayout({ children }: { children: Re
   return (
     <div style={{ minHeight: "100vh" }}>
       <header style={{ display: "flex", flexWrap: "wrap", gap: 16, alignItems: "center", padding: "12px 20px", borderBottom: "1px solid rgba(128,128,128,.3)" }}>
-        <strong>WomenRehab clinic</strong>
+        <strong>Health for Her clinic</strong>
         <nav style={{ display: "flex", gap: 14, flexWrap: "wrap" }}>
           {links.map(([href, label]) => <Link key={href} href={href} prefetch={false}>{label}</Link>)}
         </nav>

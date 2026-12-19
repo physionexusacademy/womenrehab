@@ -38,7 +38,7 @@ export function PendingApproval({ name, reference, status: initial, note: initia
 
   const waiting = status === "pending";
   const declined = status === "rejected";
-  const message = lang === "ru" ? `Assalam-o-alaikum, main ${name} hoon (${reference}). Maine WomenRehab account ki request ki hai.` : `Hello, I am ${name} (${reference}). I requested a WomenRehab account.`;
+  const message = lang === "ru" ? `Assalam-o-alaikum, main ${name} hoon (${reference}). Maine Health for Her account ki request ki hai.` : `Hello, I am ${name} (${reference}). I requested a Health for Her account.`;
 
   return (
     <div className="rv-glass mx-auto w-full max-w-xl space-y-5 p-5 sm:p-8" role="status" aria-live="polite">

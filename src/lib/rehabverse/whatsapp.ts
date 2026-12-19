@@ -1,5 +1,5 @@
 /**
- * WhatsApp updates for WomenRehab patients, through the clinic's WhatsApp Business account (Meta's Cloud API). Plain functions with no site imports, so they can be tested in node.
+ * WhatsApp updates for Health for Her patients, through the clinic's WhatsApp Business account (Meta's Cloud API). Plain functions with no site imports, so they can be tested in node.
  *
  * What is sent: one approved TEMPLATE message ("rehabverse_update") with two fill-ins: the patient's first name and one short line about what changed (the same wording as the
  * e-mails). It never holds symptoms, scores, notes or the clinician's message: those stay behind the sign-in. Nothing is sent without the patient's own tick, and a reply of
@@ -109,4 +109,4 @@ export async function sendWhatsAppText(env: WhatsAppEnv, toRaw: string, body: st
   }
 }
 
-export const STOP_REPLY = "Theek hai, ab WomenRehab ke WhatsApp updates band hain. / Okay, WomenRehab WhatsApp updates are now off. Dobara on karne ke liye WomenRehab mein sign in karein aur follow-up card mein tick karein.";
+export const STOP_REPLY = "Theek hai, ab Health for Her ke WhatsApp updates band hain. / Okay, Health for Her WhatsApp updates are now off. Dobara on karne ke liye Health for Her mein sign in karein aur follow-up card mein tick karein.";

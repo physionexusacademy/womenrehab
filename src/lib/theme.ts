@@ -11,8 +11,8 @@ export type Theme = "dark" | "light";
 export const THEME_KEY = "wr-theme-v1";
 export const THEME_EVENT = "wr-theme-change";
 
-/** Runs before first paint. Anything but a saved "light" means dark. */
-export const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem("${THEME_KEY}")==="light"?"light":"dark",d=document.documentElement;d.setAttribute("data-theme",t);var c=t==="light"?"only light":"dark";d.style.colorScheme=c;var m=document.querySelector('meta[name="color-scheme"]');if(!m){m=document.createElement("meta");m.name="color-scheme";document.head.appendChild(m)}m.content=c}catch(e){}})();`;
+/** Runs before first paint. Anything but a saved "dark" means light. */
+export const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem("${THEME_KEY}")==="dark"?"dark":"light",d=document.documentElement;d.setAttribute("data-theme",t);var c=t==="light"?"only light":"dark";d.style.colorScheme=c;var m=document.querySelector('meta[name="color-scheme"]');if(!m){m=document.createElement("meta");m.name="color-scheme";document.head.appendChild(m)}m.content=c}catch(e){}})();`;
 
 /**
  * "only light", not "light": a phone browser with auto-dark (Chrome on Android with the phone in dark theme, "Auto-darken web contents") repaints any page

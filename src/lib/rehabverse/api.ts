@@ -6,7 +6,7 @@ import type {
 } from "./api-types";
 
 /**
- * Server-side access to WomenRehab data. Every read and write goes through a database function
+ * Server-side access to Health for Her data. Every read and write goes through a database function
  * that checks who is signed in (patient → own record only, staff → clinical access), so nothing
  * here can reach another patient's data even if a page has a bug.
  */

@@ -4,7 +4,7 @@ export default function NotFound() {
     <main style={{ maxWidth: 560, margin: "0 auto", padding: "96px 20px", textAlign: "center" }}>
       <p style={{ fontWeight: 700, opacity: 0.6 }}>404</p>
       <h1 style={{ fontSize: 28, fontWeight: 700, margin: "12px 0" }}>This page does not exist</h1>
-      <a href="/" style={{ textDecoration: "underline" }}>Go to WomenRehab</a>
+      <a href="/" style={{ textDecoration: "underline" }}>Go to Health for Her</a>
     </main>
   );
 }

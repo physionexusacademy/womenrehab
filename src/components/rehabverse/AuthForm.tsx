@@ -55,7 +55,7 @@ function strength(password: string, email: string) {
 function PasswordField({ id, name = "password", label, value, onChange, autoComplete, showRules, email = "", minLength }: { id: string; name?: string; label: React.ReactNode; value: string; onChange: (v: string) => void; autoComplete: string; showRules?: boolean; email?: string; minLength?: number }) {
   const [show, setShow] = useState(false);
   const { checks, score } = useMemo(() => strength(value, email), [value, email]);
-  const colour = score <= 1 ? "#d6293a" : score === 2 ? "#d99a00" : "#0db3aa";
+  const colour = score <= 1 ? "#d6293a" : score === 2 ? "#d99a00" : "#7aaaa1";
   return (
     <div>
       <label className="rv-label" htmlFor={id}>{label}</label>
@@ -90,20 +90,20 @@ const STEPS = [
 
 function Guidance({ active }: { active: "register" | "login" }) {
   return (
-    <aside className="rv-glass p-5 sm:p-6" aria-label="How WomenRehab works">
+    <aside className="rv-glass p-5 sm:p-6" aria-label="How Health for Her works">
       <p className="rv-h"><T en={active === "register" ? "New here? Start here" : "Welcome back"} ru={active === "register" ? "Naye hain? Yahan se shuru karein" : "Khush aamdeed"} /></p>
       <h2 className="mt-1 font-heading text-xl font-bold text-navy-800 sm:text-2xl"><T en="Here is exactly what happens" ru="Aage kya hota hai — saaf tareeqe se" /></h2>
       <ol className="mt-4 space-y-3">
         {STEPS.map((s, i) => (
           <li key={i} className="flex gap-3">
-            <span className="relative grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-[#0a1f3d] to-[#0db3aa] text-white"><s.icon className="h-4.5 w-4.5" aria-hidden="true" /><span className="absolute -right-1.5 -top-1.5 grid h-4 w-4 place-items-center rounded-full bg-white text-[11px] font-extrabold text-navy-800 shadow">{i + 1}</span></span>
+            <span className="relative grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-[#4a4660] to-[#7aaaa1] text-white"><s.icon className="h-4.5 w-4.5" aria-hidden="true" /><span className="absolute -right-1.5 -top-1.5 grid h-4 w-4 place-items-center rounded-full bg-white text-[11px] font-extrabold text-navy-800 shadow">{i + 1}</span></span>
             <span><b className="block text-[14px] text-navy-800"><T en={s.en[0]} ru={s.ru[0]} /></b><span className="block text-[13px] leading-5 text-slate-600"><T en={s.en[1]} ru={s.ru[1]} /></span></span>
           </li>
         ))}
       </ol>
       <ul className="mt-5 space-y-2 rounded-2xl bg-teal-50/70 p-3.5 text-[12.5px] leading-5 text-teal-950">
         <li className="flex gap-2"><ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-teal-700" aria-hidden="true" /><span><T en="Private: only you and your physiotherapist can see your records." ru="Private: sirf aap aur aap ke physiotherapist aap ka record dekh sakte hain." /></span></li>
-        <li className="flex gap-2"><Info className="mt-0.5 h-4 w-4 shrink-0 text-teal-700" aria-hidden="true" /><span><T en="The 3D guide is a virtual character, not a clinician. WomenRehab is not for emergencies." ru="3D guide ek virtual character hai, clinician nahi. WomenRehab emergency ke liye nahi hai." /></span></li>
+        <li className="flex gap-2"><Info className="mt-0.5 h-4 w-4 shrink-0 text-teal-700" aria-hidden="true" /><span><T en="The 3D guide is a virtual character, not a clinician. Health for Her is not for emergencies." ru="3D guide ek virtual character hai, clinician nahi. Health for Her emergency ke liye nahi hai." /></span></li>
       </ul>
       <Link href="/rehabverse/library" className="mt-4 inline-flex text-[13px] font-bold text-teal-700 underline-offset-2 hover:underline"><T en="Just looking? Browse the 3D exercise library →" ru="Bas dekhna hai? 3D exercise library dekhein →" /></Link>
     </aside>
@@ -206,7 +206,7 @@ function RegisterForm() {
     >
       <div>
         <p className="rv-h"><T en="Step 1 of 4" ru="Qadam 1 / 4" /></p>
-        <h1 className="mt-1 font-heading text-2xl font-bold text-navy-800"><T en="Request your WomenRehab account" ru="Apne WomenRehab account ki request karein" /></h1>
+        <h1 className="mt-1 font-heading text-2xl font-bold text-navy-800"><T en="Request your Health for Her account" ru="Apne Health for Her account ki request karein" /></h1>
         <p className="mt-1 text-sm text-slate-600"><T en="The clinic checks every new account (by phone or WhatsApp) and approves it, usually within 24 hours. Then: a short assessment, and your physiotherapist builds your programme." ru="Clinic har naya account (phone ya WhatsApp par) check kar ke approve karta hai, aam taur par 24 ghante mein. Phir: chhota sa assessment, aur aap ke physiotherapist aap ka programme banate hain." /></p>
       </div>
       <div className="grid gap-4 sm:grid-cols-2">
@@ -264,8 +264,8 @@ function RegisterForm() {
         <input type="checkbox" name="consent" required className="mt-1 h-4 w-4 accent-teal-600" />
         <span>
           <T
-            en="I am 18 or older, or I am the parent or guardian filling this in for a child. I understand WomenRehab supports physiotherapy but is not an emergency service or a replacement for an in-person assessment, and that the 3D guide is not a clinician. I agree that my answers and progress are stored securely and reviewed by my physiotherapist at WomenRehab, and that I may receive updates about my programme."
-            ru="Meri umar 18 saal ya zyada hai, ya main bachche ka parent/guardian hoon aur uski taraf se ye bhar raha/rahi hoon. Main samajhta/samajhti hoon ke WomenRehab physiotherapy ka saath deta hai lekin emergency service ya in-person assessment ka badal nahi, aur 3D guide clinician nahi. Main manta/manti hoon ke mere jawabat aur progress mehfooz store hote hain aur WomenRehab ke mere physiotherapist unhein dekhte hain, aur mujhe apne programme ke baare mein updates mil sakte hain."
+            en="I am 18 or older, or I am the parent or guardian filling this in for a child. I understand Health for Her supports physiotherapy but is not an emergency service or a replacement for an in-person assessment, and that the 3D guide is not a clinician. I agree that my answers and progress are stored securely and reviewed by my physiotherapist at Health for Her, and that I may receive updates about my programme."
+            ru="Meri umar 18 saal ya zyada hai, ya main bachche ka parent/guardian hoon aur uski taraf se ye bhar raha/rahi hoon. Main samajhta/samajhti hoon ke Health for Her physiotherapy ka saath deta hai lekin emergency service ya in-person assessment ka badal nahi, aur 3D guide clinician nahi. Main manta/manti hoon ke mere jawabat aur progress mehfooz store hote hain aur Health for Her ke mere physiotherapist unhein dekhte hain, aur mujhe apne programme ke baare mein updates mil sakte hain."
           />{" "}
           <Link href="/legal/privacy" className="font-bold text-teal-700 underline" target="_blank"><T en="Privacy policy" ru="Privacy policy" /></Link>
         </span>

@@ -3,7 +3,7 @@
 import { useRvLang } from "./useLang";
 
 /**
- * The WomenRehab landing page opens in Roman Urdu for patients. Search engines read the server-rendered (Roman Urdu) page, so this
+ * The Health for Her landing page opens in Roman Urdu for patients. Search engines read the server-rendered (Roman Urdu) page, so this
  * one English sentence keeps the page clear for English searches ("guided home rehabilitation Pakistan"). It disappears when the
  * visitor already reads English, so nobody sees the same text twice.
  */
@@ -12,7 +12,7 @@ export function EnglishNote() {
   if (lang !== "ru") return null;
   return (
     <p lang="en" className="mt-2 max-w-xl text-[13px] leading-6 text-slate-500">
-      In English: WomenRehab is WomenRehab&apos;s guided home rehabilitation service — describe your symptoms, a physiotherapist approves your programme, and a 3D virtual guide shows every exercise.
+      In English: Health for Her is Health for Her&apos;s guided home rehabilitation service — describe your symptoms, a physiotherapist approves your programme, and a 3D virtual guide shows every exercise.
     </p>
   );
 }

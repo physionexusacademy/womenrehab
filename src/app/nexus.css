@@ -1,18 +1,18 @@
 /* ==========================================================================
-   WomenRehab NEXUS — the academy design system
+   Health for Her NEXUS — the academy design system
    Dark "night-sky" shell (header, heroes, lobby, footer) with glass panels and
    teal → aqua → violet light, around calm light reading surfaces.
    CSS only, no images, no libraries. Respects prefers-reduced-motion.
    ========================================================================== */
 
 :root {
-  --nx-space: #030a17;
+  --nx-space: #fbf8f6;
   --nx-deep: #051226;
-  --nx-night: #0a1f3d;
+  --nx-night: #4a4660;
   --nx-ink: #eaf6ff;
   --nx-mute: #a9bfd6;
   --nx-dim: #7690ad;
-  --nx-teal: #01828b;
+  --nx-teal: #4d7e76;
   --nx-aqua: #2ee6d6;
   --nx-cyan: #3cc8ff;
   --nx-violet: #8f7cff;
@@ -22,7 +22,7 @@
   --nx-line-strong: rgba(150, 225, 255, 0.28);
   --nx-glass: linear-gradient(180deg, rgba(255, 255, 255, 0.085), rgba(255, 255, 255, 0.03));
   --nx-grad: linear-gradient(110deg, #2ee6d6 0%, #3cc8ff 48%, #a08dff 100%);
-  --nx-grad-btn: linear-gradient(110deg, #0db3aa 0%, #1a9ee6 62%, #6f6cff 125%);
+  --nx-grad-btn: linear-gradient(110deg, #7aaaa1 0%, #1a9ee6 62%, #6f6cff 125%);
   --nx-shadow: 0 24px 70px -32px rgba(0, 0, 0, 0.75);
   --nx-header-h: 68px;
 }
@@ -73,7 +73,7 @@ a.rounded-3xl.border:hover {
     radial-gradient(1100px 560px at 12% -12%, rgba(46, 230, 214, 0.2), transparent 62%),
     radial-gradient(900px 520px at 92% -6%, rgba(143, 124, 255, 0.24), transparent 62%),
     radial-gradient(900px 600px at 50% 125%, rgba(60, 200, 255, 0.14), transparent 62%),
-    linear-gradient(180deg, #051329 0%, #030a17 100%);
+    linear-gradient(180deg, #051329 0%, #fbf8f6 100%);
 }
 .nx-sky h1, .nx-sky h2, .nx-sky h3, .nx-sky h4 {
   color: #fff;
@@ -619,7 +619,7 @@ button.nx-glass:hover {
   background:
     radial-gradient(500px 300px at 0% 0%, rgba(46, 230, 214, 0.14), transparent 70%),
     radial-gradient(500px 300px at 100% 30%, rgba(143, 124, 255, 0.14), transparent 70%),
-    #030a17;
+    #fbf8f6;
   transition: transform 0.32s var(--wr-ease-out), visibility 0.32s;
 }
 .nx-drawer[data-open="false"] {
@@ -668,8 +668,8 @@ button.nx-glass:hover {
   .nx-drawer { display: none; }
 }
 body[data-nx-menu="open"] .wr-mobile-dock,
-body[data-nx-menu="open"] a[aria-label="Chat with WomenRehab on WhatsApp"],
-body[data-nx-menu="open"] button[aria-label="Open WomenRehab AI"] {
+body[data-nx-menu="open"] a[aria-label="Chat with Health for Her on WhatsApp"],
+body[data-nx-menu="open"] button[aria-label="Open Health for Her AI"] {
   display: none !important;
 }
 
@@ -832,7 +832,7 @@ body[data-nx-menu="open"] button[aria-label="Open WomenRehab AI"] {
   height: 22px;
   border-radius: 999px;
   border: 3px solid rgba(1, 130, 139, 0.2);
-  border-top-color: #0db3aa;
+  border-top-color: #7aaaa1;
   animation: nx-spin 0.9s linear infinite;
 }
 @keyframes nx-spin {

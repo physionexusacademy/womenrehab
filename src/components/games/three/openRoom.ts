@@ -1,6 +1,6 @@
 import type { ExamRoom, PatientPosition, Outfit } from "@/lib/virtual-patient/engine";
 
-/** Opens the Virtual Patient room (rigged CC0 body, WomenRehab clinic) inside `host`. Browser only; called from client-side dynamic code so it never reaches the Worker. */
+/** Opens the Virtual Patient room (rigged CC0 body, Health for Her clinic) inside `host`. Browser only; called from client-side dynamic code so it never reaches the Worker. */
 export async function openRoom(host: HTMLElement, opts: { position?: PatientPosition; outfit?: Outfit; onProgress?: (pct: number) => void; isStopped?: () => boolean }): Promise<ExamRoom | null> {
   const eng = await import("@/lib/virtual-patient/engine");
   if (opts.isStopped?.()) return null;

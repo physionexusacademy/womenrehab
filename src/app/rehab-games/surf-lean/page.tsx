@@ -11,10 +11,10 @@ const url = "https://womenrehab.example/rehab-games/surf-lean";
 export const metadata: Metadata = {
   title: "Surf Lean | Camera Exercise Game",
   description: "Lean side to side to ride the waves and collect coins. A trunk side-bend exercise game using your camera. Free, runs in your browser.",
-  keywords: ["rehab games", "physiotherapy exercise game", "camera exercise game", "Surf Lean", "WomenRehab"],
+  keywords: ["rehab games", "physiotherapy exercise game", "camera exercise game", "Surf Lean", "Health for Her"],
   alternates: { canonical: url },
-  openGraph: { title: "Surf Lean | WomenRehab", description: "Lean side to side to ride the waves and collect coins. A trunk side-bend exercise game using your camera. Free, runs in your browser.", url, siteName: "WomenRehab", type: "website", images: DEFAULT_OG_IMAGES },
-  twitter: { card: "summary_large_image", title: "Surf Lean | WomenRehab", description: "Lean side to side to ride the waves and collect coins. A trunk side-bend exercise game using your camera. Free, runs in your browser.", images: ["https://womenrehab.example/images/wr-logo.png"] },
+  openGraph: { title: "Surf Lean | Health for Her", description: "Lean side to side to ride the waves and collect coins. A trunk side-bend exercise game using your camera. Free, runs in your browser.", url, siteName: "Health for Her", type: "website", images: DEFAULT_OG_IMAGES },
+  twitter: { card: "summary_large_image", title: "Surf Lean | Health for Her", description: "Lean side to side to ride the waves and collect coins. A trunk side-bend exercise game using your camera. Free, runs in your browser.", images: ["https://womenrehab.example/images/wr-logo.png"] },
   robots: { index: true, follow: true },
 };
 

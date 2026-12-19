@@ -1,4 +1,4 @@
-/* WomenRehab arcade games: own dark palette so nothing depends on the site theme. */
+/* Health for Her arcade games: own dark palette so nothing depends on the site theme. */
 .gm-page{color:#cbd5e1;background:#0b1220;padding-bottom:120px;min-height:70vh}
 .gm-hero,.gm-wrap{width:min(860px,calc(100% - 32px));margin-inline:auto}
 .gm-hero{padding:34px 0 8px}

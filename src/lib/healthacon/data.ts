@@ -1,6 +1,6 @@
 /**
- * The HealthaCon showcase ("WomenRehab Home"): three DEMO patients, their conversations, the therapist's board and the day's programme.
- * Everything here is invented for the demo and the page says so. Nothing is read from or written to the WomenRehab study or its database.
+ * The HealthaCon showcase ("Health for Her"): three DEMO patients, their conversations, the therapist's board and the day's programme.
+ * Everything here is invented for the demo and the page says so. Nothing is read from or written to the Health for Her study or its database.
  * Fixed rules of the showcase: the AI only assists (organises the history, explains the exercises, structures the feedback); the physiotherapist makes the
  * diagnosis, writes the programme and releases the next day.
  */
@@ -30,7 +30,7 @@ export const PERSONAS: Record<PersonaId, Persona> = {
     story: { en: "Back pain and a weak tummy since the baby. Cannot leave the house to attend a clinic every day.", ru: "Bachay ke baad kamar dard aur pet ki kamzori. Roz clinic jaane ke liye ghar se nikalna mumkin nahi." },
     barrier: { en: "Looks after a newborn and an elder child; family does not allow daily travel.", ru: "Naya paida hua bacha aur bara bacha; ghar walay roz safar ki ijazat nahi dete." },
     chat: [
-      { q: { en: "Assalam o alaikum Aisha. I am the WomenRehab assistant. I help your physiotherapist get to know you. Where does it bother you?", ru: "Assalam o alaikum Aisha. Main WomenRehab assistant hoon. Main aap ke physiotherapist ko aap ke bare mein bataane mein madad karti hoon. Takleef kahan hai?" }, a: "Delivery ke baad se kamar ke neeche dard hai aur pet bilkul dheela lagta hai." },
+      { q: { en: "Assalam o alaikum Aisha. I am the Health for Her assistant. I help your physiotherapist get to know you. Where does it bother you?", ru: "Assalam o alaikum Aisha. Main Health for Her assistant hoon. Main aap ke physiotherapist ko aap ke bare mein bataane mein madad karti hoon. Takleef kahan hai?" }, a: "Delivery ke baad se kamar ke neeche dard hai aur pet bilkul dheela lagta hai." },
       { q: { en: "How long, and what makes it worse or better?", ru: "Kitne arse se, aur kis se barhta ya kam hota hai?" }, a: "8 hafte ho gaye. Bachay ko utha ke jhuknay se barhta hai, let ke aaram aata hai." },
       { q: { en: "Pain now, out of 10? And was it a normal delivery or a caesarean?", ru: "Abhi dard 10 mein se kitna? Delivery normal thi ya caesarean?" }, a: "Dard 5 hai. Caesarean tha, doctor ne ab exercise ki ijazat de di hai." },
       { q: { en: "Any leaking when you cough, a bulge or heaviness down below, or heavy bleeding?", ru: "Khansne par peshab nikalna, neeche bhaari pan ya ubhaar, ya zyada bleeding?" }, a: "Khansne par thora peshab nikal jata hai. Bleeding nahi hai." },
@@ -70,7 +70,7 @@ export const PERSONAS: Record<PersonaId, Persona> = {
     story: { en: "Planning a pregnancy; low back and pelvic weakness from years of housework. No women's physio near her.", ru: "Pregnancy ki planning; ghar ke kaam se kamar aur pelvic kamzori. Qareeb koi female physio nahi." },
     barrier: { en: "Small town: the nearest women's physiotherapist is hours away.", ru: "Chhota shehar: sab se qareebi female physiotherapist kai ghantay door." },
     chat: [
-      { q: { en: "Assalam o alaikum Nazia. I am the WomenRehab assistant. What would you like help with?", ru: "Assalam o alaikum Nazia. Main WomenRehab assistant hoon. Aap ko kis cheez mein madad chahiye?" }, a: "Hum pregnancy plan kar rahe hain. Kamar mein aksar dard rehta hai aur pelvic area kamzor lagta hai." },
+      { q: { en: "Assalam o alaikum Nazia. I am the Health for Her assistant. What would you like help with?", ru: "Assalam o alaikum Nazia. Main Health for Her assistant hoon. Aap ko kis cheez mein madad chahiye?" }, a: "Hum pregnancy plan kar rahe hain. Kamar mein aksar dard rehta hai aur pelvic area kamzor lagta hai." },
       { q: { en: "How long has the back pain been there, and what is your day like?", ru: "Kamar dard kitne arse se, aur aap ka din kaisa guzarta hai?" }, a: "2 saal se. Poora din jhuk ke ghar ka kaam, kapre dhona, jhaaroo." },
       { q: { en: "Pain now, out of 10? Any pelvic pain or pain with sitting?", ru: "Abhi dard 10 mein se kitna? Pelvic area mein dard ya baithne mein?" }, a: "Dard 4 hai. Zyada der baithne par kulhe mein dard hota hai." },
       { q: { en: "Any numbness down the legs, weakness, or problems passing urine?", ru: "Taangon mein sunn pan, kamzori, ya peshab ka masla?" }, a: "Nahi." },
@@ -102,12 +102,12 @@ export const PERSONAS: Record<PersonaId, Persona> = {
     warning: { en: "“Mujhe period late hai aur neeche pet mein tez dard hai.”", ru: "“Mujhe period late hai aur neeche pet mein tez dard hai.”" },
   },
   samina: {
-    id: "samina", name: "Samina", age: 38, emoji: "👩‍👧‍👦", accent: "#0db3aa",
+    id: "samina", name: "Samina", age: 38, emoji: "👩‍👧‍👦", accent: "#7aaaa1",
     tag: { en: "Leaking urine (mother of three)", ru: "Peshab nikalna (teen bachon ki ammi)" },
     story: { en: "Urine leaks when she coughs, laughs or lifts. She feels shy to tell anyone and there is no women's physio in her town.", ru: "Khansne, hansne ya wazan uthaane par peshab nikal jata hai. Kisi ko batane mein sharm aati hai aur shehar mein female physio nahi." },
     barrier: { en: "Shame, and no female therapist nearby. At home she can ask privately.", ru: "Sharm, aur qareeb female therapist nahi. Ghar par woh akeli mein pooch sakti hain." },
     chat: [
-      { q: { en: "Assalam o alaikum Samina. I am the WomenRehab assistant. Everything you tell me goes only to your physiotherapist. What is bothering you?", ru: "Assalam o alaikum Samina. Main WomenRehab assistant hoon. Jo aap batayengi sirf aap ki physiotherapist ko jayega. Kya takleef hai?" }, a: "Khansne ya hansne par peshab nikal jata hai. Bohat sharam aati hai." },
+      { q: { en: "Assalam o alaikum Samina. I am the Health for Her assistant. Everything you tell me goes only to your physiotherapist. What is bothering you?", ru: "Assalam o alaikum Samina. Main Health for Her assistant hoon. Jo aap batayengi sirf aap ki physiotherapist ko jayega. Kya takleef hai?" }, a: "Khansne ya hansne par peshab nikal jata hai. Bohat sharam aati hai." },
       { q: { en: "Since when, and how many children? Was there any difficult delivery?", ru: "Kab se, aur kitne bachay hain? Koi mushkil delivery hui?" }, a: "3 saal se. Teen bachay hain, aakhri delivery 4 saal pehle thi." },
       { q: { en: "You can answer in private and skip anything you prefer to tell the therapist yourself. Any burning when passing urine, blood in the urine, or a bulge down below?", ru: "Aap akeli mein jawab dein, aur jo baat khud therapist ko batana chahein wo chhor sakti hain. Peshab mein jalan, peshab mein khoon, ya neeche ubhaar?" }, a: "Jalan nahi hai, khoon nahi hai, ubhaar nahi hai." },
       { q: { en: "Any back pain, fever, or trouble emptying the bladder?", ru: "Kamar dard, bukhar, ya peshab poora na hona?" }, a: "Nahi, bas thori kamar dukhti hai." },

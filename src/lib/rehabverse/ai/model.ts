@@ -60,7 +60,7 @@ export async function callChat(
     const s = TRIAL_AI_CONFIG.settings[options.purpose];
     options = { models: [TRIAL_AI_CONFIG.modelId], maxTokens: s.maxTokens, temperature: s.temperature ?? undefined, timeoutMs: s.timeoutMs, effort: s.effort ?? undefined };
   }
-  // While a study is recruiting with a locked model, the WomenRehab chats use only that model (no fallback to another service), so the
+  // While a study is recruiting with a locked model, the Health for Her chats use only that model (no fallback to another service), so the
   // intervention stays the same for every participant; if it does not answer, the conversation falls back to the scripted questions.
   const lock = options.models ? null : (await liveStudyRules()).aiModel;
   const models = options.models ?? (lock ? [lock] : modelChain());

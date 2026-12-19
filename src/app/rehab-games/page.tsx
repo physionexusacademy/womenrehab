@@ -11,10 +11,10 @@ const description = "Rehab Games: free exercise games you play with your body. Y
 export const metadata: Metadata = {
   title: "Rehab Games | Camera Exercise Games for Rehabilitation",
   description,
-  keywords: ["rehab games", "physiotherapy exercise games", "camera exercise game", "shoulder exercise game", "balance exercise game", "hand therapy game", "WomenRehab"],
+  keywords: ["rehab games", "physiotherapy exercise games", "camera exercise game", "shoulder exercise game", "balance exercise game", "hand therapy game", "Health for Her"],
   alternates: { canonical: url },
-  openGraph: { title: "Rehab Games | WomenRehab", description, url, siteName: "WomenRehab", type: "website", images: DEFAULT_OG_IMAGES },
-  twitter: { card: "summary_large_image", title: "Rehab Games | WomenRehab", description, images: ["https://womenrehab.example/images/wr-logo.png"] },
+  openGraph: { title: "Rehab Games | Health for Her", description, url, siteName: "Health for Her", type: "website", images: DEFAULT_OG_IMAGES },
+  twitter: { card: "summary_large_image", title: "Rehab Games | Health for Her", description, images: ["https://womenrehab.example/images/wr-logo.png"] },
   robots: { index: true, follow: true },
 };
 
@@ -25,7 +25,7 @@ export default function Page() {
         <p className="gm-eyebrow"><Activity aria-hidden="true" /> <Ur en="Rehab Games" ur="Rehab Games" /></p>
         <h1><Ur en="Exercise by playing" ur="Khelte khelte exercise karein" /></h1>
         <p><Ur en="Your camera watches your movement and turns it into the controller. Every game is a real rehab exercise: shoulder, neck, back, hip, knee, balance and hand. Your video never leaves your device." ur="Camera aap ki harkat dekhta hai aur wahi controller ban jati hai. Har game asli rehab exercise hai: kandha, gardan, kamar, hip, ghutna, balance aur haath. Aap ki video device se bahar nahi jati." /></p>
-        <Link className="gm-back" href="/games"><Ur en="WomenRehab learning games" ur="WomenRehab learning games" /></Link>
+        <Link className="gm-back" href="/games"><Ur en="Health for Her learning games" ur="Health for Her learning games" /></Link>
       </header>
       <div className="gm-wrap">
         <p className="gm-card"><Ur en="These are exercise-practice games, not a diagnosis or treatment. Move gently, stop if pain gets worse, and follow your physiotherapist's advice. Camera angles are estimates." ur="Ye exercise practice ki games hain, diagnosis ya ilaaj nahi. Aahista harkat karein, dard barhe to ruk jayein aur apne physiotherapist ki hidayat par chalein. Camera ke angles andaze hain." /></p>

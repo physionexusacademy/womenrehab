@@ -1,4 +1,4 @@
-// Generated for the RehabVerse-only build: public WomenRehab pages only.
+// Generated for the RehabVerse-only build: public Health for Her pages only.
 import type { MetadataRoute } from "next";
 export default function sitemap(): MetadataRoute.Sitemap {
   const origin = (process.env.NEXT_PUBLIC_SITE_URL || "").replace(/\/$/, "");

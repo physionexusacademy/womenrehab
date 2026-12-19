@@ -5,7 +5,7 @@ import { RehabError, getAdminFormCheckSets, getAdminOutcomes, getPatient, getStu
 import { requireAdmin } from "@/lib/supabase/require-admin";
 
 export const dynamic = "force-dynamic";
-export const metadata = { title: "WomenRehab — patient record" };
+export const metadata = { title: "Health for Her — patient record" };
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 export default async function RehabVersePatient({ params }: { params: Promise<{ id: string }> }) {

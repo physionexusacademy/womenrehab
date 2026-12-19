@@ -1,0 +1,41 @@
+/* Health for Her: calm, soft pastel look. Few colours, lots of room, no strong contrast blocks. */
+.hfh{--ink:#3e3a52;--soft:#6a6680;--sage:#e3efec;--sage-d:#4d7e76;--blush:#f8ebe7;--lav:#eeeaf5;--sand:#fbf8f6;--line:#e8e2ea;background:var(--sand);color:var(--ink);min-height:100vh;font-family:var(--font-body)}
+.hfh a{text-decoration:none}
+.hfh-wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+.hfh-head{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;padding:18px 0}
+.hfh-brand{font-family:var(--font-heading);font-size:1.15rem;font-weight:600;color:var(--ink);letter-spacing:.01em;display:flex;align-items:center;gap:10px}
+.hfh-dot{width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,#f3d9d3,#cfe3de);display:inline-block}
+.hfh-nav{margin-left:auto;display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;font-size:.92rem}
+.hfh-nav a{color:var(--soft)}.hfh-nav a:hover{color:var(--ink)}
+.hfh-btn{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:.7rem 1.35rem;font-weight:600;font-size:.95rem;background:var(--sage-d);color:#fff!important;transition:background .2s}
+.hfh-btn:hover{background:#3f6a63}
+.hfh-btn.soft{background:#fff;color:var(--sage-d)!important;border:1px solid var(--line)}
+.hfh-btn.soft:hover{background:var(--sage)}
+.hfh-hero{padding:56px 0 40px;display:grid;gap:36px;grid-template-columns:1.1fr .9fr;align-items:center}
+.hfh-eyebrow{font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--sage-d);font-weight:600}
+.hfh h1{font-family:var(--font-heading);font-weight:500;font-size:clamp(2rem,4.6vw,3.3rem);line-height:1.15;margin:.5rem 0 1rem;color:var(--ink)}
+.hfh h2{font-family:var(--font-heading);font-weight:500;font-size:clamp(1.5rem,3vw,2.1rem);line-height:1.2;margin:0 0 .6rem;color:var(--ink)}
+.hfh h3{font-weight:600;font-size:1.05rem;margin:0 0 .4rem;color:var(--ink)}
+.hfh p{line-height:1.75;color:var(--soft);margin:0 0 .8rem}
+.hfh-lead{font-size:1.08rem;max-width:36rem}
+.hfh-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.hfh-art{border-radius:2rem;min-height:300px;background:radial-gradient(circle at 30% 30%,#f8e4df 0,transparent 55%),radial-gradient(circle at 75% 70%,#d9e9e4 0,transparent 55%),var(--lav);display:grid;place-items:center;padding:28px;text-align:center}
+.hfh-art p{font-family:var(--font-heading);font-size:1.25rem;color:var(--ink);max-width:16rem;margin:0}
+.hfh-sec{padding:44px 0}
+.hfh-grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin-top:22px}
+.hfh-card{background:#fff;border:1px solid var(--line);border-radius:1.4rem;padding:24px;display:block;color:inherit}
+.hfh-card.s{background:var(--sage)}.hfh-card.b{background:var(--blush)}.hfh-card.l{background:var(--lav)}
+.hfh-card.feat{padding:32px}
+.hfh-tag{display:inline-block;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;border-radius:999px;background:#fff;color:var(--sage-d);padding:.25rem .7rem;margin-bottom:.8rem;font-weight:600}
+.hfh-ico{width:42px;height:42px;border-radius:50%;background:#fff;display:grid;place-items:center;color:var(--sage-d);margin-bottom:12px}
+.hfh-list{margin:.4rem 0 0;padding:0;list-style:none}
+.hfh-list li{position:relative;padding-left:20px;line-height:1.7;color:var(--soft);margin:.35rem 0}
+.hfh-list li::before{content:"";position:absolute;left:2px;top:.72em;width:7px;height:7px;border-radius:50%;background:#bcd6cf}
+.hfh-warn{background:#fff;border:1px solid #efd9d3;border-radius:1.2rem;padding:20px 22px}
+.hfh-warn h3{color:#8a5a52}
+.hfh-foot{border-top:1px solid var(--line);padding:30px 0 50px;margin-top:30px;font-size:.88rem;color:var(--soft)}
+.hfh-foot a{color:var(--sage-d);margin-right:16px}
+.hfh-steps{counter-reset:s;display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin-top:22px;padding:0;list-style:none}
+.hfh-steps li{counter-increment:s;background:#fff;border:1px solid var(--line);border-radius:1.2rem;padding:20px}
+.hfh-steps li::before{content:counter(s);display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--lav);color:var(--ink);font-weight:600;margin-bottom:10px}
+@media(max-width:760px){.hfh-hero{grid-template-columns:1fr;padding-top:28px}.hfh-art{min-height:200px}.hfh-nav{margin-left:0}}

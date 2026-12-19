@@ -6,7 +6,7 @@ import { REGION_COUNTS, REGION_PLAIN } from "@/lib/rehabverse/area-map";
 import { T } from "@/components/rehabverse/useLang";
 
 export const metadata: Metadata = {
-  title: "3D Rehab Exercise Library — WomenRehab",
+  title: "3D Rehab Exercise Library — Health for Her",
   description:
     "Neck, back, shoulder, hip, knee and ankle rehab exercises performed in 3D by a virtual physiotherapist, with English and Roman Urdu instructions.",
   alternates: { canonical: "https://womenrehab.example/rehabverse/library" },
@@ -18,12 +18,12 @@ export default async function LibraryPage({ searchParams }: { searchParams: Prom
   const source = ({ bodymap: { en: "the body map", ru: "body map" }, checker: { en: "your symptom check", ru: "aap ke symptom check" }, condition: { en: "the condition guide", ru: "condition guide" } } as Record<string, { en: string; ru: string }>)[params.from ?? ""];
   return (
     <div className="container-content pb-16 pt-8 sm:pt-10">
-      <p className="rv-h">WomenRehab</p>
+      <p className="rv-h">Health for Her</p>
       <h1 className="mt-1 font-heading text-3xl font-bold text-navy-800 sm:text-4xl"><T en="3D exercise library" ru="3D exercise library" /></h1>
       <p className="mt-2 max-w-2xl text-[15px] leading-7 text-slate-600">
         <T
-          en={<>Watch the WomenRehab virtual physiotherapist guide perform each exercise — correct start position, controlled movement, return, common mistakes and breathing — in English or Roman Urdu. These demonstrations are for learning. Which exercises suit <em>you</em> depends on your assessment, and your physiotherapist decides.</>}
-          ru={<>WomenRehab ka virtual physiotherapist guide har exercise karke dikhata hai — sahi start position, qaabu mein movement, wapsi, aam ghaltiyan aur saans — English ya Roman Urdu mein. Ye demonstrations seekhne ke liye hain. Aap ke liye kaun si exercises theek hain ye aap ke assessment par munhasir hai, aur faisla aap ka physiotherapist karta hai.</>}
+          en={<>Watch the Health for Her virtual physiotherapist guide perform each exercise — correct start position, controlled movement, return, common mistakes and breathing — in English or Roman Urdu. These demonstrations are for learning. Which exercises suit <em>you</em> depends on your assessment, and your physiotherapist decides.</>}
+          ru={<>Health for Her ka virtual physiotherapist guide har exercise karke dikhata hai — sahi start position, qaabu mein movement, wapsi, aam ghaltiyan aur saans — English ya Roman Urdu mein. Ye demonstrations seekhne ke liye hain. Aap ke liye kaun si exercises theek hain ye aap ke assessment par munhasir hai, aur faisla aap ka physiotherapist karta hai.</>}
         />
       </p>
       {region && source ? (

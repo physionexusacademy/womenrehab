@@ -3,7 +3,7 @@ import { LegalPage } from "@/components/LegalPage";
 
 export const metadata: Metadata = {
   title: "Terms of Use — Website, Workshops & Services",
-  description: "Terms for using the WomenRehab website, educational resources, workshop registration and patient-service request pathways.",
+  description: "Terms for using the Health for Her website, educational resources, workshop registration and patient-service request pathways.",
   alternates: {
     canonical: "https://womenrehab.example/legal/terms",
   },
@@ -20,7 +20,7 @@ export default function TermsPage() {
       </p>
       <h2>No Guaranteed Outcomes</h2>
       <p>
-        WomenRehab does not guarantee publication, treatment outcomes, cure, job
+        Health for Her does not guarantee publication, treatment outcomes, cure, job
         placement, or professional accreditation as a result of using this website or attending
         our workshops.
       </p>

@@ -1,5 +1,5 @@
 /**
- * What the WomenRehab virtual physiotherapist guide says (a woman's voice and wording; the standalone export installs this file as guide.ts). Fixed, reviewed scripts — the guide is NOT a free
+ * What the Health for Her virtual physiotherapist guide says (a woman's voice and wording; the standalone export installs this file as guide.ts). Fixed, reviewed scripts — the guide is NOT a free
  * chatbot: it cannot diagnose, prescribe or change a programme. English and Roman Urdu
  * (natural spoken Urdu–English mix). The guide always says plainly that it is a virtual guide.
  */
@@ -72,7 +72,7 @@ export const COMMON_TOPICS: GuideTopic[] = [TOPIC_VIRTUAL, TOPIC_PAIN, TOPIC_UNW
 /** Scripts per page and situation. */
 export const GUIDE = {
   welcome: [
-    { gesture: "wave", say: { en: "Assalam-o-alaikum! I am your WomenRehab virtual physio guide. Welcome.", ru: "Assalam-o-alaikum! Main aap ki WomenRehab virtual physio guide hoon. Khush aamdeed." } },
+    { gesture: "wave", say: { en: "Assalam-o-alaikum! I am your Health for Her virtual physio guide. Welcome.", ru: "Assalam-o-alaikum! Main aap ki Health for Her virtual physio guide hoon. Khush aamdeed." } },
     { gesture: "open", say: { en: "Here you tell us about your symptoms, a real physiotherapist prepares a programme for you, and I show you each exercise in 3D, day by day.", ru: "Yahan aap apni takleef bataate hain, ek real physiotherapist aap ke liye programme banate hain, aur main har exercise 3D mein din ba din karke dikhati hoon." } },
     { gesture: "care", say: { en: "Please remember: I am a virtual guide, not a doctor. Your physiotherapist stays in charge of everything.", ru: "Yaad rakhein: main virtual guide hoon, doctor nahi. Har cheez ka control aap ke physiotherapist ke paas rehta hai." } },
     { gesture: "point_down", say: { en: "Ready? Create your account below, or browse the exercise library first.", ru: "Tayyar hain? Neeche apna account banayein, ya pehle exercise library dekh lein." } },

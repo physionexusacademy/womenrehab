@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * The WomenRehab virtual physiotherapist guide: the Virtual Patient 3D model in scrubs, standing in a
+ * The Health for Her virtual physiotherapist guide: the Virtual Patient 3D model in scrubs, standing in a
  * welcome stage, who speaks to the patient with subtitles (English or Roman Urdu), gestures, points,
  * nods, blinks and moves their mouth while talking. It is a scripted guide, not a chatbot, and says
  * clearly that it is a virtual guide. Subtitles are always shown; voice is optional (English only,
@@ -257,7 +257,7 @@ export default function PhysioGuide({ beats, topics = [], lang, autoPlay = true,
   const label = lang === "ru" ? "Virtual guide — real clinician nahi" : "Virtual guide — not a real clinician";
 
   return (
-    <section className={"rv-glass overflow-hidden " + (className ?? "")} aria-label={lang === "ru" ? "WomenRehab virtual physio guide" : "WomenRehab virtual physio guide"} data-rv-guide>
+    <section className={"rv-glass overflow-hidden " + (className ?? "")} aria-label={lang === "ru" ? "Health for Her virtual physio guide" : "Health for Her virtual physio guide"} data-rv-guide>
       <div className={"relative w-full bg-[#e8eef3] " + (compact ? "aspect-[16/11]" : "aspect-[4/3] sm:aspect-[16/10]")}>
         <div ref={hostRef} className="absolute inset-0" role="img" aria-label="3D virtual physiotherapist guide" />
         <div className="pointer-events-none absolute inset-x-0 bottom-16 z-10 flex justify-center px-3"><span className="pointer-events-auto"><VoiceHint ur={lang === "ru"} /></span></div>
@@ -282,7 +282,7 @@ export default function PhysioGuide({ beats, topics = [], lang, autoPlay = true,
           <Stethoscope className="h-3 w-3" aria-hidden="true" /> {label}
         </span>
         {status === "active" ? (
-          <div className="pointer-events-none absolute inset-x-2.5 bottom-2.5 rounded-2xl rounded-bl-sm bg-[#0a1f3d]/90 px-3.5 py-2.5 text-[14px] font-semibold leading-[1.55] text-white shadow-lg sm:text-[15px]">
+          <div className="pointer-events-none absolute inset-x-2.5 bottom-2.5 rounded-2xl rounded-bl-sm bg-[#4a4660]/90 px-3.5 py-2.5 text-[14px] font-semibold leading-[1.55] text-white shadow-lg sm:text-[15px]">
             <span className="mr-1.5 text-teal-300">Guide:</span>
             <span aria-hidden="true">{text}<span className="opacity-0">{line.slice(text.length)}</span></span>
             <span className="sr-only" aria-live="polite">{line}</span>

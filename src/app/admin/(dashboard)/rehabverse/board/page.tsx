@@ -6,7 +6,7 @@ import { REGION_LABEL, REGIONS, type Region } from "@/lib/rehabverse/types";
 import { requireAdmin } from "@/lib/supabase/require-admin";
 
 export const dynamic = "force-dynamic";
-export const metadata = { title: "WomenRehab — therapist board" };
+export const metadata = { title: "Health for Her — therapist board" };
 
 const dt = (iso: string | null) => (iso ? new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short" }) : "—");
 const LIGHT = {
@@ -52,7 +52,7 @@ export default async function TherapistBoard({ searchParams }: { searchParams: P
     <div className="space-y-5" data-board-page>
       <div>
         <Link href="/admin/rehabverse" className="inline-flex items-center gap-1.5 text-[13px] font-bold text-teal-700 hover:underline"><ArrowLeft className="h-4 w-4" aria-hidden="true" /> Clinician inbox</Link>
-        <p className="rv-h mt-2">WomenRehab</p>
+        <p className="rv-h mt-2">Health for Her</p>
         <h1 className="font-heading text-2xl font-bold text-navy-800">Therapist board</h1>
         <p className="max-w-3xl text-[13.5px] text-slate-600">Every active patient on one page, worst first. The colour comes from fixed rules, not from AI, and each light lists the reason, so you can check it against the record.</p>
       </div>

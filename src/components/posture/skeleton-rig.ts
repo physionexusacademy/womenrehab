@@ -1,5 +1,5 @@
 /**
- * The 3D skeleton of the Full Posture Scan: WomenRehab's own anatomical bone models, posed from the measured points.
+ * The 3D skeleton of the Full Posture Scan: Health for Her's own anatomical bone models, posed from the measured points.
  *
  * The bones are modelled bone by bone from adult male reference proportions by scripts/posture-skeleton/own/ (build_parts.py, then assemble.mjs): every vertebra and
  * every rib is its own piece, so the spine can curve and the thorax can follow it. Each vertex carries a baked ambient-occlusion shade (COLOR_0) so holes and

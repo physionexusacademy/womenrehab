@@ -14,7 +14,7 @@ import { scoreResponse } from "@/lib/outcomes/scoring";
 import type { TimepointKey } from "@/lib/outcomes/types";
 
 const ADMIN_EMAIL = "hello@womenrehab.example";
-const FROM_EMAIL = "WomenRehab <notifications@womenrehab.example>";
+const FROM_EMAIL = "Health for Her <notifications@womenrehab.example>";
 
 export type ActionResult<T extends object = object> = ({ ok: true } & T) | { ok: false; error: string; code?: string };
 
@@ -29,7 +29,7 @@ async function alertClinic(subject: string, text: string) {
       body: JSON.stringify({ from: FROM_EMAIL, to: [ADMIN_EMAIL], subject, text }),
     });
   } catch (error) {
-    console.error("WomenRehab alert email failed", error);
+    console.error("Health for Her alert email failed", error);
   }
 }
 
@@ -124,7 +124,7 @@ export async function registerAction(form: FormData): Promise<ActionResult<{ pen
   }
   // WhatsApp updates only when the person ticked the box (never by default); a failure here never blocks the sign-up
   if (text(form, "whatsapp") === "on") { try { await rpc("rehab_set_whatsapp", { p_enabled: true }); } catch { /* the patient can switch it on later in their follow-up card */ } }
-  await alertClinic("WomenRehab: new account request", "A new WomenRehab account is waiting for your approval. Open the clinician inbox > Account requests (patient details are shown only after you sign in).");
+  await alertClinic("Health for Her: new account request", "A new Health for Her account is waiting for your approval. Open the clinician inbox > Account requests (patient details are shown only after you sign in).");
   return { ok: true, pendingApproval: true };
 }
 
@@ -295,8 +295,8 @@ export async function submitAssessmentAction(input: IntakeInput, aiConversationI
     }
     if (!result.duplicate) {
       await alertClinic(
-        result.red_flag_level === "none" ? "WomenRehab: new assessment to review" : "WomenRehab: assessment with red flags — urgent review",
-        "A WomenRehab assessment is waiting in the admin dashboard (WomenRehab → Inbox). No patient details are sent by email.",
+        result.red_flag_level === "none" ? "Health for Her: new assessment to review" : "Health for Her: assessment with red flags — urgent review",
+        "A Health for Her assessment is waiting in the admin dashboard (Health for Her → Inbox). No patient details are sent by email.",
       );
     }
     return { ok: true, result };
@@ -405,10 +405,10 @@ export async function submitFeedbackAction(sessionId: string, input: FeedbackInp
       await logEngagement("feedback_sent", sessionId);
       const concerning = !!r.flag_level && r.flag_level !== "none";
       await alertClinic(
-        concerning ? "WomenRehab: patient reported a safety symptom — urgent" : "WomenRehab: daily feedback received",
+        concerning ? "Health for Her: patient reported a safety symptom — urgent" : "Health for Her: daily feedback received",
         concerning
-          ? "A patient reported a concerning symptom. Their programme is paused. Open the admin dashboard (WomenRehab) to review. No patient details are sent by email."
-          : "Daily feedback is waiting for review in the admin dashboard (WomenRehab → Inbox). No patient details are sent by email.",
+          ? "A patient reported a concerning symptom. Their programme is paused. Open the admin dashboard (Health for Her) to review. No patient details are sent by email."
+          : "Daily feedback is waiting for review in the admin dashboard (Health for Her → Inbox). No patient details are sent by email.",
       );
     }
     return { ok: true, status: r.status, flagLevel: r.flag_level ?? "none", autoReleased: !!r.auto_released, duplicate: r.duplicate };
@@ -423,7 +423,7 @@ export async function submitFollowupAction(sessionId: string, timepoint: Followu
   try {
     const r = await rpc<{ flag_level?: string; duplicate: boolean }>("rehab_submit_followup", { p_session_id: sessionId, p_timepoint: timepoint, p_payload: input });
     if (!r.duplicate && (r.flag_level ?? "none") !== "none") {
-      await alertClinic("WomenRehab: patient reported a safety symptom — urgent", "A patient reported a concerning symptom at a recovery check-in. Open the admin dashboard (WomenRehab) to review.");
+      await alertClinic("Health for Her: patient reported a safety symptom — urgent", "A patient reported a concerning symptom at a recovery check-in. Open the admin dashboard (Health for Her) to review.");
     }
     return { ok: true, flagLevel: r.flag_level ?? "none" };
   } catch (e) {
@@ -440,7 +440,7 @@ export async function exportMyDataAction(): Promise<ActionResult<{ filename: str
     if (!overview.patient) return { ok: false, error: "no_record" };
     const [history, notifications] = await Promise.all([overview.programme ? getHistory() : Promise.resolve(null), getNotifications()]);
     const days = await Promise.all((overview.sessions ?? []).filter((s) => s.status !== "locked").map((s) => getSession(s.id).catch(() => null)));
-    const record = { exported_at: new Date().toISOString(), note: "Your WomenRehab record from WomenRehab.", patient: overview.patient, assessments: overview.assessments, programme: overview.programme, days: days.filter(Boolean), history, notifications };
+    const record = { exported_at: new Date().toISOString(), note: "Your Health for Her record from Health for Her.", patient: overview.patient, assessments: overview.assessments, programme: overview.programme, days: days.filter(Boolean), history, notifications };
     return { ok: true, filename: `rehabverse-${overview.patient.reference_code}.json`, json: JSON.stringify(record, null, 2) };
   } catch (e) {
     return fail(e);
@@ -455,7 +455,7 @@ export async function requestDeletionAction(): Promise<ActionResult> {
   try {
     const overview = await getOverview();
     if (!overview.patient) return { ok: false, error: "no_record" };
-    await alertClinic("WomenRehab: a patient asked to delete their account", `A patient (reference ${overview.patient.reference_code}) asked to delete their WomenRehab account and records. Please review it in the admin dashboard and reply to them by email. No other details are sent by email.`);
+    await alertClinic("Health for Her: a patient asked to delete their account", `A patient (reference ${overview.patient.reference_code}) asked to delete their Health for Her account and records. Please review it in the admin dashboard and reply to them by email. No other details are sent by email.`);
     return { ok: true };
   } catch (e) {
     return fail(e);

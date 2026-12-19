@@ -1,5 +1,5 @@
 /**
- * One loaded 3D patient, shared by every demo on a page (Skills Lab demos, WomenRehab exercise
+ * One loaded 3D patient, shared by every demo on a page (Skills Lab demos, Health for Her exercise
  * players). Whichever demo is in sight owns the 3D view; the others keep a still picture. If the
  * browser drops the GPU context the view is rebuilt, and after repeated losses the demo falls
  * back to its simple diagram. Client-side only.

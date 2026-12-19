@@ -48,8 +48,8 @@ const num = (v: string): number | undefined => (v === "" ? undefined : Math.max(
 const waDigits = (phone: string | null) => (phone ?? "").replace(/\D/g, "").replace(/^0/, "92");
 const planReadyMessage = (name: string, lang: "en" | "ru") =>
   lang === "ru"
-    ? `Assalam-o-alaikum ${name}, aap ka WomenRehab exercise plan tayyar hai. Din 1 khul gaya hai. Is link se sign in karke aaj ki exercises dekhein: https://womenrehab.example/rehabverse/me`
-    : `Hello ${name}, your WomenRehab exercise plan is ready and Day 1 is open. Sign in here to see today's exercises: https://womenrehab.example/rehabverse/me`;
+    ? `Assalam-o-alaikum ${name}, aap ka Health for Her exercise plan tayyar hai. Din 1 khul gaya hai. Is link se sign in karke aaj ki exercises dekhein: https://womenrehab.example/rehabverse/me`
+    : `Hello ${name}, your Health for Her exercise plan is ready and Day 1 is open. Sign in here to see today's exercises: https://womenrehab.example/rehabverse/me`;
 
 export function ProgrammeBuilder({ assessmentId, programme, assessmentRegions, canCreate, patientName, patientId, patientPhone = null, patientLanguage = "ru", inStudy = false }: { assessmentId: string | null; programme?: AdminProgramme; assessmentRegions: string[]; canCreate: boolean; patientName: string; patientId: string; patientPhone?: string | null; patientLanguage?: "en" | "ru"; inStudy?: boolean }) {
   const [justApproved, setJustApproved] = useState(false);

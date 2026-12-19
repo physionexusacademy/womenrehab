@@ -1,4 +1,4 @@
-// WomenRehab Move games: the pure rules (no camera, no browser). Camera frames come in as MediaPipe landmarks; everything is worked out in PIXELS (x*w, y*h), never in the
+// Health for Her Move games: the pure rules (no camera, no browser). Camera frames come in as MediaPipe landmarks; everything is worked out in PIXELS (x*w, y*h), never in the
 // normalised square, so a 45 degree arm is 45 degrees on any screen. Every measurement says how sure it is (visibility), and the games only count a rep when the
 // body part is really seen AND the form rules hold. Validated with synthetic poses in scripts/validate-games.ts.
 import { angleAt, midpoint, segmentAngle, dist, type Pt } from "../formcheck/geometry.ts";

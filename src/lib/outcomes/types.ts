@@ -1,5 +1,5 @@
 /**
- * Outcome measures for the WomenRehab research record: what a physiotherapist can choose to ask a patient (or to measure) and how every answer is scored.
+ * Outcome measures for the Health for Her research record: what a physiotherapist can choose to ask a patient (or to measure) and how every answer is scored.
  * Plain data and plain functions (no React, no database) so the same code scores an answer on the server, draws the form in the browser and is tested in node.
  */
 export type OutcomeLang = "en" | "ru";
@@ -53,7 +53,7 @@ export type Instrument = {
   /** One line a physiotherapist reads when choosing: what it measures and when it helps. */
   purpose: Bi;
   kind: "patient_reported" | "clinician_measured";
-  /** WomenRehab intake region ids it suits, or "any". */
+  /** Health for Her intake region ids it suits, or "any". */
   regions: string[];
   form: FormSpec;
   /** Asked at the start too, or only at follow-up (a global rating of change has no starting point). */

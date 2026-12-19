@@ -12,7 +12,7 @@ type Api = { run: (a: NonNullable<Action>) => void; look: (s: "right" | "left", 
 const REST = { elbow: 90, knee: 85 };
 
 /**
- * The real WomenRehab Virtual Patient (rigged CC0 body, same ExamRoom as the Virtual Patient page) seated in the clinic. The tested limb moves for
+ * The real Health for Her Virtual Patient (rigged CC0 body, same ExamRoom as the Virtual Patient page) seated in the clinic. The tested limb moves for
  * power tests and reflexes, the examiner's hammer swings onto the tendon, and for pin-prick the true dermatome glows on the patient's skin.
  * Loaded only in the browser (dynamic import), so three.js and the model never touch the Cloudflare Worker.
  */

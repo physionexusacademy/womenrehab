@@ -22,7 +22,7 @@ type Io = { fetch?: typeof fetch; now?: Date };
 
 const DEFAULT_SUPABASE = "https://your-project-ref.supabase.co";
 const DEFAULT_ORIGIN = "https://womenrehab.example";
-const DEFAULT_FROM = "WomenRehab <notifications@womenrehab.example>";
+const DEFAULT_FROM = "Health for Her <notifications@womenrehab.example>";
 
 export async function callRpc<T>(env: ReminderEnv, name: string, args: Record<string, unknown>, doFetch: typeof fetch = fetch): Promise<T> {
   const url = (env.NEXT_PUBLIC_SUPABASE_URL || DEFAULT_SUPABASE).replace(/\/$/, "");
@@ -49,7 +49,7 @@ export async function runReminderJob(env: ReminderEnv, io: Io = {}): Promise<Job
   try {
     due = await callRpc<ClaimedReminder[]>(env, "wr_reminders_claim", { p_now: now, p_limit: 100 }, doFetch);
   } catch (error) {
-    console.error("WomenRehab reminders: claim failed", error instanceof Error ? error.message : error);
+    console.error("Health for Her reminders: claim failed", error instanceof Error ? error.message : error);
     return { ...empty, skipped: "claim failed" };
   }
   const results: { id: number; ok: boolean }[] = [];
@@ -74,7 +74,7 @@ export async function runReminderJob(env: ReminderEnv, io: Io = {}): Promise<Job
       for (const item of chunk) results.push({ id: item.id, ok: response.ok });
     } catch (error) {
       note = "resend unreachable";
-      console.error("WomenRehab reminders: send failed", error instanceof Error ? error.message : error);
+      console.error("Health for Her reminders: send failed", error instanceof Error ? error.message : error);
       for (const item of chunk) results.push({ id: item.id, ok: false });
     }
   }
@@ -82,7 +82,7 @@ export async function runReminderJob(env: ReminderEnv, io: Io = {}): Promise<Job
   try {
     await callRpc(env, "wr_reminders_finish", { p_results: results, p_note: note || null }, doFetch);
   } catch (error) {
-    console.error("WomenRehab reminders: could not record results", error instanceof Error ? error.message : error);
+    console.error("Health for Her reminders: could not record results", error instanceof Error ? error.message : error);
   }
   const sent = results.filter((r) => r.ok).length;
   return { claimed: due.length, sent, failed: results.length - sent };

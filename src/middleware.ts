@@ -64,7 +64,7 @@ export async function middleware(request: NextRequest) {
 }
 
 export const config = {
-  // WomenRehab patient pages need the sign-in session refreshed on every request; its public
+  // Health for Her patient pages need the sign-in session refreshed on every request; its public
   // pages (home, library) are left out so they stay fast.
   matcher: [
     "/admin/:path*",

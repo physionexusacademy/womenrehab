@@ -5,7 +5,7 @@ import { RESEARCH_NOTE, RESEARCH_TABLES, columnsOf, dictionaryRows, tableTitle }
 import { requireAdmin } from "@/lib/supabase/require-admin";
 
 export const dynamic = "force-dynamic";
-export const metadata = { title: "WomenRehab — research record" };
+export const metadata = { title: "Health for Her — research record" };
 
 export default async function ResearchRecord() {
   await requireAdmin();
@@ -15,7 +15,7 @@ export default async function ResearchRecord() {
     <div className="space-y-5">
       <div>
         <Link href="/admin/rehabverse" className="text-[13px] font-bold text-teal-700 hover:underline">← Inbox</Link>
-        <p className="rv-h mt-2">WomenRehab</p>
+        <p className="rv-h mt-2">Health for Her</p>
         <h1 className="font-heading text-2xl font-bold text-navy-800">Research record</h1>
         <p className="text-[13.5px] text-slate-600">De-identified data for the patients who consented to research: the screening they answered, their outcome measures, their daily feedback and safety events.</p>
       </div>

@@ -29,7 +29,7 @@ const CHOICES = [
   { href: "/rehabverse/register", icon: UserPlus, tone: "start", en: ["I am a new patient", "Start my rehab", "Make an account, answer a few questions about your pain. A physiotherapist then makes your exercise plan."], ru: ["Main naya mareez hoon", "Apni rehab shuru karein", "Account banayein, apne dard ke baare mein kuch sawalon ke jawab dein. Phir physiotherapist aap ka exercise plan banate hain."], tag: ["About 6 minutes", "Lagbhag 6 minute"] },
   { href: "/rehabverse/login", icon: LogIn, tone: "me", en: ["I already have an account", "Open my programme", "Sign in to see today's exercises, give feedback and check your progress."], ru: ["Mera account pehle se hai", "Mera programme kholein", "Sign in karein aur aaj ki exercises, feedback aur apni progress dekhein."], tag: ["Email + password", "Email + password"] },
   { href: "/rehabverse/library", icon: Box, tone: "lib", en: ["Just looking", "See the exercises in 3D", "Watch how each exercise is done by the 3D guide. No account needed."], ru: ["Sirf dekhna hai", "Exercises 3D mein dekhein", "3D guide se dekhein har exercise kaise ki jati hai. Account ki zaroorat nahi."], tag: ["Free · no sign-up", "Free · sign-up nahi"] },
-  { href: whatsappLink("Assalam-o-alaikum, I have a question about WomenRehab."), icon: MessageCircle, tone: "talk", external: true, en: ["I have a question", "Ask us on WhatsApp", "Not sure if this is right for you? Message the clinic and a person will reply."], ru: ["Mera sawal hai", "WhatsApp par poochein", "Pata nahi ye aap ke liye theek hai ya nahi? Clinic ko message karein, ek insaan jawab dega."], tag: ["Usually same day", "Aam tor par usi din"] },
+  { href: whatsappLink("Assalam-o-alaikum, I have a question about Health for Her."), icon: MessageCircle, tone: "talk", external: true, en: ["I have a question", "Ask us on WhatsApp", "Not sure if this is right for you? Message the clinic and a person will reply."], ru: ["Mera sawal hai", "WhatsApp par poochein", "Pata nahi ye aap ke liye theek hai ya nahi? Clinic ko message karein, ek insaan jawab dega."], tag: ["Usually same day", "Aam tor par usi din"] },
 ] as const;
 
 const JUMP = [
@@ -41,7 +41,7 @@ const JUMP = [
 
 const FAQ = [
   { en: ["Do I need an account?", "To get your own programme, yes — it keeps your answers and progress private and lets your physiotherapist reach you. Browsing the 3D exercise library needs no account."], ru: ["Kya account zaroori hai?", "Apna programme lene ke liye haan — ye aap ke jawabat aur progress ko private rakhta hai aur physiotherapist aap tak pohanch sakte hain. 3D exercise library dekhne ke liye account zaroori nahi."] },
-  { en: ["Who builds my programme?", "A real physiotherapist at WomenRehab reads your answers and builds, approves and can change your programme. The 3D guide only shows you how to do the exercises."], ru: ["Mera programme kaun banata hai?", "WomenRehab ke ek real physiotherapist aap ke jawabat parhte hain aur programme banate, approve karte aur badal sakte hain. 3D guide sirf exercises karke dikhata hai."] },
+  { en: ["Who builds my programme?", "A real physiotherapist at Health for Her reads your answers and builds, approves and can change your programme. The 3D guide only shows you how to do the exercises."], ru: ["Mera programme kaun banata hai?", "Health for Her ke ek real physiotherapist aap ke jawabat parhte hain aur programme banate, approve karte aur badal sakte hain. 3D guide sirf exercises karke dikhata hai."] },
   { en: ["What if my answers show a warning sign?", "Then no exercise programme is started. You will be asked to get a proper clinical assessment first — a ‘yes’ is not a diagnosis, it is a safety step."], ru: ["Agar mere jawab mein khatre ki alamat aaye?", "Tab koi exercise programme shuru nahi hota. Aap se pehle proper clinical assessment karwane ko kaha jata hai — ‘haan’ diagnosis nahi, safety ka qadam hai."] },
   { en: ["Why is the next day locked?", "Each day builds on how your body responded to the one before. The next day opens after you give feedback and your physiotherapist approves it."], ru: ["Agla din locked kyun hai?", "Har din pichle din par banta hai ke aap ke jism ne kaisa response diya. Agla din feedback dene aur physiotherapist ki approval ke baad khulta hai."] },
   { en: ["What if I feel pain or unwell?", "A mild ache can be normal, but sharp or worsening pain is not — stop and report it in your feedback. For chest pain, trouble breathing, sudden weakness or numbness, get emergency help straight away."], ru: ["Dard ya tabiyat kharab ho to?", "Halka dard aam ho sakta hai, lekin tez ya barhta dard nahi — ruk jayein aur feedback mein batayein. Seene mein dard, saans mein mushkil, achanak kamzori ya sunn-pan ho to foran emergency madad lein."] },
@@ -50,15 +50,15 @@ const FAQ = [
 ];
 
 export const metadata: Metadata = {
-  title: "WomenRehab — Guided 3D Home Rehabilitation",
-  description: "WomenRehab: describe your symptoms, get a physiotherapist-approved home programme and follow each exercise with a 3D virtual guide.",
+  title: "Health for Her — Guided 3D Home Rehabilitation",
+  description: "Health for Her: describe your symptoms, get a physiotherapist-approved home programme and follow each exercise with a 3D virtual guide.",
   // The layout is shared by sign-in and dashboard pages, so this page declares its own canonical (it used to inherit the homepage's).
   alternates: { canonical: "https://womenrehab.example/rehabverse" },
   openGraph: {
-    title: "WomenRehab — Guided 3D Home Rehabilitation | WomenRehab",
+    title: "Health for Her — Guided 3D Home Rehabilitation | Health for Her",
     description: "A physiotherapist-approved home rehabilitation programme with a 3D virtual guide for every exercise, in English and Roman Urdu.",
     url: "https://womenrehab.example/rehabverse",
-    siteName: "WomenRehab",
+    siteName: "Health for Her",
     type: "website",
     locale: "en_PK", images: DEFAULT_OG_IMAGES
 },
@@ -75,7 +75,7 @@ export default function RehabVerseHome() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
       <section className="rv-lhero grid items-center gap-8 lg:grid-cols-[1.02fr_1fr] lg:gap-12">
         <div className="rv-fade-up">
-          <p className="rv-h">WomenRehab</p>
+          <p className="rv-h">Health for Her</p>
           <h1 className="mt-2 font-heading text-[2rem] font-extrabold leading-[1.1] tracking-tight text-navy-800 sm:text-5xl">
             <T en="Your guided rehab, step by step — with a 3D physio guide." ru="Aap ki guided rehab, qadam ba qadam — 3D physio guide ke saath." />
           </h1>
@@ -126,7 +126,7 @@ export default function RehabVerseHome() {
         <ol className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
           {STEPS.map((s, i) => (
             <li key={i} className="rv-glass p-4">
-              <span className="grid h-9 w-9 place-items-center rounded-xl bg-gradient-to-br from-[#0a1f3d] to-[#0db3aa] text-white"><s.icon className="h-4.5 w-4.5" aria-hidden="true" /></span>
+              <span className="grid h-9 w-9 place-items-center rounded-xl bg-gradient-to-br from-[#4a4660] to-[#7aaaa1] text-white"><s.icon className="h-4.5 w-4.5" aria-hidden="true" /></span>
               <p className="mt-3 text-[11px] font-extrabold uppercase tracking-[0.1em] text-teal-700"><T en="Step" ru="Qadam" /> {i + 1}</p>
               <h3 className="mt-0.5 text-[15px] font-bold leading-5 text-navy-800"><T en={s.en[0]} ru={s.ru[0]} /></h3>
               <p className="mt-1.5 text-[13px] leading-5 text-slate-600"><T en={s.en[1]} ru={s.ru[1]} /></p>
@@ -141,8 +141,8 @@ export default function RehabVerseHome() {
           <h2 id="safe" className="mt-1 scroll-mt-32 font-heading text-2xl font-bold text-navy-800 sm:text-3xl"><T en="Built so that you stay in safe hands." ru="Is tarah banaya gaya hai ke aap mehfooz rahein." /></h2>
           <p className="mt-3 text-[15px] leading-7 text-slate-600">
             <T
-              en="WomenRehab supports your physiotherapy. It does not replace an in-person assessment and it is not for emergencies."
-              ru="WomenRehab aap ki physiotherapy ka saath deta hai. Ye in-person assessment ka badal nahi aur emergency ke liye nahi hai."
+              en="Health for Her supports your physiotherapy. It does not replace an in-person assessment and it is not for emergencies."
+              ru="Health for Her aap ki physiotherapy ka saath deta hai. Ye in-person assessment ka badal nahi aur emergency ke liye nahi hai."
             />
           </p>
         </div>
@@ -170,19 +170,19 @@ export default function RehabVerseHome() {
         </div>
       </section>
 
-      <section className="mt-14 overflow-hidden rounded-3xl bg-gradient-to-br from-[#0a1f3d] via-[#0f4a63] to-[#0db3aa] p-6 text-white sm:p-9" aria-labelledby="ready">
+      <section className="mt-14 overflow-hidden rounded-3xl bg-gradient-to-br from-[#4a4660] via-[#0f4a63] to-[#7aaaa1] p-6 text-white sm:p-9" aria-labelledby="ready">
         <h2 id="ready" className="font-heading text-2xl font-extrabold !text-white sm:text-3xl"><T en="Ready to start your guided rehab?" ru="Apni guided rehab shuru karne ke liye tayyar?" /></h2>
         <p className="mt-2 max-w-2xl text-[15px] leading-7 text-white/85"><T en="Create your account, answer a few questions, and your physiotherapist takes it from there." ru="Account banayein, kuch sawalon ke jawab dein, baaqi kaam aap ke physiotherapist sambhal lete hain." /></p>
         <div className="mt-5 flex flex-wrap gap-3">
-          <Link href="/rehabverse/register" className="rv-btn !bg-white !text-[#0a1f3d]"><UserPlus className="h-4 w-4" aria-hidden="true" /> <T en="I am new: start my rehab" ru="Main naya hoon: rehab shuru karein" /></Link>
+          <Link href="/rehabverse/register" className="rv-btn !bg-white !text-[#4a4660]"><UserPlus className="h-4 w-4" aria-hidden="true" /> <T en="I am new: start my rehab" ru="Main naya hoon: rehab shuru karein" /></Link>
           <Link href="/rehabverse/login" className="rv-btn !border !border-white/50 !text-white"><LogIn className="h-4 w-4" aria-hidden="true" /> <T en="I already have an account" ru="Mera account pehle se hai" /></Link>
         </div>
       </section>
 
       <p className="mt-12 max-w-3xl text-xs leading-5 text-slate-500">
         <T
-          en="WomenRehab is an educational and supportive tool under the supervision of a physiotherapist at WomenRehab. The virtual guide is a 3D character, not a clinician. Exercise content is reviewed by the clinic."
-          ru="WomenRehab physiotherapist ki nigrani mein WomenRehab ka ek taleemi aur madadgar tool hai. Virtual guide ek 3D character hai, clinician nahi. Exercise ka content the clinic ne review kiya hai."
+          en="Health for Her is an educational and supportive tool under the supervision of a physiotherapist at Health for Her. The virtual guide is a 3D character, not a clinician. Exercise content is reviewed by the clinic."
+          ru="Health for Her physiotherapist ki nigrani mein Health for Her ka ek taleemi aur madadgar tool hai. Virtual guide ek 3D character hai, clinician nahi. Exercise ka content the clinic ne review kiya hai."
         />
       </p>
     </div>

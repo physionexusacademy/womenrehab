@@ -56,7 +56,7 @@ export function OutcomesPage({ outcomes }: { outcomes: MyOutcomes }) {
       <Link href="/rehabverse/me" className="mb-3 inline-flex items-center gap-1 text-[13px] font-bold text-teal-700 hover:underline"><ArrowLeft className="h-4 w-4" aria-hidden="true" /> <T en="My programme" ru="Mera programme" /></Link>
       <div className="mx-auto max-w-3xl space-y-5">
         <header>
-          <p className="rv-hero-kicker">WomenRehab</p>
+          <p className="rv-hero-kicker">Health for Her</p>
           <h1 className="font-heading text-2xl font-bold text-navy-800"><T en="Questions from your physiotherapist" ru="Aap ke physiotherapist ke sawal" /></h1>
           <p className="mt-1 text-[14px] leading-6 text-slate-600"><T en="A few short questionnaires help your physiotherapist see how you are doing over time. There are no right or wrong answers." ru="Chand chhote sawalnaame aap ke physiotherapist ko waqt ke saath aap ki progress dekhne mein madad karte hain. Koi jawab sahi ya ghalat nahi hota." /></p>
         </header>
@@ -65,7 +65,7 @@ export function OutcomesPage({ outcomes }: { outcomes: MyOutcomes }) {
           <section className="space-y-3" aria-labelledby="oc-msg" data-testid="outcomes-messages">
             <h2 id="oc-msg" className="font-heading text-lg font-bold text-navy-800"><T en="Messages from your physiotherapist" ru="Aap ke physiotherapist ke paighaam" /></h2>
             {(outcomes.feedback ?? []).map((f) => (
-              <article key={f.id ?? f.sent_at} className="rv-glass border-l-4 !border-l-[#0db3aa] p-4">
+              <article key={f.id ?? f.sent_at} className="rv-glass border-l-4 !border-l-[#7aaaa1] p-4">
                 <p className="text-[12px] font-bold text-slate-500">{new Date(f.sent_at).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })}</p>
                 <p className="mt-1 whitespace-pre-line text-[14.5px] leading-6 text-navy-800">{f.message}</p>
               </article>
@@ -111,7 +111,7 @@ export function OutcomesPage({ outcomes }: { outcomes: MyOutcomes }) {
             {nprsRows.length >= 1 ? (
               <section className="rv-glass p-5" aria-labelledby="oc-pain">
                 <h2 id="oc-pain" className="font-heading text-lg font-bold text-navy-800"><T en="Your pain over time" ru="Waqt ke saath aap ka dard" /></h2>
-                <div className="mx-auto max-w-md"><LineChart title={lang === "ru" ? "Pichle hafte ka average dard" : "Average pain over the week"} labels={nprsRows.map((r) => (lang === "ru" ? TIMEPOINT_LABEL[r.timepoint].ru : TIMEPOINT_LABEL[r.timepoint].en))} series={[{ name: lang === "ru" ? "Average dard" : "Average pain", colour: "#0db3aa", points: nprsRows.map((r) => r.score.primary) }]} /></div>
+                <div className="mx-auto max-w-md"><LineChart title={lang === "ru" ? "Pichle hafte ka average dard" : "Average pain over the week"} labels={nprsRows.map((r) => (lang === "ru" ? TIMEPOINT_LABEL[r.timepoint].ru : TIMEPOINT_LABEL[r.timepoint].en))} series={[{ name: lang === "ru" ? "Average dard" : "Average pain", colour: "#7aaaa1", points: nprsRows.map((r) => r.score.primary) }]} /></div>
                 {nprsRows.length >= 2 ? (() => {
                   const r = interpretChange(INSTRUMENT_BY_ID.nprs, nprsRows[0].score, nprsRows[nprsRows.length - 1].score);
                   const text = { much_better: ["Your pain is clearly lower than at the start.", "Aap ka dard shuru ke muqable mein saaf kam hai."], better: ["Your pain is lower than at the start.", "Aap ka dard shuru ke muqable mein kam hai."], no_important_change: ["Your pain is about the same as at the start.", "Aap ka dard shuru ke jaisa hi hai."], worse: ["Your pain is higher than at the start. Tell your physiotherapist.", "Aap ka dard shuru se zyada hai. Apne physiotherapist ko batayein."], much_worse: ["Your pain is clearly higher than at the start. Tell your physiotherapist soon.", "Aap ka dard shuru se saaf zyada hai. Jaldi apne physiotherapist ko batayein."], not_comparable: ["", ""] }[r.band];

@@ -1,5 +1,5 @@
 /**
- * Evidence references for WomenRehab exercises. Only widely cited clinical practice guidelines and
+ * Evidence references for Health for Her exercises. Only widely cited clinical practice guidelines and
  * studies are listed; the supervising physiotherapist should confirm each reference before relying
  * on it. An exercise lists the keys that support its use for the relevant condition.
  */

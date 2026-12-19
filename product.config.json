@@ -1,8 +1,8 @@
 {
-  "name": "WomenRehab",
-  "shortName": "WomenRehab",
-  "tagline": "Guided home rehabilitation for women, led by a physiotherapist",
+  "name": "Health for Her",
+  "shortName": "Health for Her",
+  "tagline": "Gentle, therapist-supervised recovery care for women",
   "siteUrl": "https://womenrehab.example",
   "supportEmail": "hello@womenrehab.example",
-  "fromEmail": "WomenRehab <notifications@womenrehab.example>"
+  "fromEmail": "Health for Her <notifications@womenrehab.example>"
 }

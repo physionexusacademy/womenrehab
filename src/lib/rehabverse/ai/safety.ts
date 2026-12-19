@@ -5,7 +5,7 @@ import type { Bi } from "../types";
 
 /**
  * The safety screen the intake assistant runs on EVERY patient message BEFORE any model is called. It is plain code (the same rules the
- * site-wide WomenRehab AI uses, English and Roman Urdu): if a patient describes an emergency, the model never answers; the patient is told what
+ * site-wide Health for Her AI uses, English and Roman Urdu): if a patient describes an emergency, the model never answers; the patient is told what
  * to do, and the matching red-flag questions are pre-ticked for them to confirm in the normal assessment.
  */
 export type IntakeSafety = { level: SafetyAlert["level"]; kind: SafetyAlert["kind"]; message: Bi; suggestedFlags: string[] };
@@ -25,7 +25,7 @@ const normalise = (text: string) =>
   fromUrduScript(text).toLowerCase().replace(/[’'`]/g, "").replace(/[^a-z0-9+\s]/g, " ").replace(/\s+/g, " ").trim();
 
 /**
- * Loss of bladder or bowel control, on its own, is a red flag inside WomenRehab (the site-wide screen wants it together with back or leg symptoms,
+ * Loss of bladder or bowel control, on its own, is a red flag inside Health for Her (the site-wide screen wants it together with back or leg symptoms,
  * which suits a public study chat but not a patient in a rehabilitation programme). Found by the physiotherapist's review pack.
  */
 const BLADDER_LOSS: RegExp[] = [

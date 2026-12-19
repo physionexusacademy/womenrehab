@@ -129,7 +129,7 @@ export default function NerveRunner() {
   };
 
   const promptText = prompt ? (ur ? prompt.item.text.ur : prompt.item.text.en) : "";
-  const share = () => shareScore(`🧠 Nerve Runner on WomenRehab: ${finalScore} points! Which nerve supplies which muscle? Can you beat me?`);
+  const share = () => shareScore(`🧠 Nerve Runner on Health for Her: ${finalScore} points! Which nerve supplies which muscle? Can you beat me?`);
   if (failed) return <p className="gm-err">{tx("The game could not load. Please check your connection and try again.", "Game load nahi hui. Connection check karke dobara koshish karein.")}</p>;
 
   return (

@@ -89,7 +89,7 @@ export const PDF_TEXT = {
   safe: { en: "Please note", ur: "Zaroor dekhein" },
   limits: { en: "About this report", ur: "Is report ke baare mein" },
   whatLabel: { en: "What this measures", ur: "Yeh kya naapta hai" },
-  footer: { en: "WomenRehab · womenrehab.example · Screening aid, not a diagnosis", ur: "WomenRehab · womenrehab.example · Screening ka zariya, tashkhees nahi" },
+  footer: { en: "Health for Her · womenrehab.example · Screening aid, not a diagnosis", ur: "Health for Her · womenrehab.example · Screening ka zariya, tashkhees nahi" },
   page: { en: "Page", ur: "Safha" },
   limitsList: [
     { en: "A screen for learning and awareness, not a diagnosis. A clinician should examine anyone with pain, stiffness or a worry.", ur: "Seekhne aur agahi ke liye screen, tashkhees nahi. Dard, akarahat ya fikr ho to clinician se muaina karwayein." },

@@ -72,7 +72,7 @@ body .lgx-fine, body .gm-fine, body .rvx-fine, body .hdc-kicker, body .hbk-kicke
   .nx-bar .nx-brand-name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 }
 
-/* Floating help buttons (WomenRehab AI, WhatsApp) slide aside while a phone or tablet reader scrolls down (FabAutoHide), so they never cover the text. */
+/* Floating help buttons (Health for Her AI, WhatsApp) slide aside while a phone or tablet reader scrolls down (FabAutoHide), so they never cover the text. */
 .wr-fab { transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease; }
 @media (max-width: 1023px) {
   html[data-fab-hidden] .wr-fab { transform: translateX(calc(100% + 1.5rem)); opacity: 0; pointer-events: none; }

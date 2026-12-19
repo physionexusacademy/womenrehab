@@ -1,5 +1,5 @@
 /**
- * The one voice setting of the whole site: every 3D model that can speak (the WomenRehab exercise player and guide, the Guide's
+ * The one voice setting of the whole site: every 3D model that can speak (the Health for Her exercise player and guide, the Guide's
  * demonstrations) is ON by default and follows this setting, so nobody has to find a small speaker button first. Turning the speaker off
  * on any model is remembered (this browser) and applies to all of them; turning it on again does the same.
  *

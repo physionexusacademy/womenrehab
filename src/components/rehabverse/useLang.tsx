@@ -5,7 +5,7 @@ import { useLang } from "@/lib/lang";
 import type { Lang } from "./ExercisePlayer";
 
 /**
- * WomenRehab follows the one language switch of the whole site (src/lib/lang.ts): "ru" here is "ur" (Roman Urdu) there. A choice saved by the
+ * Health for Her follows the one language switch of the whole site (src/lib/lang.ts): "ru" here is "ur" (Roman Urdu) there. A choice saved by the
  * RehabVerse-only switch of the earlier versions is still honoured (see lang.ts).
  */
 export function useRvLang(_initial: Lang = "en") {
@@ -33,7 +33,7 @@ export function LangToggle({ lang, onChange, className }: { lang?: Lang; onChang
   return (
     <div className={"inline-flex rounded-full border border-slate-200 bg-white p-0.5 " + (className ?? "")} role="group" aria-label="Language">
       {(["ru", "en"] as Lang[]).map((l) => (
-        <button key={l} type="button" onClick={() => change(l)} aria-pressed={value === l} className={"rounded-full px-3 py-1 text-xs font-bold " + (value === l ? "bg-[#0a1f3d] text-white" : "text-slate-600")}>
+        <button key={l} type="button" onClick={() => change(l)} aria-pressed={value === l} className={"rounded-full px-3 py-1 text-xs font-bold " + (value === l ? "bg-[#4a4660] text-white" : "text-slate-600")}>
           {l === "ru" ? "Roman Urdu" : "English"}
         </button>
       ))}

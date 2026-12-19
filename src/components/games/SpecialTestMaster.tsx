@@ -60,7 +60,7 @@ export default function SpecialTestMaster() {
   const progress = nextRank ? (score - rank.at) / (nextRank.at - rank.at) : 1;
   const correct = done.filter((d) => d.ok).length;
   const mult = 1 + Math.min(4, streak) * 0.25;
-  const share = () => shareScore(`🏆 Special Test Master on WomenRehab: ${score} points, rank ${rank.en}. Can you beat me?`);
+  const share = () => shareScore(`🏆 Special Test Master on Health for Her: ${score} points, rank ${rank.en}. Can you beat me?`);
   const timerPct = useMemo(() => (phase === "play" ? (secs / SECONDS) * 100 : 0), [phase, secs]);
 
   return (
@@ -132,7 +132,7 @@ export default function SpecialTestMaster() {
         </>
       )}
       <GameBoard game="special-test" refreshKey={boardKey} />
-      <p className="gm-disc">{tx("Learning game from WomenRehab's special-test library. A single test never makes a diagnosis; combine it with history, movement and other findings.", "WomenRehab ki special-test library se seekhne ka game. Akeli aik test se diagnosis nahi hoti; history, harkat aur dusre nataij ke saath milayein.")}</p>
+      <p className="gm-disc">{tx("Learning game from Health for Her's special-test library. A single test never makes a diagnosis; combine it with history, movement and other findings.", "Health for Her ki special-test library se seekhne ka game. Akeli aik test se diagnosis nahi hoti; history, harkat aur dusre nataij ke saath milayein.")}</p>
     </div>
   );
 }

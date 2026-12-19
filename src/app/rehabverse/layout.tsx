@@ -4,9 +4,9 @@ import { RvNav } from "@/components/rehabverse/RvNav";
 import "./rehabverse.css";
 
 export const metadata: Metadata = {
-  title: { default: "WomenRehab — guided 3D rehabilitation", template: "%s | WomenRehab" },
+  title: { default: "Health for Her — guided 3D rehabilitation", template: "%s | Health for Her" },
   description:
-    "Guided digital rehabilitation from WomenRehab: tell us your symptoms, get a physiotherapist-approved programme, learn each exercise from a 3D virtual physio guide and progress day by day.",
+    "Guided digital rehabilitation from Health for Her: tell us your symptoms, get a physiotherapist-approved programme, learn each exercise from a 3D virtual physio guide and progress day by day.",
 };
 
 export default function RehabVerseLayout({ children }: { children: React.ReactNode }) {

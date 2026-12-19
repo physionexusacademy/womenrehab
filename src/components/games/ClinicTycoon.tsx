@@ -94,7 +94,7 @@ export default function ClinicTycoon() {
 
   const final = tycoonScore({ cash, rep, helped, treated: treatedN });
   const closed = rep <= 0;
-  const share = () => shareScore(`🏥 Clinic Tycoon on WomenRehab: ${final} points. ${DAYS} days, reputation ${Math.round(rep)}, ${helped} patients helped. Can you run a better clinic?`);
+  const share = () => shareScore(`🏥 Clinic Tycoon on Health for Her: ${final} points. ${DAYS} days, reputation ${Math.round(rep)}, ${helped} patients helped. Can you run a better clinic?`);
   const flags = !!owned.assess && !!b?.red;
 
   return (

@@ -1,10 +1,10 @@
 /**
- * The WomenRehab clinic around the plinth (browser only): WomenRehab's own treatment room for the Virtual Patient, built from simple shapes and
+ * The Health for Her clinic around the plinth (browser only): Health for Her's own treatment room for the Virtual Patient, built from simple shapes and
  * a few small canvas textures. The only download is the 18 KB wall sign (public/virtual-patient/clinic-logo.webp), served as a
  * static file, so the Cloudflare Worker does no work for it.
  *
  * Layout (metres; the plinth is at the origin, long axis along z, head end at −z; the camera looks from +x/+z):
- *   back wall z = −3.2 (WomenRehab sign, cabinet and counter with the hot-pack heater, clock), left wall x = −3.6 (window, wall bars),
+ *   back wall z = −3.2 (Health for Her sign, cabinet and counter with the hot-pack heater, clock), left wall x = −3.6 (window, wall bars),
  *   exercise corner on the left (mat, Swiss ball, steps, dumbbells), and the modality trolley at the head end (TENS / IFT unit and the
  *   ultrasound unit) that the Treatment stage uses. Nothing stands within 1.4 m of the plinth's long sides, where the therapist works.
  */
@@ -21,7 +21,7 @@ export const CLINIC_SPOTS = {
 };
 
 const NAVY = "#123a63";
-const TEAL = "#0db3aa";
+const TEAL = "#7aaaa1";
 const WALL = "#eef2f5";
 
 function canvasTexture(w: number, h: number, draw: (g: CanvasRenderingContext2D) => void, repeat?: [number, number]) {
@@ -94,7 +94,7 @@ function clockTexture() {
     g.fillStyle = TEAL;
     g.font = "bold 22px sans-serif";
     g.textAlign = "center";
-    g.fillText("WomenRehab", 128, 182);
+    g.fillText("Health for Her", 128, 182);
   });
 }
 
@@ -154,7 +154,7 @@ export function buildClinic(): THREE.Group {
   lineLeft.position.set(-3.57, 1.05, 0);
   clinic.add(wainBack, wainLeft, lineLeft);
 
-  /* ---- the WomenRehab sign: a back-lit panel with the real logo ---- */
+  /* ---- the Health for Her sign: a back-lit panel with the real logo ---- */
   const sign = new THREE.Group();
   const panel = box(1.62, 1.28, 0.05, white, 0.02);
   const glow = new THREE.Mesh(new THREE.PlaneGeometry(1.74, 1.4), new THREE.MeshBasicMaterial({ color: "#7ff3e4", transparent: true, opacity: 0.35 }));
@@ -307,7 +307,7 @@ export function buildClinic(): THREE.Group {
   }
   const unit = box(0.36, 0.16, 0.26, mat("#e8edf2", 0.45), 0.02);
   unit.position.set(0, 0.96, 0);
-  const screen = new THREE.Mesh(new THREE.PlaneGeometry(0.2, 0.11), new THREE.MeshBasicMaterial({ map: screenTexture("WomenRehab Stim", ["TENS · IFT", "Ready"]), toneMapped: false }));
+  const screen = new THREE.Mesh(new THREE.PlaneGeometry(0.2, 0.11), new THREE.MeshBasicMaterial({ map: screenTexture("Health for Her Stim", ["TENS · IFT", "Ready"]), toneMapped: false }));
   screen.rotation.x = -0.35;
   screen.position.set(-0.04, 1.01, 0.12);
   const dial = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.02, 16), navy);

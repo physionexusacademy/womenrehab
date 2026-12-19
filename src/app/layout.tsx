@@ -27,9 +27,9 @@ const display = localFont({
 const indexable = process.env.REHABVERSE_INDEXABLE === "1";
 
 export const metadata: Metadata = {
-  title: { default: "WomenRehab — guided 3D rehabilitation", template: "%s | WomenRehab" },
+  title: { default: "Health for Her — guided 3D rehabilitation", template: "%s | Health for Her" },
   description: "Guided digital rehabilitation: a physiotherapist-approved programme, a 3D virtual physio guide and day-by-day progress.",
-  applicationName: "WomenRehab",
+  applicationName: "Health for Her",
   robots: indexable ? { index: true, follow: true } : { index: false, follow: false },
   icons: {
     icon: [{ url: "/icons/wr-48.png", sizes: "48x48", type: "image/png" }, { url: "/icons/wr-192.png", sizes: "192x192", type: "image/png" }],
@@ -37,11 +37,11 @@ export const metadata: Metadata = {
   },
 };
 
-export const viewport = { width: "device-width", initialScale: 1, minimumScale: 1, userScalable: true, themeColor: "#030a17" };
+export const viewport = { width: "device-width", initialScale: 1, minimumScale: 1, userScalable: true, themeColor: "#fbf8f6" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`overflow-x-clip ${display.variable}`} data-fx="full" data-motion="full" data-theme="dark" suppressHydrationWarning>
+    <html lang="en" className={`overflow-x-clip ${display.variable}`} data-fx="full" data-motion="full" data-theme="light" suppressHydrationWarning>
       <body className="flex min-h-screen w-full max-w-full flex-col overflow-x-clip">
         <script dangerouslySetInnerHTML={{ __html: FX_INIT_SCRIPT }} />
         <script dangerouslySetInnerHTML={{ __html: MOTION_INIT_SCRIPT }} />

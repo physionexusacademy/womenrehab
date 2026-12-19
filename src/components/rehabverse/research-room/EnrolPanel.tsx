@@ -12,8 +12,8 @@ const SITE = "https://womenrehab.example";
 const digits = (phone: string | null) => (phone ?? "").replace(/\D/g, "").replace(/^0/, "92");
 const message = (name: string, lang: "en" | "ru") =>
   lang === "ru"
-    ? `Assalam-o-alaikum ${name}, aap ka WomenRehab account approve ho gaya hai. Is link se sign in karein: ${SITE}/rehabverse/login`
-    : `Hello ${name}, your WomenRehab account is approved. Sign in here: ${SITE}/rehabverse/login`;
+    ? `Assalam-o-alaikum ${name}, aap ka Health for Her account approve ho gaya hai. Is link se sign in karein: ${SITE}/rehabverse/login`
+    : `Hello ${name}, your Health for Her account is approved. Sign in here: ${SITE}/rehabverse/login`;
 const METHODS: { id: ConsentMethod; label: string }[] = [
   { id: "in_person_written", label: "Signed form, in person" },
   { id: "remote_recorded", label: "Agreed remotely and recorded (call or message)" },

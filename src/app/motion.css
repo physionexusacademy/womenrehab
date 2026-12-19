@@ -350,28 +350,28 @@ html[data-fx="lite"] .s3-scan {
   body {
     padding-bottom: calc(60px + env(safe-area-inset-bottom)) !important;
   }
-  a[aria-label="Chat with WomenRehab on WhatsApp"] {
+  a[aria-label="Chat with Health for Her on WhatsApp"] {
     width: 40px;
     height: 40px;
     bottom: 64px;
   }
-  a[aria-label="Chat with WomenRehab on WhatsApp"] svg {
+  a[aria-label="Chat with Health for Her on WhatsApp"] svg {
     width: 22px;
     height: 22px;
   }
-  button[aria-label*="WomenRehab AI" i],
-  a[aria-label*="WomenRehab AI" i] {
+  button[aria-label*="Health for Her AI" i],
+  a[aria-label*="Health for Her AI" i] {
     width: 40px;
     height: 40px;
     bottom: 112px;
   }
 }
 @media (min-width: 1024px) and (max-height: 620px) {
-  a[aria-label="Chat with WomenRehab on WhatsApp"] {
+  a[aria-label="Chat with Health for Her on WhatsApp"] {
     bottom: 12px;
   }
-  button[aria-label*="WomenRehab AI" i],
-  a[aria-label*="WomenRehab AI" i] {
+  button[aria-label*="Health for Her AI" i],
+  a[aria-label*="Health for Her AI" i] {
     bottom: 60px;
   }
 }

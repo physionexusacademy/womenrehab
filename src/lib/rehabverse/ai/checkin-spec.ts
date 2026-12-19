@@ -54,8 +54,8 @@ export const TRY_AGAIN: Bi = { en: "Sorry, I did not quite understand that.", ru
 
 export const checkinGreeting = (lang: Lang): string =>
   lang === "ru"
-    ? `Assalam-o-alaikum, main WomenRehab check-in assistant hoon, ek AI. Session ke baad aap kaisa mehsoos kar rahe hain, is baare mein chand chhote sawal poochunga aur aap ka check-in form bhar dunga taake aap use check kar lein. Main diagnose nahi kar sakta aur na aap ka plan badal sakta hoon, aur aap ka physiotherapist sab kuch parhta hai. ${QUESTION.pain.ru}`
-    : `Hello, I am the WomenRehab check-in assistant, an AI. I will ask you a few short questions about how you have been since your session, and fill in your check-in form for you to check. I cannot diagnose or change your plan, and your physiotherapist reads everything. ${QUESTION.pain.en}`;
+    ? `Assalam-o-alaikum, main Health for Her check-in assistant hoon, ek AI. Session ke baad aap kaisa mehsoos kar rahe hain, is baare mein chand chhote sawal poochunga aur aap ka check-in form bhar dunga taake aap use check kar lein. Main diagnose nahi kar sakta aur na aap ka plan badal sakta hoon, aur aap ka physiotherapist sab kuch parhta hai. ${QUESTION.pain.ru}`
+    : `Hello, I am the Health for Her check-in assistant, an AI. I will ask you a few short questions about how you have been since your session, and fill in your check-in form for you to check. I cannot diagnose or change your plan, and your physiotherapist reads everything. ${QUESTION.pain.en}`;
 
 export const FOR_PHYSIO: Bi = {
   en: "That is a question for your physiotherapist, and only they can answer it. I have noted it for them.",

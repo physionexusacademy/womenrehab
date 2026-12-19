@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * The 3D mirror of the camera check: WomenRehab's standard skeleton, copying the person's arms, legs and trunk from the same pose points the check already reads, and coloured where a
+ * The 3D mirror of the camera check: Health for Her's standard skeleton, copying the person's arms, legs and trunk from the same pose points the check already reads, and coloured where a
  * cue is about a part of the body. It is drawn only after a picture has been read (never on its own timer), at most about 30 times a second, and not at all while the page is
  * hidden. Nothing is read back from the canvas, recorded or sent. It is a copy of the person's movement by a standard skeleton, not an X-ray and not a scan.
  */

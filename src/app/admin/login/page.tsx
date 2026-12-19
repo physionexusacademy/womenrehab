@@ -37,9 +37,9 @@ export default async function AdminLoginPage({
       <span className="al-orb al-orb-b" aria-hidden="true" />
       <div className="al-card" role="region" aria-label="Admin sign in">
         <div className="al-head">
-          <span className="al-logo"><Image src="/images/wr-logo.png" alt="WomenRehab" width={52} height={52} priority /></span>
+          <span className="al-logo"><Image src="/images/wr-logo.png" alt="Health for Her" width={52} height={52} priority /></span>
           <h1>Admin Dashboard</h1>
-          <p>WomenRehab</p>
+          <p>Health for Her</p>
         </div>
 
         <form action={login} className="al-form">

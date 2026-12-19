@@ -145,7 +145,7 @@ export function PainTrendCard({ history }: { history: History | null }) {
         <>
           <svg viewBox={`0 0 ${W} ${H}`} className="rv-trend-svg" role="img" aria-label={pts.map((p) => `${p.label} ${p.value} out of 10`).join(", ")}>
             <defs>
-              <linearGradient id="rv-trend-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#0db3aa" stopOpacity=".35" /><stop offset="1" stopColor="#0db3aa" stopOpacity="0" /></linearGradient>
+              <linearGradient id="rv-trend-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#7aaaa1" stopOpacity=".35" /><stop offset="1" stopColor="#7aaaa1" stopOpacity="0" /></linearGradient>
             </defs>
             {[0, 5, 10].map((t) => <line key={t} x1={pad.l} x2={W - pad.r} y1={y(t)} y2={y(t)} className="rv-trend-grid" />)}
             {area ? <path d={area} fill="url(#rv-trend-g)" /> : null}

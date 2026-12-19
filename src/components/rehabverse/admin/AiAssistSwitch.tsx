@@ -42,7 +42,7 @@ export function AiAssistSwitch({ patientId, value }: { patientId: string; value:
         </span>
       </div>
       <p className="mt-1.5 text-[12px] leading-5 text-slate-500">
-        Only you can change this: the patient has no control over it. When it is off, this patient sees no AI feature at all and WomenRehab works as usual. When it is on, the patient can talk with the AI assistant when filling in the assessment, and the conversation is saved for you below. Every change is recorded in the audit trail.
+        Only you can change this: the patient has no control over it. When it is off, this patient sees no AI feature at all and Health for Her works as usual. When it is on, the patient can talk with the AI assistant when filling in the assessment, and the conversation is saved for you below. Every change is recorded in the audit trail.
       </p>
       <p className="mt-1.5 text-[12px] text-slate-500">
         Check the assistant yourself first: <a href="/api/rehabverse/ai/selftest" target="_blank" rel="noopener noreferrer" className="font-bold text-teal-700 underline">run the AI self-test</a> (admin only, about a minute). <a href="/admin/rehabverse/ai-pilot" className="font-bold text-teal-700 underline">AI pilot, review pack and sign-off</a>.

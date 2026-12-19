@@ -93,7 +93,7 @@ export default function ChainReaction() {
     if (i + 1 >= cases.length) { setPhase("over"); setBest((b) => Math.max(b, score)); return; }
     stageTop(); setI(i + 1); setFound([]); setSel(null); setRootPick(null); setMechPick(null); setPhase("exam");
   };
-  const share = () => shareScore(`🔗 Chain Reaction on WomenRehab: ${score} points, ${done.filter((d) => d.rootOk).length}/${CASES_PER_RUN} root causes found. Can you beat me?`);
+  const share = () => shareScore(`🔗 Chain Reaction on Health for Her: ${score} points, ${done.filter((d) => d.rootOk).length}/${CASES_PER_RUN} root causes found. Can you beat me?`);
   const chainSteps = useMemo(() => (phase === "result" && q ? q.chain.steps : []), [phase, q]);
   const dotList = useMemo(() => REGIONS.map((r) => ({ r, key: `${r.lm}|${r.side ? "right" : "mid"}` })), []);
   const stepOf = (region: Region) => chainSteps.findIndex((s) => s.region === region);

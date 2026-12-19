@@ -31,7 +31,7 @@ import { MyWomenTrend } from "./MyWomenTrend";
 
 const ExercisePlayer = dynamic(() => import("./ExercisePlayer"), { ssr: false, loading: () => <div className="aspect-[4/3] animate-pulse rounded-3xl bg-slate-100 sm:aspect-[16/10]" aria-hidden="true" /> });
 
-const scaleColour = (n: number) => (n <= 3 ? "#0db3aa" : n <= 6 ? "#d99a00" : "#d6293a");
+const scaleColour = (n: number) => (n <= 3 ? "#7aaaa1" : n <= 6 ? "#d99a00" : "#d6293a");
 
 function Scale({ label, value, onChange, words, required }: { label: React.ReactNode; value: number | null; onChange: (n: number) => void; words: { en: string; ru: string }[]; required?: boolean }) {
   const [lang] = useRvLang();

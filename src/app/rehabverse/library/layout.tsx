@@ -15,7 +15,7 @@ export default function Layout({ children }: { children: ReactNode }) {
   return (
     <>
       <JsonLd data={data} />
-      <JsonLd data={breadcrumbList([{ name: "WomenRehab", path: "/rehabverse" }, { name: "3D Exercise Library", path: "/rehabverse/library" }])} />
+      <JsonLd data={breadcrumbList([{ name: "Health for Her", path: "/rehabverse" }, { name: "3D Exercise Library", path: "/rehabverse/library" }])} />
       {children}
     </>
   );

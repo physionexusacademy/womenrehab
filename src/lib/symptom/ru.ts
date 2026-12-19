@@ -1,5 +1,5 @@
 /**
- * Roman Urdu for the MSK symptom checker, in one place: the checker and the WomenRehab intake both read their words from here.
+ * Roman Urdu for the MSK symptom checker, in one place: the checker and the Health for Her intake both read their words from here.
  * English is the source of truth (src/lib/msk-symptom-checker.ts); a word without a Roman Urdu entry falls back to English, and
  * scripts/validate-symptom-checker-ru.ts fails when any option, region, pattern, warning or advice sentence is missing.
  */

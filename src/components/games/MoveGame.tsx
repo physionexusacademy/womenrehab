@@ -56,7 +56,7 @@ export function MoveGame({ id }: { id: MoveId }) {
     breakT: 0, t0: 0, last: 0, filt: new OneEuroFilter(1.2, 0.06), bal: 0, slowC: null as number | null, particles: [] as Particle[], flash: 0, hudAt: 0, lastCue: "", armLen: 0, wobble: 0, noPerson: 0,
   });
   const warmRef = useRef<string | null>(null);
-  const [warm, setWarm] = useState<string | null>(null); // a WomenRehab day this game is the warm-up for (?warmup=<session id>)
+  const [warm, setWarm] = useState<string | null>(null); // a Health for Her day this game is the warm-up for (?warmup=<session id>)
   useEffect(() => { setBest(bestOf(id)); try { const w = new URLSearchParams(window.location.search).get("warmup"); const ok = isSessionId(w) ? w : null; warmRef.current = ok; setWarm(ok); } catch { /* optional */ } }, [id]);
 
   const stop = useCallback(() => { cancelAnimationFrame(raf.current); closeCamera(video.current, stream.current); stream.current = null; rt.current?.close(); rt.current = null; head.current?.close(); head.current = null; hand.current?.close(); hand.current = null; }, []);
@@ -186,7 +186,7 @@ export function MoveGame({ id }: { id: MoveId }) {
 
   const stopPain = () => { bad(); finish(true); };
   const skip = () => { const r = R.current; r.reps.push({ target: r.plan[r.idx].value, reached: Math.max(0, r.peak), clean: false }); r.streak = 0; r.idx++; r.st = "return"; r.holdT = 0; if (r.idx >= r.plan.length) finish(false); };
-  const share = () => result && shareScore(`${def.emoji} ${def.name.en} on WomenRehab: ${result.score} points. A rehab exercise game you play with your body.`);
+  const share = () => result && shareScore(`${def.emoji} ${def.name.en} on Health for Her: ${result.score} points. A rehab exercise game you play with your body.`);
   const cueText = (k: string) => { const c = CUES[k]; if (c) return ur ? c.ur : c.en; const own: Record<string, [string, string]> = { back: ["Come back to the start", "Shuru ki position par wapas aayein"], down: ["Put your foot down first", "Pehle pair neeche rakhein"], foot: [`Lift your ${R.current.idx % 2 === 0 ? "right" : "left"} foot`, `Apna ${R.current.idx % 2 === 0 ? "daya" : "baya"} pair uthayein`], lost: ["Step into view: the camera cannot see you", "Camera ke samne aayein: aap nazar nahi aa rahe"], wrongfinger: ["Touch the lit finger with your thumb", "Angoothe se roshan ungli ko chhuein"] }; const t = own[k]; return t ? (ur ? t[1] : t[0]) : ""; };
 
   const total = R.current.plan.length || def.reps;

@@ -13,8 +13,8 @@ const SITE = "https://womenrehab.example";
 
 const approvedMessage = (name: string, lang: "en" | "ru") =>
   lang === "ru"
-    ? `Assalam-o-alaikum ${name}, aap ka WomenRehab account approve ho gaya hai. Is link se sign in karein aur chhota sa assessment form bharein: ${SITE}/rehabverse/login`
-    : `Hello ${name}, your WomenRehab account is approved. Sign in here and start the short symptom assessment: ${SITE}/rehabverse/login`;
+    ? `Assalam-o-alaikum ${name}, aap ka Health for Her account approve ho gaya hai. Is link se sign in karein aur chhota sa assessment form bharein: ${SITE}/rehabverse/login`
+    : `Hello ${name}, your Health for Her account is approved. Sign in here and start the short symptom assessment: ${SITE}/rehabverse/login`;
 
 /** New account requests: the clinic checks the person (phone or WhatsApp), then approves or rejects. Every decision goes to the audit log. */
 export function AccountRequests({ pending, recent, studyRecruiting = false }: { pending: RegistrationRequest[]; recent: RegistrationDecision[]; studyRecruiting?: boolean }) {

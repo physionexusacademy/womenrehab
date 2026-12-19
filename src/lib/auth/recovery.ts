@@ -8,7 +8,7 @@ import { createAdminClient } from "@/lib/supabase/admin";
  * The caller gives the same answer whether or not an account exists. Returns false when this route is not available (no keys, send failed),
  * so the caller can fall back to Supabase's own reset mail.
  */
-const FROM_EMAIL = "WomenRehab <notifications@womenrehab.example>";
+const FROM_EMAIL = "Health for Her <notifications@womenrehab.example>";
 
 export type RecoveryAudience = "patient" | "student";
 
@@ -25,12 +25,12 @@ export async function sendRecoveryEmail(email: string, audience: RecoveryAudienc
       method: "POST",
       headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
       body: JSON.stringify({
-        from: FROM_EMAIL, to: [email], subject: "Choose a new password | WomenRehab",
+        from: FROM_EMAIL, to: [email], subject: "Choose a new password | Health for Her",
         text: [
           "Assalam-o-alaikum,", "",
-          "Someone (hopefully you) asked to reset the password of your WomenRehab account. Open this link to choose a new one:", "", link, "",
+          "Someone (hopefully you) asked to reset the password of your Health for Her account. Open this link to choose a new one:", "", link, "",
           "The link works once and for a short time, on any phone or computer. If you did not ask for it, ignore this e-mail: your password stays as it is.", "",
-          "Aap ne apne WomenRehab account ka password reset karne ko kaha tha. Naya password chunne ke liye upar wali link kholein (kisi bhi phone ya computer par, sirf ek dafa). Agar aap ne nahi kaha to is email ko nazar-andaz kar dein.",
+          "Aap ne apne Health for Her account ka password reset karne ko kaha tha. Naya password chunne ke liye upar wali link kholein (kisi bhi phone ya computer par, sirf ek dafa). Agar aap ne nahi kaha to is email ko nazar-andaz kar dein.",
         ].join("\n"),
       }),
     });

@@ -9,7 +9,7 @@ export type Lang = "en" | "ur";
 
 const LANG_KEY = "wr-teacher-lang-v1";
 const PROFILE_KEY = "wr-teacher-profile-v1";
-/** The WomenRehab area had its own choice ("en" / "ru") before there was one switch for the whole site; a saved choice is still honoured. */
+/** The Health for Her area had its own choice ("en" / "ru") before there was one switch for the whole site; a saved choice is still honoured. */
 const LEGACY_RV_KEY = "wr-rv-lang";
 const EVENT = "wr-teacher-updated";
 
@@ -27,7 +27,7 @@ function read(): Lang {
   return "en";
 }
 
-/** True when this browser already holds a language choice (made on the switch, in the Teacher profile or in the earlier WomenRehab switch). */
+/** True when this browser already holds a language choice (made on the switch, in the Teacher profile or in the earlier Health for Her switch). */
 export function hasLangChoice(): boolean {
   try {
     return window.localStorage.getItem(LANG_KEY) !== null || window.localStorage.getItem(LEGACY_RV_KEY) !== null;

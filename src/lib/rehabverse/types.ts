@@ -1,5 +1,5 @@
 /**
- * WomenRehab — exercise library data model.
+ * Health for Her — exercise library data model.
  *
  * Every exercise carries (1) the clinical information a physiotherapist needs to choose it,
  * (2) patient-friendly instructions in English and Roman Urdu (natural spoken Urdu–English mix),

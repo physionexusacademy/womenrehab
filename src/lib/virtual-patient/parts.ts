@@ -1,5 +1,5 @@
 /**
- * Pose helper shared by the Skills Lab demos and the WomenRehab exercises: describe a pose in
+ * Pose helper shared by the Skills Lab demos and the Health for Her exercises: describe a pose in
  * clinical terms for "the tested side" and "the other side" and turn it into engine joint angles.
  * Types only from the engine, so this file can be read by the build scripts and validators.
  */

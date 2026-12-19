@@ -3,7 +3,7 @@
  *
  * Rules every template follows:
  *  - plain, short, one clear action;
- *  - WomenRehab messages never contain symptoms, scores, notes or anything a clinician wrote — only "something is waiting";
+ *  - Health for Her messages never contain symptoms, scores, notes or anything a clinician wrote — only "something is waiting";
  *  - every message carries its own one-click unsubscribe link and the matching List-Unsubscribe headers.
  */
 export type ReminderKind = "daily_challenge" | "daily_participant" | "rehab_checkin" | "rehab_day";
@@ -56,53 +56,53 @@ function dailyCopy(streak: number): Copy {
     ],
     button: "Play today's challenge",
     path: "/daily-challenge",
-    why: "You are receiving this because you switched on daily reminders in My WomenRehab.",
+    why: "You are receiving this because you switched on daily reminders in My Health for Her.",
   };
 }
 
 const REHAB: Record<"rehab_checkin" | "rehab_day", Record<"en" | "ru", Copy>> = {
   rehab_checkin: {
     en: {
-      subject: "A quick WomenRehab check-in is open",
+      subject: "A quick Health for Her check-in is open",
       lines: [
-        "Your WomenRehab recovery check-in is open. It takes about a minute and helps your physiotherapist decide your next step.",
+        "Your Health for Her recovery check-in is open. It takes about a minute and helps your physiotherapist decide your next step.",
         "If your symptoms are getting worse or you feel unwell, stop and contact your physiotherapist or your local emergency service.",
       ],
       button: "Open my check-in",
       path: "/rehabverse/me",
-      why: "You are receiving this because you have a WomenRehab account. It never contains your health details.",
+      why: "You are receiving this because you have a Health for Her account. It never contains your health details.",
     },
     ru: {
-      subject: "WomenRehab ka chhota sa check-in khula hai",
+      subject: "Health for Her ka chhota sa check-in khula hai",
       lines: [
-        "Aap ka WomenRehab recovery check-in khula hua hai. Sirf ek minute lagta hai aur is se aap ke physiotherapist ko agla qadam tay karne mein madad milti hai.",
+        "Aap ka Health for Her recovery check-in khula hua hai. Sirf ek minute lagta hai aur is se aap ke physiotherapist ko agla qadam tay karne mein madad milti hai.",
         "Agar symptoms barh rahe hon ya tabiyat theek na lage to ruk jayein aur apne physiotherapist ya emergency service se rabta karein.",
       ],
       button: "Mera check-in kholein",
       path: "/rehabverse/me",
-      why: "Ye email is liye aayi ke aap ka WomenRehab account hai. Is mein aap ki sehat ki koi tafseel nahi hoti.",
+      why: "Ye email is liye aayi ke aap ka Health for Her account hai. Is mein aap ki sehat ki koi tafseel nahi hoti.",
     },
   },
   rehab_day: {
     en: {
-      subject: "Your WomenRehab day is waiting",
+      subject: "Your Health for Her day is waiting",
       lines: [
         "Your exercises for the day are ready whenever you are. Sign in to see them and start.",
         "If something feels wrong, or you are in more pain than usual, do not push through — message your physiotherapist first.",
       ],
-      button: "Open my WomenRehab day",
+      button: "Open my Health for Her day",
       path: "/rehabverse/me",
-      why: "You are receiving this because you have a WomenRehab account. It never contains your health details.",
+      why: "You are receiving this because you have a Health for Her account. It never contains your health details.",
     },
     ru: {
-      subject: "Aap ka WomenRehab din intezar kar raha hai",
+      subject: "Aap ka Health for Her din intezar kar raha hai",
       lines: [
         "Aaj ki exercises tayyar hain — jab aap ko suhoolat ho sign in karke shuru kar lein.",
         "Agar kuch theek na lage ya dard maamool se zyada ho to zabardasti na karein — pehle apne physiotherapist ko paigham dein.",
       ],
-      button: "Mera WomenRehab din kholein",
+      button: "Mera Health for Her din kholein",
       path: "/rehabverse/me",
-      why: "Ye email is liye aayi ke aap ka WomenRehab account hai. Is mein aap ki sehat ki koi tafseel nahi hoti.",
+      why: "Ye email is liye aayi ke aap ka Health for Her account hai. Is mein aap ki sehat ki koi tafseel nahi hoti.",
     },
   },
 };
@@ -113,7 +113,7 @@ export function reminderUnsubscribeUrl(origin: string, token: string) {
 
 const FULL_NAME = (name: string) => name.replace(/[\u0000-\u001f<>]/g, "").replace(/\s+/g, " ").trim().slice(0, 80) || "there";
 const NUM = (n: number) => Math.max(0, Math.round(Number(n) || 0)).toLocaleString("en-US");
-const SENDER_LINE = "WomenRehab · Raja Ghazanfar Ali Khan Road, Saddar, Karachi 74400, Pakistan";
+const SENDER_LINE = "Health for Her · Raja Ghazanfar Ali Khan Road, Saddar, Karachi 74400, Pakistan";
 
 /** One sober sentence that acknowledges what this person has actually done — no badges, rankings or pressure. */
 function participantAcknowledgement(item: ClaimedReminder): string {
@@ -136,7 +136,7 @@ function buildParticipantMail(item: ClaimedReminder, base: string): ReminderMail
   const thanks = participantAcknowledgement(item);
   const timing = "A new set of questions opens every day at midnight, Pakistan time.";
   const urdu = "Aaj ka Daily Clinical Challenge tayyar hai — sirf 3 minute ka.";
-  const why = `You are receiving this because you took part in the WomenRehab Daily Clinical Challenge as ${name}.`;
+  const why = `You are receiving this because you took part in the Health for Her Daily Clinical Challenge as ${name}.`;
 
   const text = [
     `Assalam-o-alaikum, ${name},`,
@@ -151,7 +151,7 @@ function buildParticipantMail(item: ClaimedReminder, base: string): ReminderMail
     urdu,
     "",
     "With regards,",
-    "WomenRehab",
+    "Health for Her",
     "",
     "—",
     why,
@@ -162,15 +162,15 @@ function buildParticipantMail(item: ClaimedReminder, base: string): ReminderMail
   const html = `<!doctype html><html><body style="margin:0;background:#f1f5f8;font-family:Segoe UI,Helvetica,Arial,sans-serif;color:#1f3a4a">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" style="padding:28px 12px">
 <table role="presentation" width="100%" style="max-width:560px;background:#ffffff;border:1px solid #dbe5ec;border-radius:10px;overflow:hidden">
-<tr><td style="background:#0a1f3d;padding:18px 32px"><div style="font-size:12px;letter-spacing:.18em;color:#ffffff;font-weight:700">WomenRehab</div><div style="margin-top:3px;font-size:12px;color:#8fb3c9">Daily Clinical Challenge</div></td></tr>
+<tr><td style="background:#4a4660;padding:18px 32px"><div style="font-size:12px;letter-spacing:.18em;color:#ffffff;font-weight:700">Health for Her</div><div style="margin-top:3px;font-size:12px;color:#8fb3c9">Daily Clinical Challenge</div></td></tr>
 <tr><td style="padding:30px 32px 6px">
-<p style="margin:0 0 18px;font-size:16px;line-height:1.7;color:#0a1f3d">Assalam-o-alaikum, <strong>${esc(name)}</strong>,</p>
+<p style="margin:0 0 18px;font-size:16px;line-height:1.7;color:#4a4660">Assalam-o-alaikum, <strong>${esc(name)}</strong>,</p>
 <p style="margin:0 0 16px;font-size:15px;line-height:1.75">${esc(intro)}</p>
 <p style="margin:0 0 24px;font-size:15px;line-height:1.75">${esc(thanks)}</p>
-<p style="margin:0 0 24px"><a href="${esc(link)}" style="display:inline-block;background:#0a1f3d;color:#ffffff;text-decoration:none;font-weight:600;font-size:15px;padding:13px 26px;border-radius:6px">Open today's challenge</a></p>
+<p style="margin:0 0 24px"><a href="${esc(link)}" style="display:inline-block;background:#4a4660;color:#ffffff;text-decoration:none;font-weight:600;font-size:15px;padding:13px 26px;border-radius:6px">Open today's challenge</a></p>
 <p style="margin:0 0 6px;font-size:13px;line-height:1.7;color:#5b7482">${esc(timing)}</p>
 <p style="margin:0 0 24px;font-size:13px;line-height:1.7;color:#5b7482">${esc(urdu)}</p>
-<p style="margin:0;font-size:15px;line-height:1.7">With regards,<br><strong>WomenRehab</strong></p>
+<p style="margin:0;font-size:15px;line-height:1.7">With regards,<br><strong>Health for Her</strong></p>
 </td></tr>
 <tr><td style="padding:22px 32px 26px"><p style="margin:0;padding-top:16px;border-top:1px solid #e4ecf1;font-size:12px;line-height:1.75;color:#7a8e99">${esc(why)} If you would rather not receive these reminders, you can <a href="${esc(unsubscribe)}" style="color:#4a6a7c">unsubscribe in one click</a> and we will not send another.<br>${esc(SENDER_LINE)}</p></td></tr>
 </table></td></tr></table></body></html>`;
@@ -186,11 +186,11 @@ export function buildReminderMail(item: ClaimedReminder, origin: string): Remind
   const urdu = item.kind === "daily_challenge" || item.lang === "ru";
   const hello = urdu ? `Assalam-o-alaikum ${firstName(item.name)},` : `Hello ${firstName(item.name)},`;
   const stop = urdu ? `Reminders band karne ke liye / turn them off: ${unsubscribe}` : `Turn these reminders off: ${unsubscribe}`;
-  const text = [hello, "", ...copy.lines.flatMap((l) => [l, ""]), `${copy.button}: ${link}`, "", copy.why, stop, "WomenRehab"].join("\n");
+  const text = [hello, "", ...copy.lines.flatMap((l) => [l, ""]), `${copy.button}: ${link}`, "", copy.why, stop, "Health for Her"].join("\n");
   const html = `<!doctype html><html><body style="margin:0;background:#eef5f8;font-family:Segoe UI,Arial,sans-serif;color:#0f2b3a">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" style="padding:24px 12px">
 <table role="presentation" width="100%" style="max-width:520px;background:#ffffff;border-radius:16px;overflow:hidden;border:1px solid #d6e4ec">
-<tr><td style="background:#0b2a3b;padding:18px 24px;color:#7ff0e0;font-weight:700;letter-spacing:.14em;font-size:12px">WomenRehab</td></tr>
+<tr><td style="background:#0b2a3b;padding:18px 24px;color:#7ff0e0;font-weight:700;letter-spacing:.14em;font-size:12px">Health for Her</td></tr>
 <tr><td style="padding:24px"><p style="margin:0 0 14px;font-size:16px;font-weight:700">${esc(hello)}</p>
 ${copy.lines.map((l) => `<p style="margin:0 0 14px;font-size:15px;line-height:1.6">${esc(l)}</p>`).join("")}
 <p style="margin:20px 0"><a href="${esc(link)}" style="display:inline-block;background:#0fb5a0;color:#032a2a;text-decoration:none;font-weight:700;padding:12px 22px;border-radius:12px">${esc(copy.button)}</a></p>

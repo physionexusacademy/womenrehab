@@ -1,5 +1,5 @@
 /* ==========================================================================
-   WomenRehab tool skin: the Nexus look (night-sky, glass, teal→blue→violet light, raised 3D buttons)
+   Health for Her tool skin: the Nexus look (night-sky, glass, teal→blue→violet light, raised 3D buttons)
    for the interactive pages (Anatomy Lens, 3D Body Explorer). It only restyles; loaded after each page's own css.
    Tokens come from nexus.css (--nx-*). Screen only; reduced motion respected.
    ========================================================================== */
@@ -9,14 +9,14 @@
     --sk-line: rgba(150, 205, 255, .16); --sk-line-2: rgba(150, 225, 255, .32);
     --sk-glass: linear-gradient(180deg, rgba(255,255,255,.085), rgba(255,255,255,.03));
     --sk-card: linear-gradient(180deg, rgba(20,42,78,.82), rgba(8,22,46,.9));
-    --sk-btn: linear-gradient(110deg, #0db3aa 0%, #1a9ee6 62%, #6f6cff 125%);
+    --sk-btn: linear-gradient(110deg, #7aaaa1 0%, #1a9ee6 62%, #6f6cff 125%);
     --al-navy: var(--sk-ink); --al-line: var(--sk-line); --ax-navy: var(--sk-ink); --ax-line: var(--sk-line); --ax-teal: #2ee6d6;
     color: var(--sk-ink);
-    background: radial-gradient(900px 520px at 10% -8%, rgba(46,230,214,.16), transparent 62%), radial-gradient(800px 480px at 92% -4%, rgba(143,124,255,.2), transparent 62%), linear-gradient(180deg, #051329 0%, #030a17 100%);
+    background: radial-gradient(900px 520px at 10% -8%, rgba(46,230,214,.16), transparent 62%), radial-gradient(800px 480px at 92% -4%, rgba(143,124,255,.2), transparent 62%), linear-gradient(180deg, #051329 0%, #fbf8f6 100%);
     background-attachment: fixed;
     min-height: 100vh;
   }
-  body:has(.al-page), body:has(.ax-page) { background: #030a17; }
+  body:has(.al-page), body:has(.ax-page) { background: #fbf8f6; }
   body:has(.al-page) #main-content::before, body:has(.ax-page) #main-content::before { display: none; }
 
   /* hero */

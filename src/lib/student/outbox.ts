@@ -1,7 +1,7 @@
 /**
  * Student record outbox. Every learning activity the site already records on this device
  * (see unified-progress.ts) is also queued here — but only when someone is signed in — and sent to the
- * student's own WomenRehab record. Anonymous visitors never queue anything and never load the Supabase client.
+ * student's own Health for Her record. Anonymous visitors never queue anything and never load the Supabase client.
  */
 export type PendingActivity = { source: string; event_key: string; label: string; xp: number; score?: number; occurred_at: string };
 

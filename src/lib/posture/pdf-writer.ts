@@ -159,7 +159,7 @@ export class PdfDoc {
     const xobjects = this.images.map((p, i) => `/${p.name} ${imageBase + i} 0 R`).join(" ");
     const kids = this.pages.map((_, i) => `${pageBase + i * 2} 0 R`).join(" ");
     object(2, () => str(`<< /Type /Pages /Count ${this.pages.length} /Kids [${kids}] /MediaBox [0 0 ${num(this.w)} ${num(this.h)}] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> /XObject << ${xobjects} >> >> >>`));
-    object(3, () => str(`<< /Title (${enc(this.info.title)}) /Author (${enc(this.info.author)}) /Subject (${enc(this.info.subject)}) /Creator (WomenRehab) /Producer (WomenRehab) >>`));
+    object(3, () => str(`<< /Title (${enc(this.info.title)}) /Author (${enc(this.info.author)}) /Subject (${enc(this.info.subject)}) /Creator (Health for Her) /Producer (Health for Her) >>`));
     object(4, () => str("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>"));
     object(5, () => str("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>"));
     this.images.forEach((p, i) => object(imageBase + i, () => {

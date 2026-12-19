@@ -1,5 +1,5 @@
 {
- "note": "De-identified research record. Only patients whose research consent was recorded by the physiotherapist are included. There are no names, phone numbers, e-mail addresses, cities or free text; dates are months; ages are 10-year bands; the study id is the patient's WomenRehab reference code (a random code, not derived from any personal detail). Every export is written to the audit log.",
+ "note": "De-identified research record. Only patients whose research consent was recorded by the physiotherapist are included. There are no names, phone numbers, e-mail addresses, cities or free text; dates are months; ages are 10-year bands; the study id is the patient's Health for Her reference code (a random code, not derived from any personal detail). Every export is written to the audit log.",
  "tables": {
   "participants": {
    "title": "Participants",
@@ -7,7 +7,7 @@
     [
      "study_id",
      "text",
-     "Study id: the patient's WomenRehab reference code (a random code)"
+     "Study id: the patient's Health for Her reference code (a random code)"
     ],
     [
      "age_band",
@@ -72,7 +72,7 @@
     [
      "study_id",
      "text",
-     "Study id: the patient's WomenRehab reference code (a random code)"
+     "Study id: the patient's Health for Her reference code (a random code)"
     ],
     [
      "engine_version",
@@ -82,7 +82,7 @@
     [
      "source",
      "text",
-     "checker (answered inside WomenRehab) or handover (answers carried from the public symptom checker)"
+     "checker (answered inside Health for Her) or handover (answers carried from the public symptom checker)"
     ],
     [
      "region",
@@ -162,7 +162,7 @@
     [
      "study_id",
      "text",
-     "Study id: the patient's WomenRehab reference code (a random code)"
+     "Study id: the patient's Health for Her reference code (a random code)"
     ],
     [
      "instrument",
@@ -217,7 +217,7 @@
     [
      "study_id",
      "text",
-     "Study id: the patient's WomenRehab reference code (a random code)"
+     "Study id: the patient's Health for Her reference code (a random code)"
     ],
     [
      "day_number",
@@ -267,7 +267,7 @@
     [
      "study_id",
      "text",
-     "Study id: the patient's WomenRehab reference code (a random code)"
+     "Study id: the patient's Health for Her reference code (a random code)"
     ],
     [
      "severity",

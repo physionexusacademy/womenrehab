@@ -1,5 +1,5 @@
 /**
- * WomenRehab Virtual Patient — 3D exam room (browser only).
+ * Health for Her Virtual Patient — 3D exam room (browser only).
  *
  * Loads the CC0 patient model, places him in a treatment room, moves his joints
  * in anatomical terms ("left knee flexion 90°") and answers "what did the student
@@ -35,7 +35,7 @@ export type Pose = Partial<Record<`${JointId}.${Side}`, JointAngles>> & {
   trunk?: JointAngles;
   /** The head on the neck (upper cervical): same axes as neck. Lets a chin tuck retract the head without tilting the gaze. */
   head?: JointAngles;
-  /** Not a joint: tips the whole body head-up about the hips (flex, degrees). The engine ignores it; the WomenRehab player applies it (all fours, planks). */
+  /** Not a joint: tips the whole body head-up about the hips (flex, degrees). The engine ignores it; the Health for Her player applies it (all fours, planks). */
   pelvis?: JointAngles;
 };
 
@@ -526,7 +526,7 @@ export class ExamRoom {
     const wallMaterial = new THREE.MeshStandardMaterial({ color: "#eef2f5", roughness: 0.95 });
     const back = new THREE.Mesh(new THREE.PlaneGeometry(14, 4), wallMaterial);
     back.position.set(0, 2, -3.2);
-    const stripe = new THREE.Mesh(new THREE.PlaneGeometry(14, 0.06), new THREE.MeshStandardMaterial({ color: "#0db3aa", roughness: 0.6 }));
+    const stripe = new THREE.Mesh(new THREE.PlaneGeometry(14, 0.06), new THREE.MeshStandardMaterial({ color: "#7aaaa1", roughness: 0.6 }));
     stripe.position.set(0, 1.05, -3.19);
     this.scene.add(floor, back, stripe);
 
@@ -559,8 +559,8 @@ export class ExamRoom {
 
   private clinic: THREE.Object3D | null = null;
   /**
-   * Dresses the room as the WomenRehab clinic (sign with the real logo, equipment, exercise corner): lib/virtual-patient/clinic.ts, loaded
-   * on demand so the Skills Lab and WomenRehab viewers that share this room stay light. `false` hides it again.
+   * Dresses the room as the Health for Her clinic (sign with the real logo, equipment, exercise corner): lib/virtual-patient/clinic.ts, loaded
+   * on demand so the Skills Lab and Health for Her viewers that share this room stay light. `false` hides it again.
    */
   async setClinic(on: boolean) {
     if (!on) {

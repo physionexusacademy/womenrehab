@@ -1,4 +1,4 @@
-/* WomenRehab for everyone: the one thing to do today is the first and biggest thing on the dashboard. Same glowing look as the camera button, so the two feel like one product. */
+/* Health for Her for everyone: the one thing to do today is the first and biggest thing on the dashboard. Same glowing look as the camera button, so the two feel like one product. */
 .rv-today {
   position: relative; display: flex; align-items: center; gap: 16px; width: 100%; min-height: 112px; margin-top: 16px; padding: 16px 16px 16px 18px; border-radius: 28px; color: #fff; text-decoration: none; overflow: hidden;
   border: 1px solid rgba(94, 234, 212, 0.6);
@@ -15,7 +15,7 @@
 .rv-today-text small { font-size: 14px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: #8fe9de; }
 .rv-today-text b { font-family: var(--font-heading, inherit); font-size: 23px; line-height: 1.2; font-weight: 900; color: #fff; }
 .rv-today-text span { font-size: 15px; line-height: 1.4; font-weight: 600; color: #c4f1ec; }
-.rv-today-go { flex: none; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: #fff; color: #0a1f3d; box-shadow: 0 0 22px rgba(255, 255, 255, 0.35); }
+.rv-today-go { flex: none; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: #fff; color: #4a4660; box-shadow: 0 0 22px rgba(255, 255, 255, 0.35); }
 .rv-today-go svg { width: 24px; height: 24px; }
 @keyframes rv-today-ping { 0% { transform: scale(0.9); opacity: 0.8; } 100% { transform: scale(1.5); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .rv-today-orb::before { animation: none; } .rv-today { transition: none; } }

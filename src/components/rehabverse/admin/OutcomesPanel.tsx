@@ -231,7 +231,7 @@ export function OutcomesPanel({ patientId, outcomes, regions, preferredLanguage 
                 );
               })}
             </ul>
-            {series.length >= 2 ? <div className="max-w-md"><LineChart title="Average pain over the week" labels={series.map((r) => TIMEPOINT_LABEL[r.timepoint].en)} series={[{ name: "NPRS (average)", colour: "#0db3aa", points: series.map((r) => r.score.primary) }]} height={150} /></div> : null}
+            {series.length >= 2 ? <div className="max-w-md"><LineChart title="Average pain over the week" labels={series.map((r) => TIMEPOINT_LABEL[r.timepoint].en)} series={[{ name: "NPRS (average)", colour: "#7aaaa1", points: series.map((r) => r.score.primary) }]} height={150} /></div> : null}
             <details className="text-[11.5px] leading-4 text-slate-500"><summary className="cursor-pointer font-bold">Source and licence</summary><p className="mt-1">{ins.citation} {ins.licence} Version {ins.version}.{ins.translation === "assist_not_validated" ? " Roman Urdu is a help beside the English wording, not a validated translation." : ""}</p></details>
           </section>
         );

@@ -1,5 +1,5 @@
 /**
- * WomenRehab AI — safety screen. Runs before any search.
+ * Health for Her AI — safety screen. Runs before any search.
  * A person describing emergency warning signs is told to get urgent care first;
  * a learner asking about the same signs academically is taught instead.
  */
@@ -160,8 +160,8 @@ const messages: Record<SafetyAlert["kind"], { title: { en: string; ur: string };
   "serious-pathology": {
     title: { en: "Please see a doctor before physiotherapy", ur: "Physiotherapy se pehle doctor ko dikhayein" },
     text: {
-      en: "Pain together with fever, unexplained weight loss, constant night pain or a past history of cancer needs a **doctor's assessment within a day or two** to rule out serious causes — or the emergency department today if you feel very unwell. Once you're cleared, WomenRehab can help with rehabilitation.",
-      ur: "Dard ke saath bukhar, be-wajah wazan kam hona, raat ka musalsal dard ya cancer ki purani history ho to serious wajahon ko rule out karne ke liye **ek do din mein doctor ko dikhayein** — ya agar tabiyat bohat kharab ho to aaj hi emergency department jayein. Doctor ke clear karne ke baad WomenRehab rehabilitation mein madad kar sakta hai.",
+      en: "Pain together with fever, unexplained weight loss, constant night pain or a past history of cancer needs a **doctor's assessment within a day or two** to rule out serious causes — or the emergency department today if you feel very unwell. Once you're cleared, Health for Her can help with rehabilitation.",
+      ur: "Dard ke saath bukhar, be-wajah wazan kam hona, raat ka musalsal dard ya cancer ki purani history ho to serious wajahon ko rule out karne ke liye **ek do din mein doctor ko dikhayein** — ya agar tabiyat bohat kharab ho to aaj hi emergency department jayein. Doctor ke clear karne ke baad Health for Her rehabilitation mein madad kar sakta hai.",
     },
   },
   crisis: {
@@ -184,7 +184,7 @@ export function screenForSafety(normalizedText: string): SafetyAlert | null {
   return null;
 }
 
-/** An alert built from its kind (for callers, like WomenRehab, that add their own triggers but want the same wording and level). */
+/** An alert built from its kind (for callers, like Health for Her, that add their own triggers but want the same wording and level). */
 export function alertFor(kind: SafetyAlert["kind"], level: SafetyLevel): SafetyAlert {
   return { level, kind, ...messages[kind] };
 }

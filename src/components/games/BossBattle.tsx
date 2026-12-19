@@ -65,7 +65,7 @@ export default function BossBattle() {
   if (failed) return <p className="gm-err">{tx("The game could not load. Please check your connection and try again.", "Game load nahi hui. Connection check karke dobara koshish karein.")}</p>;
   const card = (id: string) => data!.cards.find((c) => c.id === id)!;
   const boss = fight?.boss;
-  const share = () => shareScore(`⚔️ Disease Boss Battle on WomenRehab: ${score} points, ${done.filter((d) => d.won).length}/${RUN_BOSSES} bosses beaten. Can you beat my treatment plan?`);
+  const share = () => shareScore(`⚔️ Disease Boss Battle on Health for Her: ${score} points, ${done.filter((d) => d.won).length}/${RUN_BOSSES} bosses beaten. Can you beat my treatment plan?`);
   const lines = (m: { rating: Rating; card: string }, b: Boss) => {
     const why = b.why[m.card] ?? b.why.refer;
     switch (m.rating) {

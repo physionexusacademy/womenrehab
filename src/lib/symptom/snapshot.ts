@@ -1,6 +1,6 @@
 /**
  * The screening snapshot: what the person answered in the symptom checker and what the checker's engine made of it, in a form that can be stored
- * with a WomenRehab assessment for the treating physiotherapist and for research.
+ * with a Health for Her assessment for the treating physiotherapist and for research.
  *
  * The server builds it from the raw answers (never from patterns sent by the browser), so the stored patterns are always what this engine
  * version produces for those answers. The engine version is stamped on every snapshot; it changes whenever any question, pattern, weight or
@@ -105,8 +105,8 @@ export function buildSnapshot(input: SnapshotInput): SnapshotResult {
 }
 
 /**
- * WomenRehab asks "how long" and "how did it start" with its own, finer options. The checker engine scores with three bands, and only ever
- * uses "acute" and "chronic" (never "subacute"), so each WomenRehab option is mapped CAUTIOUSLY: a band is claimed only when the option is
+ * Health for Her asks "how long" and "how did it start" with its own, finer options. The checker engine scores with three bands, and only ever
+ * uses "acute" and "chronic" (never "subacute"), so each Health for Her option is mapped CAUTIOUSLY: a band is claimed only when the option is
  * certain to lie inside it. 1–4 weeks and 1–3 months straddle a boundary, so they map to subacute and trigger no acute-only or chronic-only weight.
  */
 export const DURATION_TO_CHECKER: Record<string, string> = {
@@ -119,7 +119,7 @@ export const DURATION_TO_CHECKER: Record<string, string> = {
 /** "Suddenly" is the checker's injury onset; "slowly" its gradual onset. After surgery and "not sure" have no equivalent and add nothing. */
 export const ONSET_TO_CHECKER: Record<string, string> = { sudden: "onset_trauma", gradual: "onset_gradual" };
 
-/** WomenRehab region ids by checker region (the library regions are coarser; the intake ids are the ones stored with an assessment). */
+/** Health for Her region ids by checker region (the library regions are coarser; the intake ids are the ones stored with an assessment). */
 export const INTAKE_REGION_FOR_CHECKER: Record<RegionId, string> = {
   neck: "cervical",
   shoulder: "shoulder",
@@ -135,7 +135,7 @@ export const INTAKE_REGION_FOR_CHECKER: Record<RegionId, string> = {
 
 export const ageBandForYears = (years: number): string => (years >= 60 ? "age_60_plus" : years >= 40 ? "age_40_59" : "age_18_39");
 
-/** The checker answer ids for one WomenRehab intake: age from the account, the history the person chose, the location and the symptom clues. */
+/** The checker answer ids for one Health for Her intake: age from the account, the history the person chose, the location and the symptom clues. */
 export function checkerAnswersFromIntake(input: { ageYears: number; onset: string; duration: string; impact: string; location: string; clues: string[] }): string[] {
   const ids = [ageBandForYears(input.ageYears), ONSET_TO_CHECKER[input.onset], DURATION_TO_CHECKER[input.duration], input.impact, input.location, ...input.clues];
   return [...new Set(ids.filter((id): id is string => typeof id === "string" && id.length > 0))];

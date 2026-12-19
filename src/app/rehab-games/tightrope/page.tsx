@@ -11,10 +11,10 @@ const url = "https://womenrehab.example/rehab-games/tightrope";
 export const metadata: Metadata = {
   title: "Tightrope | Camera Exercise Game",
   description: "Balance on one leg and keep the ball on the rope. A single-leg balance exercise game that tracks your sway with your camera. Free, runs in your browser.",
-  keywords: ["rehab games", "physiotherapy exercise game", "camera exercise game", "Tightrope", "WomenRehab"],
+  keywords: ["rehab games", "physiotherapy exercise game", "camera exercise game", "Tightrope", "Health for Her"],
   alternates: { canonical: url },
-  openGraph: { title: "Tightrope | WomenRehab", description: "Balance on one leg and keep the ball on the rope. A single-leg balance exercise game that tracks your sway with your camera. Free, runs in your browser.", url, siteName: "WomenRehab", type: "website", images: DEFAULT_OG_IMAGES },
-  twitter: { card: "summary_large_image", title: "Tightrope | WomenRehab", description: "Balance on one leg and keep the ball on the rope. A single-leg balance exercise game that tracks your sway with your camera. Free, runs in your browser.", images: ["https://womenrehab.example/images/wr-logo.png"] },
+  openGraph: { title: "Tightrope | Health for Her", description: "Balance on one leg and keep the ball on the rope. A single-leg balance exercise game that tracks your sway with your camera. Free, runs in your browser.", url, siteName: "Health for Her", type: "website", images: DEFAULT_OG_IMAGES },
+  twitter: { card: "summary_large_image", title: "Tightrope | Health for Her", description: "Balance on one leg and keep the ball on the rope. A single-leg balance exercise game that tracks your sway with your camera. Free, runs in your browser.", images: ["https://womenrehab.example/images/wr-logo.png"] },
   robots: { index: true, follow: true },
 };
 

@@ -111,7 +111,7 @@ export default function ScanReport({ captures, photos, onAgain, onMore }: { capt
     const bendRows = bend && bend.ok ? bend.results.map((r) => ({ label: L(BEND_TEXT[r.id as BendMetricId].label), value: `${r.value}${BEND_METRICS[r.id as BendMetricId].unit === "deg" ? "°" : "%"}`, margin: `± ${r.plusMinus}${BEND_METRICS[r.id as BendMetricId].unit === "deg" ? "°" : "%"}`, what: L(BEND_TEXT[r.id as BendMetricId].what) })) : [];
     const day = new Date().toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
     const bytes = buildReportPdf({
-      title: L(PDF_TEXT.title), subtitle: L(PDF_TEXT.subtitle), brand: "WomenRehab",
+      title: L(PDF_TEXT.title), subtitle: L(PDF_TEXT.subtitle), brand: "Health for Her",
       patientLabel: L(PDF_TEXT.patient), patientName: pdfName.trim(), dateLabel: L(PDF_TEXT.date), dateText: day,
       glanceTitle: L(PDF_TEXT.glance), glance: glanceLines({ severities, label: (r) => L(REGION_TEXT[r].label), lang: pdfLang }),
       skeletonTitle: L(PDF_TEXT.skeleton), skeleton, skeletonNote: L(PDF_TEXT.skeletonNote), legend: [L(SEVERITY_TEXT.stops[0]), L(SEVERITY_TEXT.stops[1]), L(SEVERITY_TEXT.stops[2])],

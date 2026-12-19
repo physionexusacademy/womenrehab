@@ -38,7 +38,7 @@ export async function toJpeg(url: string, maxSide = 900, quality = 0.86): Promis
 export function pdfFileName(name: string, when = new Date()) {
   const day = when.toISOString().slice(0, 10);
   const who = name.trim().replace(/[^A-Za-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 30);
-  return `WomenRehab-Posture-Scan${who ? "-" + who : ""}-${day}.pdf`;
+  return `Health for Her-Posture-Scan${who ? "-" + who : ""}-${day}.pdf`;
 }
 
 export function downloadPdf(bytes: Uint8Array, filename: string) {

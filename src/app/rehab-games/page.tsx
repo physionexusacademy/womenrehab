@@ -5,7 +5,7 @@ import { Activity } from "lucide-react";
 import { Ur } from "@/components/Ur";
 import "../games/games.css";
 
-const url = "https://womenrehab.example/rehab-games";
+const url = "https://womenrehab.womenrehab-pk.workers.dev/rehab-games";
 const description = "Rehab Games: free exercise games you play with your body. Your camera watches your shoulder, neck, back, hip, knee, balance and hand movements and turns them into the controller. Runs in your browser, video never leaves your device.";
 
 export const metadata: Metadata = {
@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   keywords: ["rehab games", "physiotherapy exercise games", "camera exercise game", "shoulder exercise game", "balance exercise game", "hand therapy game", "Health for Her"],
   alternates: { canonical: url },
   openGraph: { title: "Rehab Games | Health for Her", description, url, siteName: "Health for Her", type: "website", images: DEFAULT_OG_IMAGES },
-  twitter: { card: "summary_large_image", title: "Rehab Games | Health for Her", description, images: ["https://womenrehab.example/images/wr-logo.png"] },
+  twitter: { card: "summary_large_image", title: "Rehab Games | Health for Her", description, images: ["https://womenrehab.womenrehab-pk.workers.dev/images/wr-logo.png"] },
   robots: { index: true, follow: true },
 };
 

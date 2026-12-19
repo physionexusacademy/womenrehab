@@ -6,7 +6,7 @@ import { Ur } from "@/components/Ur";
 import { BalloonNeckLoader } from "@/components/games/Loaders";
 import "../../games/games.css";
 
-const url = "https://womenrehab.example/rehab-games/balloon-neck";
+const url = "https://womenrehab.womenrehab-pk.workers.dev/rehab-games/balloon-neck";
 
 export const metadata: Metadata = {
   title: "Balloon Neck | Camera Exercise Game",
@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   keywords: ["rehab games", "physiotherapy exercise game", "camera exercise game", "Balloon Neck", "Health for Her"],
   alternates: { canonical: url },
   openGraph: { title: "Balloon Neck | Health for Her", description: "Turn your head to pop balloons. A gentle neck rotation exercise game that watches your face with your camera. Free, runs in your browser.", url, siteName: "Health for Her", type: "website", images: DEFAULT_OG_IMAGES },
-  twitter: { card: "summary_large_image", title: "Balloon Neck | Health for Her", description: "Turn your head to pop balloons. A gentle neck rotation exercise game that watches your face with your camera. Free, runs in your browser.", images: ["https://womenrehab.example/images/wr-logo.png"] },
+  twitter: { card: "summary_large_image", title: "Balloon Neck | Health for Her", description: "Turn your head to pop balloons. A gentle neck rotation exercise game that watches your face with your camera. Free, runs in your browser.", images: ["https://womenrehab.womenrehab-pk.workers.dev/images/wr-logo.png"] },
   robots: { index: true, follow: true },
 };
 

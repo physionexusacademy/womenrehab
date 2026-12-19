@@ -45,16 +45,12 @@ export default async function RehabVerseInbox() {
         </div>
         <div className="flex flex-wrap gap-2">
           <Link href="/admin/rehabverse/board" className="rv-btn rv-btn-primary !min-h-[40px]" data-testid="nav-board"><LayoutDashboard className="h-4 w-4" aria-hidden="true" /> Board</Link>
-          <Link href="/admin/rehabverse/research" className="rv-btn rv-btn-ghost !min-h-[40px]" data-testid="nav-research"><FlaskConical className="h-4 w-4" aria-hidden="true" /> Research</Link>
-          <Link href="/admin/rehabverse/research-room" className="rv-btn rv-btn-ghost !min-h-[40px]" data-testid="nav-research-room"><FlaskConical className="h-4 w-4" aria-hidden="true" /> Research Room</Link>
-          <Link href="/admin/rehabverse/ai-pilot" className="rv-btn rv-btn-ghost !min-h-[40px]"><Sparkles className="h-4 w-4" aria-hidden="true" /> AI pilot</Link>
+          <Link href="/admin/rehabverse/ai-pilot" className="rv-btn rv-btn-ghost !min-h-[40px]"><Sparkles className="h-4 w-4" aria-hidden="true" /> AI review</Link>
           <Link href="/admin/rehabverse/patients" className="rv-btn rv-btn-ghost !min-h-[40px]"><Users className="h-4 w-4" aria-hidden="true" /> All patients</Link>
         </div>
       </div>
 
-      <AccountRequests pending={registrations.pending} recent={registrations.recent} studyRecruiting={studyQueue?.recruiting === true && mode?.on !== false} />
-      {mode ? <ResearchModeSwitch value={mode} /> : null}
-      {study ? <StudySetting value={study.screening_visibility} /> : null}
+      <AccountRequests pending={registrations.pending} recent={registrations.recent} studyRecruiting={false} />
 
       <div className="grid gap-4 lg:grid-cols-2">
         <Card title="Safety: red flags & adverse events" count={flagged.length + inbox.adverse_events.length} tone="alert">

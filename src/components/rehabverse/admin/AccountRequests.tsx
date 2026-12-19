@@ -9,7 +9,7 @@ import type { RegistrationDecision, RegistrationRequest } from "@/lib/rehabverse
 
 const dt = (iso: string) => new Date(iso).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
 const digits = (phone: string | null) => (phone ?? "").replace(/\D/g, "").replace(/^0/, "92"); // Pakistani numbers: 03xx → 923xx for wa.me
-const SITE = "https://womenrehab.example";
+const SITE = "https://womenrehab.womenrehab-pk.workers.dev";
 
 const approvedMessage = (name: string, lang: "en" | "ru") =>
   lang === "ru"

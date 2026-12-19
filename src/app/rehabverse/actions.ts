@@ -39,7 +39,7 @@ async function siteOrigin() {
   if (configured) return configured;
   const h = await headers();
   const host = h.get("x-forwarded-host") ?? h.get("host");
-  return host ? `${h.get("x-forwarded-proto") ?? "https"}://${host}` : "https://womenrehab.example";
+  return host ? `${h.get("x-forwarded-proto") ?? "https"}://${host}` : "https://womenrehab.womenrehab-pk.workers.dev";
 }
 
 async function clientIp() {
@@ -96,7 +96,7 @@ export async function registerAction(form: FormData): Promise<ActionResult<{ pen
   if (typedEmail && (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(typedEmail) || typedEmail.length > 254)) return { ok: false, error: "bad_email" };
   if (!phoneDigits) return { ok: false, error: "bad_phone" };
   const email = typedEmail || phoneLogin(phoneDigits);
-  if (password.length < 8) return { ok: false, error: "weak_password" };
+  if (password.length < 10 || !/[a-z]/.test(password) || !/[A-Z]/.test(password) || !/\d/.test(password)) return { ok: false, error: "weak_password" };
   if (profile.full_name.length < 2) return { ok: false, error: "bad_name" };
   if (!Number.isInteger(profile.age_years) || profile.age_years < 0 || profile.age_years > 120) return { ok: false, error: "bad_age" };
   if (profile.age_years < 1) return { ok: false, error: "bad_age" };
@@ -207,7 +207,7 @@ export async function resendConfirmationAction(form: FormData): Promise<ActionRe
 /** Used on the reset page, after the e-mailed link has signed the person in. */
 export async function updatePasswordAction(form: FormData): Promise<ActionResult> {
   const password = String(form.get("password") ?? "");
-  if (password.length < 8) return { ok: false, error: "weak_password" };
+  if (password.length < 10 || !/[a-z]/.test(password) || !/[A-Z]/.test(password) || !/\d/.test(password)) return { ok: false, error: "weak_password" };
   const supabase = await createClient();
   const { data } = await supabase.auth.getUser();
   if (!data.user) return { ok: false, error: "link_expired" };

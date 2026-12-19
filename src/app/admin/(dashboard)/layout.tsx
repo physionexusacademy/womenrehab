@@ -13,8 +13,7 @@ async function signOut() {
 const links = [
   ["/admin/rehabverse", "Patients & requests"],
   ["/admin/rehabverse/board", "Board"],
-  ["/admin/rehabverse/research-room", "Research Room"],
-  ["/admin/rehabverse/ai-pilot", "AI pilot"],
+  ["/admin/rehabverse/ai-pilot", "AI review"],
 ] as const;
 
 export default async function RehabVerseAdminLayout({ children }: { children: React.ReactNode }) {

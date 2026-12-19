@@ -9,6 +9,7 @@
     "fetch:formcheck-assets": "node scripts/fetch-formcheck-assets.mjs",
     "deploy": "node scripts/fetch-formcheck-assets.mjs && opennextjs-cloudflare build && opennextjs-cloudflare deploy",
     "check:branding": "node scripts/check-branding.mjs",
+    "check:content": "node scripts/check-content.mjs",
     "set-domain": "node scripts/set-domain.mjs"
   },
   "dependencies": {

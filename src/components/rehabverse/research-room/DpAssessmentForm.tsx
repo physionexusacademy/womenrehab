@@ -4,7 +4,7 @@ import { useEffect, useState, useTransition } from "react";
 import { getDpAssessmentAction, saveDpAssessmentAction, type DpInput, type DpRecord } from "@/app/admin/(dashboard)/rehabverse/research-room/actions";
 
 /**
- * DRAFT for Dr. Raza's review. Baseline McKenzie-based assessment of a study participant: repeated movements, directional preference, centralization, peripheralization,
+ * DRAFT for the clinic owner's review. Baseline McKenzie-based assessment of a study participant: repeated movements, directional preference, centralization, peripheralization,
  * and how the assessing therapist is qualified. The wording of every option is a proposal; the database stores the answers and works out the pathway (the page never decides it).
  * The record shows no group. Corrections are saved as a new revision; nothing is edited or deleted.
  */
@@ -51,7 +51,7 @@ export function DpAssessmentForm({ patientId }: { patientId: string }) {
     <details className="mt-2 rounded-xl border border-amber-300 bg-amber-50/40 p-3 text-[13px]">
       <summary className="cursor-pointer font-bold text-navy-800">Baseline McKenzie-based assessment <span className="ml-1 rounded bg-amber-200 px-1.5 py-0.5 text-[11px] font-extrabold text-amber-900">DRAFT for review</span></summary>
       <div className="mt-2 space-y-3">
-        <p className="text-slate-700">Draft form for Dr. Raza&apos;s review: the options below are proposals. The record holds no group. A correction is saved as a new revision.</p>
+        <p className="text-slate-700">Draft form for the clinic owner&apos;s review: the options below are proposals. The record holds no group. A correction is saved as a new revision.</p>
         {rec.recorded ? (
           <p className="rounded-lg bg-white p-2 font-semibold text-slate-800" role="status">
             Latest (revision {rec.revision} of {rec.revisions}): directional preference {label(DP, rec.directional_preference).toLowerCase()}; centralization {label(YNN, rec.centralization).toLowerCase()}; peripheralization {label(YNN, rec.peripheralization).toLowerCase()}; therapist: {label(CRED, rec.assessor_credential).toLowerCase()}.

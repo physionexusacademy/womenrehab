@@ -8,7 +8,7 @@
  *   precautions   what to tell the patient to watch for (per family and for the whole programme)
  *   stop rules    when the participant should stop the exercise (per family and for the whole programme); the study's own stop rules are in the study configuration
  */
-export const CLINICAL_PLACEHOLDER = "[CLINICAL CONTENT: Dr. Raza to supply]";
+export const CLINICAL_PLACEHOLDER = "[CLINICAL CONTENT: clinic owner to supply]";
 
 export type Dose = { sets: number | null; reps: number | null; holdSeconds: number | null; timesPerDay: number | null };
 export type StudyExercise = { exerciseId: string | null; dose: Dose };

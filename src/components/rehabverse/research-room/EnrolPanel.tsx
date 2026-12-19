@@ -8,7 +8,7 @@ import { enrolAction, screenOutAction, type EnrolResult } from "@/app/admin/(das
 import { instrumentFor } from "@/lib/outcomes/instruments";
 import { reasonLabel, type ConsentMethod, type QueueEntry, type StudyConfig } from "@/lib/research-room";
 
-const SITE = "https://womenrehab.example";
+const SITE = "https://womenrehab.womenrehab-pk.workers.dev";
 const digits = (phone: string | null) => (phone ?? "").replace(/\D/g, "").replace(/^0/, "92");
 const message = (name: string, lang: "en" | "ru") =>
   lang === "ru"
@@ -21,7 +21,7 @@ const METHODS: { id: ConsentMethod; label: string }[] = [
 ];
 const RMDQ_ITEMS = (instrumentFor("rmdq24", 1)?.form as { items?: { id: string; text: { en: string; ru: string } }[] } | undefined)?.items ?? [];
 /** Wording of the expectation question is the researcher's to supply; until then it is a visible placeholder. */
-const EXPECTATION_WORDING = "[QUESTIONNAIRE WORDING: Dr. Raza to supply] (patient's expectation of benefit, 0 to 10)";
+const EXPECTATION_WORDING = "[QUESTIONNAIRE WORDING: clinic owner to supply] (patient's expectation of benefit, 0 to 10)";
 const localNow = () => { const d = new Date(); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0, 16); };
 
 function Person({ p, config, consentVersion }: { p: QueueEntry; config: StudyConfig; consentVersion: string }) {

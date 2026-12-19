@@ -53,11 +53,11 @@ export const metadata: Metadata = {
   title: "Health for Her — Guided 3D Home Rehabilitation",
   description: "Health for Her: describe your symptoms, get a physiotherapist-approved home programme and follow each exercise with a 3D virtual guide.",
   // The layout is shared by sign-in and dashboard pages, so this page declares its own canonical (it used to inherit the homepage's).
-  alternates: { canonical: "https://womenrehab.example/rehabverse" },
+  alternates: { canonical: "https://womenrehab.womenrehab-pk.workers.dev/rehabverse" },
   openGraph: {
     title: "Health for Her — Guided 3D Home Rehabilitation | Health for Her",
     description: "A physiotherapist-approved home rehabilitation programme with a 3D virtual guide for every exercise, in English and Roman Urdu.",
-    url: "https://womenrehab.example/rehabverse",
+    url: "https://womenrehab.womenrehab-pk.workers.dev/rehabverse",
     siteName: "Health for Her",
     type: "website",
     locale: "en_PK", images: DEFAULT_OG_IMAGES

@@ -6,7 +6,7 @@ import { Ur } from "@/components/Ur";
 import { KegelElevatorLoader } from "@/components/games/Loaders";
 import "../../games/games.css";
 
-const url = "https://womenrehab.example/rehab-games/kegel-elevator";
+const url = "https://womenrehab.womenrehab-pk.workers.dev/rehab-games/kegel-elevator";
 
 export const metadata: Metadata = {
   title: "Kegel Elevator | Pelvic Floor Exercise Game",
@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   keywords: ["rehab games", "physiotherapy exercise game", "pelvic floor exercise game", "Kegel game", "Kegel Elevator", "Health for Her"],
   alternates: { canonical: url },
   openGraph: { title: "Kegel Elevator | Health for Her", description: "A guided pelvic floor hold game: squeeze and lift gently as the lift rises, let go as it comes down. It guides timing and breathing only. Free, runs in your browser.", url, siteName: "Health for Her", type: "website", images: DEFAULT_OG_IMAGES },
-  twitter: { card: "summary_large_image", title: "Kegel Elevator | Health for Her", description: "A guided pelvic floor hold game: squeeze and lift gently as the lift rises, let go as it comes down. It guides timing and breathing only. Free, runs in your browser.", images: ["https://womenrehab.example/images/wr-logo.png"] },
+  twitter: { card: "summary_large_image", title: "Kegel Elevator | Health for Her", description: "A guided pelvic floor hold game: squeeze and lift gently as the lift rises, let go as it comes down. It guides timing and breathing only. Free, runs in your browser.", images: ["https://womenrehab.womenrehab-pk.workers.dev/images/wr-logo.png"] },
   robots: { index: true, follow: true },
 };
 

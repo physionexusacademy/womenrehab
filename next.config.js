@@ -21,7 +21,13 @@ const nextConfig = {
     return { beforeFiles: [], afterFiles: [], fallback: [] };
   },
   async redirects() {
-    return [{ source: '/health-calculators/posture', destination: '/health-calculators/posture/scan', permanent: true }];
+    return [
+      { source: '/health-calculators/posture', destination: '/health-calculators/posture/scan', permanent: true },
+      // the front door is the Health for Her home page; the research screens are not part of this service
+      { source: '/rehabverse', destination: '/', permanent: false },
+      { source: '/admin/rehabverse/research', destination: '/admin/rehabverse', permanent: false },
+      { source: '/admin/rehabverse/research-room', destination: '/admin/rehabverse', permanent: false },
+    ];
   },
   async headers() {
     return [

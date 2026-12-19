@@ -1,5 +1,5 @@
 /** Small helpers for page-level structured data (the site-wide Organization/WebSite graph lives in the root layout). */
-const SITE = "https://womenrehab.example";
+const SITE = "https://womenrehab.womenrehab-pk.workers.dev";
 
 export function JsonLd({ data }: { data: unknown }) {
   return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, "\\u003c") }} />;

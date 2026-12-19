@@ -9,7 +9,7 @@ import { T, useRvLang } from "./useLang";
 
 const ERRORS: Record<string, { en: string; ru: string }> = {
   bad_email: { en: "That email address does not look right. Please check it.", ru: "Ye email address durust nahi lag raha. Dobara check karein." },
-  weak_password: { en: "Use a password of at least 8 characters.", ru: "Kam az kam 8 characters ka password rakhein." },
+  weak_password: { en: "Use a password of at least 10 characters with a capital letter, a small letter and a number.", ru: "Kam az kam 10 characters ka password rakhein jis mein bara huroof, chhota huroof aur number ho." },
   bad_name: { en: "Please enter your full name.", ru: "Apna poora naam likhein." },
   bad_phone: { en: "Please enter a phone number the clinic can call or WhatsApp (at least 10 digits).", ru: "Aisa phone number likhein jis par clinic call ya WhatsApp kar sake (kam az kam 10 digits)." },
   bad_age: { en: "Please enter your age in years.", ru: "Apni umar saalon mein likhein." },
@@ -45,8 +45,8 @@ function useAuth() {
 
 function strength(password: string, email: string) {
   const checks = {
-    length: password.length >= 8,
-    mix: /[a-z]/i.test(password) && (/\d/.test(password) || /[^a-z0-9]/i.test(password)),
+    length: password.length >= 10,
+    mix: /[a-z]/.test(password) && /[A-Z]/.test(password) && /\d/.test(password),
     notEmail: !email || !password || !password.toLowerCase().includes(email.split("@")[0].toLowerCase().slice(0, 5)) || email.split("@")[0].length < 3,
   };
   const score = (checks.length ? 1 : 0) + (checks.mix ? 1 : 0) + (checks.notEmail && password.length > 0 ? 1 : 0) + (password.length >= 14 ? 1 : 0);
@@ -70,7 +70,7 @@ function PasswordField({ id, name = "password", label, value, onChange, autoComp
         <div id={`${id}-rules`} className="mt-2" aria-live="polite">
           <div className="h-1.5 overflow-hidden rounded-full bg-slate-100"><div className="h-full rounded-full transition-all" style={{ width: `${Math.min(100, score * 25)}%`, background: colour }} /></div>
           <ul className="mt-1.5 grid gap-0.5 text-[12px]">
-            {([["length", { en: "At least 8 characters", ru: "Kam az kam 8 characters" }], ["mix", { en: "Letters plus a number or symbol", ru: "Huroof ke saath number ya symbol" }]] as const).map(([k, label]) => (
+            {([["length", { en: "At least 10 characters", ru: "Kam az kam 10 characters" }], ["mix", { en: "A capital letter, a small letter and a number", ru: "Ek bara huroof, ek chhota huroof aur ek number" }]] as const).map(([k, label]) => (
               <li key={k} className={checks[k] && value ? "font-semibold text-teal-700" : "text-slate-500"}><CheckCircle2 className="mr-1 inline h-3.5 w-3.5 align-[-2px]" aria-hidden="true" />{label.en}<span className="sr-only"> / {label.ru}</span></li>
             ))}
           </ul>

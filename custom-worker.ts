@@ -25,6 +25,14 @@ type Env = ReminderEnv & { REHABVERSE_INDEXABLE?: string };
 export default {
   async scheduled(_event: unknown, env: Env, ctx: Ctx): Promise<void> {
     const url = env.NEXT_PUBLIC_SUPABASE_URL ?? "";
+    // Keep-alive: a free Supabase project is paused after about a week without activity. One tiny read an hour keeps it awake, whatever else this job does.
+    if (url && env.SUPABASE_SERVICE_ROLE_KEY) {
+      ctx.waitUntil(
+        fetch(`${url.replace(/\/$/, "")}/rest/v1/rehab_research_mode?select=singleton&limit=1`, { headers: { apikey: env.SUPABASE_SERVICE_ROLE_KEY, Authorization: `Bearer ${env.SUPABASE_SERVICE_ROLE_KEY}` } })
+          .then((r) => console.log("Health for Her keep-alive", r.status))
+          .catch((error) => console.error("Health for Her keep-alive failed", error instanceof Error ? error.message : error)),
+      );
+    }
     if (!url || url.includes(WR_SUPABASE_REF)) {
       console.log("WomenRehab reminders skipped: this Worker has no Supabase address of its own");
       return;

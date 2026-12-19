@@ -176,7 +176,7 @@ export function SessionReview({ bundle, previous, programmeStatus, patientId, ch
               {inStudy ? (
                 <label className="flex items-start gap-2 rounded-lg border border-amber-300 bg-amber-50 px-3 py-2 text-[13px]">
                   <input type="checkbox" checked={safetyRead} onChange={(e) => setSafetyRead(e.target.checked)} className="mt-1 accent-teal-600" />
-                  <span><strong>Interim safety rule (study).</strong> I read the pain scores, the unusual-symptom note and any safety flags in this feedback, including pain that is getting worse and any numbness, weakness, or bladder/bowel/saddle change. If in doubt I will pause or reassess instead of continuing. The numeric thresholds will be added by Dr. Raza.</span>
+                  <span><strong>Interim safety rule (study).</strong> I read the pain scores, the unusual-symptom note and any safety flags in this feedback, including pain that is getting worse and any numbness, weakness, or bladder/bowel/saddle change. If in doubt I will pause or reassess instead of continuing. The numeric thresholds will be added by the clinic owner.</span>
                 </label>
               ) : null}
               {departs ? <p className="rounded-lg bg-amber-50 px-3 py-2 text-[12.5px] text-amber-950"><AlertTriangle className="mr-1 inline h-3.5 w-3.5" aria-hidden="true" /> This differs from the decision-support suggestion. That is allowed — it is recorded with your decision; please note your reasoning above.</p> : null}

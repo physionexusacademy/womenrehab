@@ -21,7 +21,7 @@ export type JobResult = { skipped?: string; claimed: number; sent: number; faile
 type Io = { fetch?: typeof fetch; now?: Date };
 
 const DEFAULT_SUPABASE = "https://your-project-ref.supabase.co";
-const DEFAULT_ORIGIN = "https://womenrehab.example";
+const DEFAULT_ORIGIN = "https://womenrehab.womenrehab-pk.workers.dev";
 const DEFAULT_FROM = "Health for Her <notifications@womenrehab.example>";
 
 export async function callRpc<T>(env: ReminderEnv, name: string, args: Record<string, unknown>, doFetch: typeof fetch = fetch): Promise<T> {

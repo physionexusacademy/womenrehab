@@ -59,7 +59,7 @@ async function emailOnly(patientId: string, kind: PatientEmailKind): Promise<voi
     const lang = record.patient.preferred_language === "en" ? "en" : "ru";
     const [subject, line] = COPY[kind][lang];
     const first = record.patient.full_name.split(" ")[0];
-    const origin = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://womenrehab.example").replace(/\/$/, "");
+    const origin = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://womenrehab.womenrehab-pk.workers.dev").replace(/\/$/, "");
     const text = [
       lang === "ru" ? `Assalam-o-alaikum ${first},` : `Hello ${first},`,
       "",

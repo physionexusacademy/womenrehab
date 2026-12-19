@@ -21,10 +21,10 @@ export const DEFAULT_OUTCOME_PLAN: OutcomePlanItem[] = [
 
 /** Stop rules: the researcher supplies the wording and the threshold of each. Until then each is a visible placeholder and recruiting cannot start (the database refuses). */
 export const DEFAULT_STOP_RULES: StopRule[] = [
-  { id: "pain_rise", text: "[CLINICAL CONTENT: Dr. Raza to supply] (pain increase)", threshold: null },
-  { id: "new_neuro_sign", text: "[CLINICAL CONTENT: Dr. Raza to supply] (new neurological sign)", threshold: null },
-  { id: "red_flag", text: "[CLINICAL CONTENT: Dr. Raza to supply] (red flag)", threshold: null },
-  { id: "serious_related_ae", text: "[CLINICAL CONTENT: Dr. Raza to supply] (serious related adverse events)", threshold: null },
+  { id: "pain_rise", text: "[CLINICAL CONTENT: clinic owner to supply] (pain increase)", threshold: null },
+  { id: "new_neuro_sign", text: "[CLINICAL CONTENT: clinic owner to supply] (new neurological sign)", threshold: null },
+  { id: "red_flag", text: "[CLINICAL CONTENT: clinic owner to supply] (red flag)", threshold: null },
+  { id: "serious_related_ae", text: "[CLINICAL CONTENT: clinic owner to supply] (serious related adverse events)", threshold: null },
 ];
 
 export const DEFAULT_CONFIG: StudyConfig = {
@@ -39,7 +39,7 @@ export const DEFAULT_CONFIG: StudyConfig = {
   stop_rules: DEFAULT_STOP_RULES,
   auto_release: false,
   enrolment_language: "english_only_until_roman_urdu_validated",
-  retention: { years: null, rule: "[CLINICAL CONTENT: Dr. Raza to supply]" },
+  retention: { years: null, rule: "[CLINICAL CONTENT: clinic owner to supply]" },
   target_per_arm: 0,
   notify: { en: "", ru: "" },
   ai_model: "",

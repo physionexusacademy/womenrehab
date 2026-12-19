@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   title: "3D Rehab Exercise Library — Health for Her",
   description:
     "Women's health exercises performed in 3D by a virtual physiotherapist: after hysterectomy, pelvic floor, core and back, hips, breathing, pregnancy and after delivery. English and Roman Urdu.",
-  alternates: { canonical: "https://womenrehab.example/rehabverse/library" },
+  alternates: { canonical: "https://womenrehab.womenrehab-pk.workers.dev/rehabverse/library" },
 };
 
 export default async function LibraryPage({ searchParams }: { searchParams: Promise<{ id?: string; region?: string; from?: string }> }) {

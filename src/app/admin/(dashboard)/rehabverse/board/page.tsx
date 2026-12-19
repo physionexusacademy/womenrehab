@@ -85,9 +85,6 @@ export default async function TherapistBoard({ searchParams }: { searchParams: P
         </ul>
       )}
 
-      <p className="flex items-center gap-2 text-[12.5px] text-slate-500">
-        <FlaskConical className="h-4 w-4" aria-hidden="true" /> Research data for the patients who consented is on the <Link href="/admin/rehabverse/research" className="font-bold text-teal-700 hover:underline">research record</Link> page.
-      </p>
     </div>
   );
 }
@@ -103,7 +100,6 @@ function BoardCard({ row, attention }: { row: BoardRow; attention: Attention }) 
             <span className={"rv-chip " + l.chip} data-testid="board-level"><span className={"h-2 w-2 rounded-full " + l.dot} aria-hidden="true" />{l.label}</span>
             <Link href={`/admin/rehabverse/patients/${row.id}`} className="font-heading text-[15.5px] font-bold text-navy-800 hover:underline">{row.full_name}</Link>
             <span className="text-[12.5px] text-slate-500">{row.reference_code} · {row.age_years}{row.sex ? ` · ${row.sex}` : ""}{row.city ? ` · ${row.city}` : ""}</span>
-            {row.research_consent && <span className="rv-chip" title="Research consent recorded">Research</span>}
           </p>
           <p className="mt-1 text-[13px] text-slate-600">
             {attention.stage}

@@ -3,66 +3,44 @@ import { LegalPage } from "@/components/LegalPage";
 
 export const metadata: Metadata = {
   title: "Privacy Policy: How Your Information Is Used",
-  description: "How Health for Her handles information submitted through forms, registrations, student accounts and weekly clinical quizzes.",
-  alternates: {
-    canonical: "https://womenrehab.example/legal/privacy",
-  },
+  description: "How Health for Her handles your account, health answers, exercise records, camera and AI assistant.",
+  alternates: { canonical: "https://womenrehab.womenrehab-pk.workers.dev/legal/privacy" },
 };
 
 export default function PrivacyPage() {
   return (
     <LegalPage title="Privacy Policy">
-      <h2>What We Collect</h2>
+      <h2>What we collect</h2>
       <p>
-        We collect information you submit through workshop registrations, appointment
-        requests, home-visit requests, contact forms and weekly clinical quizzes — such as
-        your name, contact details, quiz score, completion time and the details of your request.
+        When you create an account we collect your name, age, phone number, city and, if you give one, your email address. When you complete the
+        assessment we collect what you tell us about your health, for example your surgery or delivery, symptoms, pain scores, daily goals and any
+        warning signs you tick. While you follow your programme we collect your daily feedback and exercise records.
       </p>
-
-      <h2>How We Use It</h2>
+      <h2>Who can see it</h2>
       <p>
-        Information is used to respond to requests, manage workshop registrations, provide
-        patient services, prevent duplicate quiz attempts and calculate weekly quiz rankings.
-        We do not sell your personal information.
+        Only you and the physiotherapists at Health for Her can see your records. We do not sell your information and we do not show it to advertisers.
+        Alert emails never contain your health details; they only tell the clinic to open the dashboard.
       </p>
-
-      <h2>Weekly Quiz Privacy</h2>
+      <h2>Camera</h2>
       <p>
-        Quiz Gmail addresses are kept private and are used to enforce one attempt per weekly
-        quiz and to identify the relevant participant record. Public top-scorer announcements
-        may display a participant&apos;s name, score and completion time, but not their Gmail address.
+        The optional camera form check runs on your own phone or computer. The video is not recorded and not sent to us. Only the result, such as a
+        count or a note about your form, may be saved with your exercise record.
       </p>
-
-      <h2>Daily Clinical Challenge Reminders</h2>
+      <h2>AI assistant</h2>
       <p>
-        If you take part in the Daily Clinical Challenge, we may e-mail the Gmail address you
-        entered, addressed by the name you entered, with a short daily reminder that includes your
-        own challenge record (missions, points and best score). Every reminder has a one-click
-        unsubscribe link; once you use it we never send you a reminder again. We do not track
-        whether you open these e-mails, and we do not share your address with anyone.
+        If your physiotherapist switches the AI assistant on for you, the text you type to it is processed by an AI service (the free Cloudflare AI) so it
+        can answer. The assistant only helps explain exercises and organise your answers. It never diagnoses or prescribes, and your physiotherapist
+        makes every decision. You can ask for it to be switched off at any time.
       </p>
-
-      <h2>Student Accounts (My Health for Her)</h2>
+      <h2>Keeping it safe</h2>
       <p>
-        If you create a free student account, we store your name, email address, study stage,
-        goal and (optionally) university and city, together with a record of the learning you
-        complete while signed in: the activity name, the area of the academy, the XP earned, any
-        score and the date. This record is private to your account: other students and the
-        public cannot see it. It is used to show you your own progress and insights. You can
-        download or permanently delete your record at any time from the My Health for Her page. Visitors
-        without an account keep their progress only on their own device.
+        Your records are stored in a protected database and are sent over an encrypted connection. Please use a password that only you know and do not
+        share it.
       </p>
-
-      <h2>Data Protection</h2>
+      <h2>Your choices</h2>
       <p>
-        Appointment, home-visit and quiz participant data are restricted from public database
-        access and are available only through server-side systems and authorized academy staff.
-      </p>
-
-      <h2>Your Rights</h2>
-      <p>
-        You may request access to, correction of, or deletion of your personal data by
-        contacting us directly.
+        You may ask the clinic to correct or delete your account and records. Records that a clinic is required to keep may be kept for as long as the
+        law requires. Contact the clinic using the details on this site.
       </p>
     </LegalPage>
   );

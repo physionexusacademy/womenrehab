@@ -3,7 +3,7 @@ import Link from "next/link";
 import { DEFAULT_OG_IMAGES } from "@/lib/seo/og";
 import { EDU_CARDS, EDU_REVIEWED } from "@/lib/healthacon/education";
 
-const url = "https://womenrehab.example/healthacon/learn";
+const url = "https://womenrehab.womenrehab-pk.workers.dev/healthacon/learn";
 const title = "Women's pelvic health in simple words | Health for Her";
 const description = "Plain English and Roman Urdu cards for women: what the pelvic floor is, how to squeeze the right muscle, daily habits, after delivery, after a hysterectomy, and when to see a doctor.";
 

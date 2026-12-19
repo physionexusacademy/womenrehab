@@ -48,8 +48,8 @@ const num = (v: string): number | undefined => (v === "" ? undefined : Math.max(
 const waDigits = (phone: string | null) => (phone ?? "").replace(/\D/g, "").replace(/^0/, "92");
 const planReadyMessage = (name: string, lang: "en" | "ru") =>
   lang === "ru"
-    ? `Assalam-o-alaikum ${name}, aap ka Health for Her exercise plan tayyar hai. Din 1 khul gaya hai. Is link se sign in karke aaj ki exercises dekhein: https://womenrehab.example/rehabverse/me`
-    : `Hello ${name}, your Health for Her exercise plan is ready and Day 1 is open. Sign in here to see today's exercises: https://womenrehab.example/rehabverse/me`;
+    ? `Assalam-o-alaikum ${name}, aap ka Health for Her exercise plan tayyar hai. Din 1 khul gaya hai. Is link se sign in karke aaj ki exercises dekhein: https://womenrehab.womenrehab-pk.workers.dev/rehabverse/me`
+    : `Hello ${name}, your Health for Her exercise plan is ready and Day 1 is open. Sign in here to see today's exercises: https://womenrehab.womenrehab-pk.workers.dev/rehabverse/me`;
 
 export function ProgrammeBuilder({ assessmentId, programme, assessmentRegions, canCreate, patientName, patientId, patientPhone = null, patientLanguage = "ru", inStudy = false }: { assessmentId: string | null; programme?: AdminProgramme; assessmentRegions: string[]; canCreate: boolean; patientName: string; patientId: string; patientPhone?: string | null; patientLanguage?: "en" | "ru"; inStudy?: boolean }) {
   const [justApproved, setJustApproved] = useState(false);
@@ -159,7 +159,7 @@ export function ProgrammeBuilder({ assessmentId, programme, assessmentRegions, c
       {inStudy && canUseTemplate ? (
         <div className="rounded-2xl border border-amber-300 bg-amber-50 p-3.5" data-testid="study-programme-note">
           <p className="text-[13px] font-extrabold text-navy-800">Study participant: the generic starter programmes are not offered</p>
-          <p className="mt-0.5 text-[12.5px] leading-5 text-slate-700">The study programme (McKenzie-based) is {studyProgrammeProblems(STUDY_PROGRAMME).length ? "not complete yet: " + studyProgrammeProblems(STUDY_PROGRAMME).length + " items still need Dr. Raza's content (see OPEN_ITEMS.md)." : "complete."} Build this participant&apos;s programme by hand from the library, the same way for both groups.</p>
+          <p className="mt-0.5 text-[12.5px] leading-5 text-slate-700">The study programme (McKenzie-based) is {studyProgrammeProblems(STUDY_PROGRAMME).length ? "not complete yet: " + studyProgrammeProblems(STUDY_PROGRAMME).length + " items still need the clinic owner's content (see OPEN_ITEMS.md)." : "complete."} Build this participant&apos;s programme by hand from the library, the same way for both groups.</p>
         </div>
       ) : null}
       {canUseTemplate && !inStudy ? (

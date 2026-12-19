@@ -4,7 +4,7 @@ import Link from "next/link";
 import { ArrowRight, Calculator, HeartPulse, Layers, ScanLine } from "lucide-react";
 
 import { ReviewedBy } from "@/components/ReviewedBy";
-const url = "https://womenrehab.example/health-calculators";
+const url = "https://womenrehab.womenrehab-pk.workers.dev/health-calculators";
 
 export const metadata: Metadata = {
   title: "Health and Clinical Calculators | Health for Her",

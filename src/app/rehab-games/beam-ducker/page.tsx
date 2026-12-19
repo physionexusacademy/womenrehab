@@ -6,7 +6,7 @@ import { Ur } from "@/components/Ur";
 import { BeamDuckerLoader } from "@/components/games/Loaders";
 import "../../games/games.css";
 
-const url = "https://womenrehab.example/rehab-games/beam-ducker";
+const url = "https://womenrehab.womenrehab-pk.workers.dev/rehab-games/beam-ducker";
 
 export const metadata: Metadata = {
   title: "Beam Ducker | Camera Exercise Game",
@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   keywords: ["rehab games", "physiotherapy exercise game", "camera exercise game", "Beam Ducker", "Health for Her"],
   alternates: { canonical: url },
   openGraph: { title: "Beam Ducker | Health for Her", description: "Squat down to duck under glowing beams. A squat exercise game that checks your depth and knee position with your camera. Free, runs in your browser.", url, siteName: "Health for Her", type: "website", images: DEFAULT_OG_IMAGES },
-  twitter: { card: "summary_large_image", title: "Beam Ducker | Health for Her", description: "Squat down to duck under glowing beams. A squat exercise game that checks your depth and knee position with your camera. Free, runs in your browser.", images: ["https://womenrehab.example/images/wr-logo.png"] },
+  twitter: { card: "summary_large_image", title: "Beam Ducker | Health for Her", description: "Squat down to duck under glowing beams. A squat exercise game that checks your depth and knee position with your camera. Free, runs in your browser.", images: ["https://womenrehab.womenrehab-pk.workers.dev/images/wr-logo.png"] },
   robots: { index: true, follow: true },
 };
 

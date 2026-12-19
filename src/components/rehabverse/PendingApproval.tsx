@@ -73,8 +73,8 @@ export function PendingApproval({ name, reference, status: initial, note: initia
       {waiting ? <p className="text-[12.5px] text-slate-500"><T en="You can leave this page open (it moves on by itself) or sign in again later." ru="Is page ko khula chhor sakte hain (ye khud aage barh jata hai) ya baad mein dobara sign in karein." /></p> : null}
 
       <div className="flex flex-wrap gap-2">
-        <a href={whatsappLink(message)} target="_blank" rel="noopener noreferrer" className="rv-btn rv-btn-primary"><MessageCircle className="h-4 w-4" aria-hidden="true" /> <T en="WhatsApp the clinic" ru="Clinic ko WhatsApp karein" /></a>
-        <a href={`tel:+${siteConfig.contact.phoneRaw.replace(/\D/g, "")}`} className="rv-btn rv-btn-ghost"><PhoneCall className="h-4 w-4" aria-hidden="true" /> {siteConfig.contact.phoneDisplay}</a>
+        {siteConfig.contact.phoneRaw ? <a href={whatsappLink(message)} target="_blank" rel="noopener noreferrer" className="rv-btn rv-btn-primary"><MessageCircle className="h-4 w-4" aria-hidden="true" /> <T en="WhatsApp the clinic" ru="Clinic ko WhatsApp karein" /></a> : null}
+        {siteConfig.contact.phoneRaw ? <a href={`tel:+${siteConfig.contact.phoneRaw.replace(/\D/g, "")}`} className="rv-btn rv-btn-ghost"><PhoneCall className="h-4 w-4" aria-hidden="true" /> {siteConfig.contact.phoneDisplay}</a> : null}
         <button type="button" disabled={leaving} className="rv-btn rv-btn-ghost" onClick={() => leave(async () => { await logoutAction(); router.push("/rehabverse"); router.refresh(); })}>
           <LogOut className="h-4 w-4" aria-hidden="true" /> <T en="Sign out" ru="Sign out" />
         </button>

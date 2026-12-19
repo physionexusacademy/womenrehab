@@ -9,7 +9,7 @@
  *  - `prompts` holds the SHA-256 of every file that decides what the AI is told and what it may say. A check (npm run validate:ai-config) fails when a file changes and its hash here
  *    does not, so a prompt cannot change without a new version.
  */
-export const MODEL_ID_PLACEHOLDER = "[MODEL ID: Dr. Raza to supply]";
+export const MODEL_ID_PLACEHOLDER = "[MODEL ID: clinic owner to supply]";
 
 /** The provider's name as a participant reads it. The consent and chat notices take it from the frozen configuration, so they can never name a provider the trial does not use. */
 export const PROVIDER_LABEL: Record<"anthropic" | "groq" | "workers-ai", { en: string; ru: string }> = {

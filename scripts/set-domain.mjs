@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Replaces the placeholder address (https://womenrehab.example) everywhere with the real one: node scripts/set-domain.mjs https://your-domain
+// Replaces the placeholder address (https://womenrehab.womenrehab-pk.workers.dev) everywhere with the real one: node scripts/set-domain.mjs https://your-domain
 import fs from "node:fs";
 import path from "node:path";
 const next = process.argv[2];

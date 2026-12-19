@@ -3,7 +3,7 @@ import Link from "next/link";
 import { DEFAULT_OG_IMAGES } from "@/lib/seo/og";
 import { JourneyLoader } from "@/components/healthacon/JourneyLoader";
 
-const url = "https://womenrehab.example/healthacon";
+const url = "https://womenrehab.womenrehab-pk.workers.dev/healthacon";
 const title = "Health for Her | AI-assisted telerehabilitation for women in Pakistan";
 const description = "A demo of Health for Her: women with pelvic floor problems, before pregnancy, after delivery or after a hysterectomy get therapist-led rehab at home, with an AI assistant that only helps. The physiotherapist diagnoses, writes the programme and releases each day.";
 
@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   keywords: ["telerehabilitation Pakistan", "AI physiotherapy", "postnatal exercises", "Kegel exercises Pakistan", "pelvic floor physiotherapy at home", "women physiotherapy Pakistan", "Health for Her"],
   alternates: { canonical: url },
   openGraph: { title, description, url, siteName: "Health for Her", type: "website", images: DEFAULT_OG_IMAGES },
-  twitter: { card: "summary_large_image", title, description, images: ["https://womenrehab.example/images/wr-logo.png"] },
+  twitter: { card: "summary_large_image", title, description, images: ["https://womenrehab.womenrehab-pk.workers.dev/images/wr-logo.png"] },
   robots: { index: true, follow: true },
 };
 

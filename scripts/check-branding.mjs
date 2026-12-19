@@ -2,7 +2,7 @@
 // Fails if the name of the product this was made from appears anywhere in the repository.
 import fs from "node:fs";
 import path from "node:path";
-const banned = [/physio ?nexus/i, /physionexus/i, /\bpna\b/i, /sajjad/i, /oabckudgmzbbbbhkeolk/i, /pna[-_]/i];
+const banned = [/physio[\s_-]*nexus/i, /nexus\s+academy/i, /physionexus/i, /\bpna\b/i, /sajjad/i, /oabckudgmzbbbbhkeolk/i, /pna[-_]/i];
 const skip = new Set(["node_modules", ".git", ".next", ".open-next", ".wrangler"]);
 const textFile = /\.(ts|tsx|js|mjs|cjs|css|json|md|html|txt|jsonc|yml|yaml|webmanifest|sql|svg|bin)$|(^|\/)_headers$/;
 const hits = [];

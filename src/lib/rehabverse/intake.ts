@@ -74,6 +74,11 @@ export const INTAKE_RED_FLAGS: (Option & { level: "emergency" | "urgent" })[] = 
     label: { en: "A heart problem, very high blood pressure or other condition for which a doctor has limited exercise", ru: "Dil ka masla, bohat high blood pressure ya aisi bimari jis mein doctor ne exercise se roka ho" } },
   { id: "rf_falls_blackouts", level: "urgent",
     label: { en: "Fainting, blackouts or repeated falls", ru: "Behoshi, aankhon ke aage andhera ya baar baar girna" } },
+  { id: "wf_bleeding", level: "urgent", label: { en: "Heavy bleeding, or bleeding that started again after it had stopped", ru: "Zyada bleeding, ya band hone ke baad dobara shuru" } },
+  { id: "wf_wound", level: "urgent", label: { en: "Fever, or a wound that is red, leaking or opening, or foul-smelling discharge", ru: "Bukhar, ya zakhm laal, ristata ya khulta hua, ya badboodar discharge" } },
+  { id: "wf_urine", level: "urgent", label: { en: "Burning or blood when passing urine", ru: "Peshab mein jalan ya khoon" } },
+  { id: "wf_bulge", level: "urgent", label: { en: "A bulge or a heavy dragging feeling down below", ru: "Neeche ubhaar ya bhaari khinchao ka ehsaas" } },
+  { id: "wf_pregnancy", level: "emergency", label: { en: "In pregnancy: severe headache, blurred vision or sudden swelling", ru: "Hamal mein: shadeed sar dard, dhundla nazar ya achanak sooj" } },
 ];
 
 /** Safety questions asked after each exercise day and at each recovery check-in. */
@@ -85,6 +90,9 @@ export const FEEDBACK_FLAGS: (Option & { level: "emergency" | "urgent" })[] = [
   { id: "fb_severe_pain", level: "urgent", label: { en: "Sharp or severe pain that did not settle when I stopped", ru: "Tez ya shadeed dard jo ruk jaane ke baad bhi kam nahi hua" } },
   { id: "fb_injury", level: "urgent", label: { en: "I think I hurt myself (a pop, tear, twist or fall)", ru: "Mujhe lagta hai mujhe chot lag gayi (pop, phatna, mur jana ya girna)" } },
   { id: "fb_joint", level: "urgent", label: { en: "A joint has become more swollen, hot or locked", ru: "Koi jor zyada soojh gaya, garam hua ya phans gaya" } },
+  { id: "wf_fb_bleeding", level: "urgent", label: { en: "Bleeding that is heavy or has started again", ru: "Zyada bleeding ya dobara shuru ho gayi" } },
+  { id: "wf_fb_wound", level: "urgent", label: { en: "Fever, or the wound is red, leaking or opening, or there is foul-smelling discharge", ru: "Bukhar, ya zakhm laal, ristata ya khulta hua, ya badboodar discharge" } },
+  { id: "wf_fb_bulge", level: "urgent", label: { en: "A bulge or a heavy dragging feeling down below", ru: "Neeche ubhaar ya bhaari khinchao ka ehsaas" } },
 ];
 
 export const PAIN_WORDS: Bi[] = [

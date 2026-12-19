@@ -7,6 +7,7 @@ import { Clock, Package, Search, X } from "lucide-react";
 import { loadAllExercises } from "@/lib/rehabverse/library";
 import { CATEGORY_LABEL, LEVELS, REGIONS, REGION_LABEL, type ExerciseDef, type Region } from "@/lib/rehabverse/types";
 import { GOALS, POSITION_LABEL, goalsOf, minutesOf, needsKit, positionOf, isMckenzie, MCKENZIE_IDS, type Position } from "@/lib/rehabverse/library-meta";
+import { WOMEN_ALL_IDS, WOMEN_COLLECTIONS } from "@/lib/rehabverse/women-collections";
 import { ExerciseDetails } from "./ExerciseDetails";
 import { useRvLang } from "./useLang";
 
@@ -20,6 +21,8 @@ export function LibraryBrowser({ initialId, initialRegion }: { initialId?: strin
   const [lang] = useRvLang("en");
   const [all, setAll] = useState<ExerciseDef[] | null>(null);
   const [region, setRegion] = useState<Region | "all">(initialRegion ?? "all");
+  // The library opens on women's health: every collection a woman looks for. "other" shows the whole library by body area.
+  const [collection, setCollection] = useState<string>(initialRegion ? "other" : "women");
   const [query, setQuery] = useState("");
   const [goal, setGoal] = useState<string | null>(null);
   const [position, setPosition] = useState<Position | null>(null);
@@ -35,6 +38,7 @@ export function LibraryBrowser({ initialId, initialRegion }: { initialId?: strin
   const list = useMemo(() => {
     const q = query.trim().toLowerCase();
     return (all ?? [])
+      .filter((e) => collection === "other" || (collection === "women" ? WOMEN_ALL_IDS : WOMEN_COLLECTIONS.find((c) => c.id === collection)?.ids ?? []).includes(e.id))
       .filter((e) => (region === "all" || e.regions.includes(region)))
       .filter((e) => !q || `${e.name.en} ${e.name.ru} ${e.summary.en} ${e.targets} ${(e.indications ?? []).join(" ")}`.toLowerCase().includes(q))
       .filter((e) => !goal || goalsOf(e).includes(goal))
@@ -42,14 +46,22 @@ export function LibraryBrowser({ initialId, initialRegion }: { initialId?: strin
       .filter((e) => !homeOnly || !needsKit(e))
       .filter((e) => !mck || isMckenzie(e))
       .sort((a, b) => LEVELS.indexOf(a.level) - LEVELS.indexOf(b.level) || a.name.en.localeCompare(b.name.en));
-  }, [all, region, query, goal, position, homeOnly, mck]);
+  }, [all, collection, region, query, goal, position, homeOnly, mck]);
 
   const current = all?.find((e) => e.id === selected) ?? null;
   const t = (v: { en: string; ru: string }) => (lang === "ru" ? v.ru : v.en);
 
   return (
     <div className="space-y-5">
-      <div className="flex flex-wrap items-center justify-between gap-3">
+      <div className="space-y-2">
+        <div className="flex flex-wrap gap-1.5" role="group" aria-label={lang === "ru" ? "Collections" : "Collections"}>
+          {[{ id: "women", label: { en: "All women's health", ru: "Women's health: sab" } }, ...WOMEN_COLLECTIONS, { id: "other", label: { en: "Other body areas", ru: "Doosre hisse" } }].map((c) => (
+            <button key={c.id} type="button" onClick={() => { setCollection(c.id); setRegion("all"); }} aria-pressed={collection === c.id} className={"rv-pill " + (collection === c.id ? "rv-pill-on" : "")}>{t(c.label)}</button>
+          ))}
+        </div>
+        {WOMEN_COLLECTIONS.find((c) => c.id === collection) ? <p className="rounded-xl bg-pink-50 px-3 py-2 text-[13.5px] leading-6 text-slate-700">{t(WOMEN_COLLECTIONS.find((c) => c.id === collection)!.blurb)}</p> : null}
+      </div>
+      <div className={collection === "other" ? "flex flex-wrap items-center justify-between gap-3" : "hidden"}>
         <div className="flex flex-wrap gap-1.5" role="group" aria-label="Body region">
           <button type="button" onClick={() => setRegion("all")} aria-pressed={region === "all"} className={"rv-pill " + (region === "all" ? "rv-pill-on" : "")}>{lang === "ru" ? "Sab" : "All"} <span className={all ? "" : "invisible"}>({all ? all.length : "00"})</span></button>
           {REGIONS.map((r) => (
@@ -81,7 +93,7 @@ export function LibraryBrowser({ initialId, initialRegion }: { initialId?: strin
           <button type="button" onClick={() => setHomeOnly(!homeOnly)} aria-pressed={homeOnly} className={"rv-pill " + (homeOnly ? "rv-pill-on" : "")}>{lang === "ru" ? "Ghar ki cheezon se (koi khaas saman nahi)" : "No special equipment"}</button>
           <button type="button" onClick={() => setMck(!mck)} aria-pressed={mck} className={"rv-pill " + (mck ? "rv-pill-on" : "")}>McKenzie ({MCKENZIE_IDS.length})</button>
           {goal || position || homeOnly || mck || region !== "all" || query ? (
-            <button type="button" onClick={() => { setGoal(null); setPosition(null); setHomeOnly(false); setMck(false); setRegion("all"); setQuery(""); }} className="ml-1 text-xs font-bold text-teal-700 underline">{lang === "ru" ? "Sab filters hatayein" : "Clear all"}</button>
+            <button type="button" onClick={() => { setGoal(null); setPosition(null); setHomeOnly(false); setMck(false); setRegion("all"); setQuery(""); setCollection("women"); }} className="ml-1 text-xs font-bold text-teal-700 underline">{lang === "ru" ? "Sab filters hatayein" : "Clear all"}</button>
           ) : null}
         </div>
       </div>

@@ -8,7 +8,7 @@ import { T } from "@/components/rehabverse/useLang";
 export const metadata: Metadata = {
   title: "3D Rehab Exercise Library — Health for Her",
   description:
-    "Neck, back, shoulder, hip, knee and ankle rehab exercises performed in 3D by a virtual physiotherapist, with English and Roman Urdu instructions.",
+    "Women's health exercises performed in 3D by a virtual physiotherapist: after hysterectomy, pelvic floor, core and back, hips, breathing, pregnancy and after delivery. English and Roman Urdu.",
   alternates: { canonical: "https://womenrehab.example/rehabverse/library" },
 };
 

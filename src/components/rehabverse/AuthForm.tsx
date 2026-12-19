@@ -18,6 +18,7 @@ const ERRORS: Record<string, { en: string; ru: string }> = {
   phone_taken: { en: "This phone number already has an account. Use “Sign in” with the number and your password.", ru: "Is phone number ka account pehle se hai. Number aur password se “Sign in” karein." },
   consent_required: { en: "Please tick the agreement box to continue.", ru: "Aage barhne ke liye agreement wale box par tick karein." },
   email_taken: { en: "This email already has an account. Use “Sign in” — or “Forgot password” if you do not remember it.", ru: "Is email ka account pehle se hai. “Sign in” karein — ya password yaad na ho to “Forgot password” dabayein." },
+  network: { en: "The connection dropped before we could finish. Please check your internet and try again.", ru: "Connection beech mein toot gaya. Apna internet check karke dobara koshish karein." },
   signup_failed: { en: "We could not create your account. Please try again in a minute.", ru: "Account nahi ban saka. Ek minute baad dobara koshish karein." },
   bad_login: { en: "Phone/email or password is not correct. Check both, or use “Forgot password”.", ru: "Phone/email ya password durust nahi. Dono check karein, ya “Forgot password” istemal karein." },
   email_not_confirmed: { en: "Your email is not confirmed yet. Open the confirmation email we sent, or ask for a new one below.", ru: "Aap ka email abhi confirm nahi hua. Humari bheji hui confirmation email kholein, ya neeche se nayi mangwayein." },
@@ -142,7 +143,8 @@ function LoginForm({ notice }: { notice?: string }) {
         setError(null);
         setResent(false);
         start(async () => {
-          const result = await loginAction(form);
+          let result: Awaited<ReturnType<typeof loginAction>>;
+          try { result = await loginAction(form); } catch { return setError("network"); }
           if (!result.ok) return setError(result.error);
           router.push(result.staff ? "/admin/rehabverse" : result.status === "active" ? "/rehabverse/me" : "/rehabverse/pending");
           router.refresh();
@@ -197,7 +199,8 @@ function RegisterForm() {
         form.set("preferred_language", lang);
         setError(null);
         start(async () => {
-          const result = await registerAction(form);
+          let result: Awaited<ReturnType<typeof registerAction>>;
+          try { result = await registerAction(form); } catch { return setError("network"); }
           if (!result.ok) return setError(result.error);
           router.push("/rehabverse/pending");
           router.refresh();

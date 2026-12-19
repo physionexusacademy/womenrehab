@@ -5,7 +5,7 @@ Date: 2026-12-19. Scope: the live service (Cloudflare Worker + Supabase free tie
 ## High
 | # | Finding | Status |
 |---|---|---|
-| H1 | The Terms page named another organisation ("Physio Nexus Academy"), split across two lines, so the branding check missed it. Privacy and Terms also described workshops, quizzes, student accounts and refunds that this service does not have. | **Fixed**: all legal pages rewritten for this service, the refund page removed, the branding check now catches names split by spaces or line breaks. |
+| H1 | The Terms page named another organisation (split across two lines, so the branding check missed it). Privacy and Terms also described workshops, quizzes, student accounts and refunds that this service does not have. | **Fixed**: all legal pages rewritten for this service, the refund page removed, the branding check now catches names split by spaces or line breaks. |
 | H2 | The start form was a general orthopaedic form (neck, elbow, knee) with body-part pictures. No hysterectomy, pelvic floor or other women's questions. | **Fixed**: women's assessment is now the default start (stage, operation, ovaries, surgeon's clearance, women's concerns, goals, safety). |
 | H3 | No women-specific safety flags (heavy bleeding, wound or fever, burning urine, bulge, pregnancy warning signs). | **Fixed**: added to the database and to the intake and daily feedback; any "yes" stops the programme and routes to a clinician. |
 | H4 | The free Supabase project pauses after about a week without activity; the hourly job did nothing without an email key, so nothing kept the database awake. | **Fixed**: the hourly job now makes one small read first. |

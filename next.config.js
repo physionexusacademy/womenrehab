@@ -35,10 +35,10 @@ const nextConfig = {
           ...(indexable ? [] : [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }]),
         ],
       },
-      // Camera: off everywhere except the pages that use the optional camera check on the person's own device ('self' only; the microphone stays off).
+      // Camera: allowed for this site's own pages only ('self'; never for other sites or embedded frames; the microphone stays off). It used to be off outside the camera pages, but a page reached by an in-app link keeps the previous page's policy, which made the camera check fail with a permission error. The camera is still only ever opened when the person taps the camera check.
       {
         source: '/((?!rehabverse/me(?:/|$)|health-calculators/posture(?:/|$)|rehab-games(?:/|$)|healthacon(?:/|$)).*)',
-        headers: [{ key: 'Permissions-Policy', value: 'camera=(), microphone=()' }],
+        headers: [{ key: 'Permissions-Policy', value: 'camera=(self), microphone=()' }],
       },
       { source: '/rehabverse/me/:path*', headers: [{ key: 'Permissions-Policy', value: 'camera=(self), microphone=()' }] },
       { source: '/health-calculators/posture/:path*', headers: [{ key: 'Permissions-Policy', value: 'camera=(self), microphone=()' }] },

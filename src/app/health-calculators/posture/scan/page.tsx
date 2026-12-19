@@ -1,0 +1,47 @@
+import type { Metadata } from "next";
+import { Box } from "lucide-react";
+import { Ur } from "@/components/Ur";
+import ScanLoader from "./ScanLoader";
+import "../posture.css";
+import "./scan.css";
+
+const url = "https://womenrehab.example/health-calculators/posture/scan";
+
+export const metadata: Metadata = {
+  title: "Full Posture Scan (3D) With Your Phone | 4 Views",
+  description:
+    "Free four-view posture scan with your phone (front, side, back, forward bend) on a 3D skeleton, every number with its margin of error. Nothing is uploaded.",
+  keywords: ["posture scan", "3D posture", "posture assessment app", "forward head posture", "shoulder level", "physiotherapy posture screen", "WomenRehab"],
+  alternates: { canonical: url },
+  openGraph: { title: "Full Posture Scan (3D) | WomenRehab", description: "Four phone views turned into angles and an illustrative 3D skeleton, with every number shown with its margin of error. Nothing leaves your device.", url, siteName: "WomenRehab", type: "website", images: [{ url: "https://womenrehab.example/images/founder-dr-author.jpg", width: 1200, height: 630, alt: "WomenRehab full posture scan" }] },
+  robots: { index: true, follow: true },
+};
+
+const toolJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  name: "WomenRehab Full Posture Scan",
+  description: "A free four-view posture screen read from a phone camera on the user's own device, with an illustrative 3D skeleton, for students and the public. A screening aid, not a diagnosis.",
+  url,
+  applicationCategory: "HealthApplication",
+  operatingSystem: "Any",
+  isAccessibleForFree: true,
+  offers: { "@type": "Offer", price: "0", priceCurrency: "PKR" },
+  provider: { "@type": "Organization", name: "WomenRehab", url: "https://womenrehab.example" },
+};
+
+export default function Page() {
+  return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(toolJsonLd).replace(/</g, "\\u003c") }} />
+      <div className="ps-page">
+        <header className="ps-hero">
+          <p className="ps-eyebrow"><Box aria-hidden="true" /> <Ur en="Full posture scan" ur="Mukammal posture scan" /></p>
+          <h1><Ur en="Scan your posture from four sides with your phone" ur="Apne phone se apni posture chaar taraf se scan karein" /></h1>
+          <p><Ur en="Front, side, back and a forward bend. Your numbers appear on an illustrative 3D skeleton, each with its margin of error. It is a screen for learning and awareness, not a diagnosis: the skeleton is an illustration and the tool cannot see your spine. Nothing is uploaded." ur="Saamne, side, peeche aur aage jhukna. Aap ke numbers tasveeri 3D skeleton par dikhte hain, har ek ghalti ki hadd ke saath. Yeh seekhne aur aagahi ke liye screen hai, tashkhees nahi: skeleton tasveeri misaal hai aur tool aap ki reedh nahi dekh sakta. Kuch upload nahi hota." /></p>
+        </header>
+        <ScanLoader />
+      </div>
+    </>
+  );
+}

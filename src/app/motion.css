@@ -1,0 +1,377 @@
+/* ==========================================================================
+   Motion & smoothness layer (loaded after nexus.css)
+
+   Rules of thumb used here:
+   - Only transform and opacity are animated (the GPU composites them; nothing
+     is repainted per frame).
+   - No live backdrop blur on phones/tablets: blurring what scrolls under a
+     sticky header or the dock costs a full-screen blur pass every frame.
+   - Long pages render their far-below sections only when scrolled near.
+   - Everything decorative stops for "reduce motion".
+   ========================================================================== */
+
+/* ---------- "live" dots: pulse with a scaled ring instead of a repainted box-shadow ---------- */
+.nx-live {
+  box-shadow: none;
+  animation: none;
+}
+.nx-live::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: rgba(46, 230, 214, 0.5);
+  animation: nx-live-ring 2.2s ease-out infinite;
+  will-change: transform, opacity;
+}
+@keyframes nx-live-ring {
+  0% { transform: scale(1); opacity: 0.75; }
+  70%, 100% { transform: scale(3.1); opacity: 0; }
+}
+
+/* ---------- header light beam: slide a short line (transform) instead of moving a background ---------- */
+.nx-bar::after {
+  right: auto;
+  width: 45%;
+  background: linear-gradient(90deg, transparent, rgba(46, 230, 214, 0.9), rgba(143, 124, 255, 0.9), transparent);
+  background-size: 100% 100%;
+  animation: nx-beam-slide 9s linear infinite;
+  will-change: transform;
+}
+@keyframes nx-beam-slide {
+  from { transform: translateX(-110%); }
+  to { transform: translateX(240%); }
+}
+
+/* ---------- phones & tablets: solid surfaces instead of live blur ---------- */
+@media (max-width: 1023px), (pointer: coarse) {
+  .nx-bar {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background: rgba(3, 10, 23, 0.97);
+  }
+  .wr-mobile-dock {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    background: rgba(4, 13, 30, 0.97) !important;
+  }
+  .nx-glass {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  .lobby-search {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background: rgba(255, 255, 255, 0.09);
+  }
+  /* Slow decorative rotations and floats only cost battery on a phone. */
+  .lobby-orbit-a,
+  .lobby-orbit-b {
+    animation: none;
+  }
+}
+
+/* ---------- long pages: render far-below sections only when they come near ---------- */
+/* (Full-width bands only: content-visibility also clips paint at the box edge.) */
+.lobby-pass-band,
+.wr-sig-explore,
+.lobby-arena,
+.nx-footer {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 900px;
+}
+
+/* ---------- press feedback (feels like a native app) ---------- */
+a,
+button,
+summary,
+[role="button"] {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+.nx-btn,
+.home-dir-tile,
+.home-dir-patient-btn,
+.home-book,
+.wr-mobile-dock-item,
+a.nx-glass,
+button.nx-glass,
+.d3-btn {
+  transition: transform 0.16s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.25s ease, border-color 0.25s ease, background-color 0.25s ease, color 0.2s ease;
+}
+.nx-btn:active,
+.home-dir-tile:active,
+.home-dir-patient-btn:active,
+.home-book:active,
+.wr-mobile-dock-item:active,
+a.nx-glass:active,
+button.nx-glass:active,
+.d3-btn:active {
+  transform: scale(0.97);
+}
+
+/* ---------- smooth page-to-page transitions (Chrome, Edge, Safari 18.2+) ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}
+/* The header and the dock stay put while the page underneath changes. */
+.nx-bar {
+  view-transition-name: nx-header;
+}
+.wr-mobile-dock {
+  view-transition-name: nx-dock;
+}
+::view-transition-old(root) {
+  animation: nx-page-out 0.16s cubic-bezier(0.4, 0, 1, 1) both;
+}
+::view-transition-new(root) {
+  animation: nx-page-in 0.28s cubic-bezier(0, 0, 0.2, 1) both;
+}
+@keyframes nx-page-out {
+  to { opacity: 0; transform: translateY(-6px); }
+}
+@keyframes nx-page-in {
+  from { opacity: 0; transform: translateY(10px); }
+}
+
+/* ---------- sections and cards glide in as they scroll into view ----------
+   Scroll-driven (no JavaScript, runs on the compositor). Content already on screen
+   when the page opens is shown at once; browsers without support simply show it. */
+@supports (animation-timeline: view()) {
+  .home-dir-tile,
+  .home-dir-patient-btn,
+  .home-book,
+  .lobby-news-card,
+  .lobby-news-episode,
+  .nx-glass,
+  [data-nx-reveal] {
+    /* "backwards": once in view the animation lets go, so hover lifts still work;
+       finishes within 170 px of scrolling however tall the card is. */
+    animation: nx-reveal linear backwards;
+    animation-timeline: view();
+    animation-range: entry 0px entry 170px;
+  }
+}
+/* Individual translate/scale properties combine with any transform a card already has. */
+@keyframes nx-reveal {
+  from { opacity: 0; translate: 0 22px; scale: 0.985; }
+  to { opacity: 1; translate: 0 0; scale: 1; }
+}
+
+/* ---------- futuristic polish: holographic card sheen, glowing progress, long lists ----------
+   Everything here moves with transform or opacity only. */
+.nx-holo {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  transition: transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+}
+.nx-holo::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(115deg, transparent 36%, rgba(46, 230, 214, 0.2) 47%, rgba(143, 124, 255, 0.16) 53%, transparent 64%);
+  transform: translateX(-135%);
+  transition: transform 0.85s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+@media (hover: hover) and (pointer: fine) {
+  .nx-holo:hover {
+    transform: translateY(-3px);
+    border-color: rgba(46, 230, 214, 0.55);
+    box-shadow: 0 30px 70px -42px rgba(14, 165, 200, 0.6), 0 0 0 1px rgba(46, 230, 214, 0.3);
+  }
+  .nx-holo:hover::after {
+    transform: translateX(135%);
+  }
+}
+/* A progress bar with a travelling light. */
+.nx-glow-bar {
+  position: relative;
+  overflow: hidden;
+}
+.nx-glow-bar::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 40%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+  animation: nx-glow-slide 2.4s ease-in-out infinite;
+}
+@keyframes nx-glow-slide {
+  from { transform: translateX(-120%); }
+  to { transform: translateX(320%); }
+}
+/* Closed atlas cards far below the screen cost nothing until they come near. */
+.nx-cv {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 92px;
+}
+/* The 3D demo frames repaint on their own and never relayout the page. */
+.s3,
+.s3-view {
+  contain: layout style;
+}
+/* A small live dot for "Guide is here". */
+.nx-ping {
+  position: relative;
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: #2ee6d6;
+}
+.nx-ping::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: rgba(46, 230, 214, 0.6);
+  animation: nx-live-ring 2.2s ease-out infinite;
+}
+
+/* ---------- reduce motion: no movement, instant page changes ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .nx-live::after,
+  .nx-bar::after,
+  .nx-glow-bar::after,
+  .nx-ping::after {
+    animation: none !important;
+  }
+  .nx-holo,
+  .nx-holo::after {
+    transition: none !important;
+  }
+  .nx-holo:hover {
+    transform: none;
+  }
+  ::view-transition-old(root),
+  ::view-transition-new(root),
+  ::view-transition-group(*) {
+    animation: none !important;
+  }
+  .home-dir-tile,
+  .home-dir-patient-btn,
+  .home-book,
+  .lobby-news-card,
+  .lobby-news-episode,
+  .nx-glass,
+  [data-nx-reveal] {
+    animation: none !important;
+  }
+  .nx-btn:active,
+  .home-dir-tile:active,
+  .home-dir-patient-btn:active,
+  .home-book:active,
+  .wr-mobile-dock-item:active,
+  a.nx-glass:active,
+  button.nx-glass:active,
+  .d3-btn:active {
+    transform: none;
+  }
+}
+
+/* ==========================================================================
+   Smooth on every device
+   ========================================================================== */
+
+/* ---------- sections scrolled out of view do not animate (PerfGovernor marks them with data-offscreen) ---------- */
+[data-offscreen],
+[data-offscreen] *,
+[data-offscreen] *::before,
+[data-offscreen] *::after {
+  animation-play-state: paused !important;
+}
+
+/* ---------- "lite" effects: no live blur and no purely decorative loops ----------
+   data-fx="lite" is set before the first paint (lib/perf-mode.ts): automatically on a device that cannot keep up, by the visitor in the
+   footer ("Smooth mode"), or with ?fx=lite in the link. Content, layout and colours do not change; the mini feature demos keep running. */
+html[data-fx="lite"] *,
+html[data-fx="lite"] *::before,
+html[data-fx="lite"] *::after {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+html[data-fx="lite"] .nx-bar {
+  background: rgba(3, 10, 23, 0.97);
+}
+html[data-fx="lite"] .lobby-orbit-a,
+html[data-fx="lite"] .lobby-orbit-b,
+html[data-fx="lite"] .lobby-copy-top::before,
+html[data-fx="lite"] .hw-beam,
+html[data-fx="lite"] .nx-bar::after,
+html[data-fx="lite"] .nx-glow-bar::after,
+html[data-fx="lite"] .nx-live::after,
+html[data-fx="lite"] .nx-ping::after,
+html[data-fx="lite"] .gm-ring-b,
+html[data-fx="lite"] .gm-scan::after,
+html[data-fx="lite"] .gm-tag i,
+html[data-fx="lite"] .gm-badge,
+html[data-fx="lite"] .hbm-scan,
+html[data-fx="lite"] .hbm-dot::before,
+html[data-fx="lite"] .hx-scan,
+html[data-fx="lite"] .hx-hot-ring,
+html[data-fx="lite"] .hdc-card::after,
+html[data-fx="lite"] .rvx-scan,
+html[data-fx="lite"] .rvx-hud-live i,
+html[data-fx="lite"] .lgx-live i,
+html[data-fx="lite"] .lg::before,
+html[data-fx="lite"] .lg-medal,
+html[data-fx="lite"] .lg-medal-ring,
+html[data-fx="lite"] .dc-page .dc-hero::before,
+html[data-fx="lite"] .dc-page .dc-play::before,
+html[data-fx="lite"] .dc-live-dot,
+html[data-fx="lite"] .sc-figure i,
+html[data-fx="lite"] .sc-emergency svg,
+html[data-fx="lite"] .rv-hero::before,
+html[data-fx="lite"] .rv-hero-day i,
+html[data-fx="lite"] .cl-card::before,
+html[data-fx="lite"] .s3-scan {
+  animation: none !important;
+}
+
+/* ---------- short screens: a laptop at 125-150% zoom is only about 500-600 px tall ----------
+   The phone-style dock and the two round buttons would cover a third of it, so they get smaller. */
+@media (max-height: 620px) {
+  .wr-mobile-dock {
+    bottom: 4px;
+    padding: 3px;
+    border-radius: 18px;
+  }
+  .wr-mobile-dock-item {
+    min-height: 40px !important;
+  }
+  .wr-mobile-dock-label {
+    display: none;
+  }
+  body {
+    padding-bottom: calc(60px + env(safe-area-inset-bottom)) !important;
+  }
+  a[aria-label="Chat with WomenRehab on WhatsApp"] {
+    width: 40px;
+    height: 40px;
+    bottom: 64px;
+  }
+  a[aria-label="Chat with WomenRehab on WhatsApp"] svg {
+    width: 22px;
+    height: 22px;
+  }
+  button[aria-label*="WomenRehab AI" i],
+  a[aria-label*="WomenRehab AI" i] {
+    width: 40px;
+    height: 40px;
+    bottom: 112px;
+  }
+}
+@media (min-width: 1024px) and (max-height: 620px) {
+  a[aria-label="Chat with WomenRehab on WhatsApp"] {
+    bottom: 12px;
+  }
+  button[aria-label*="WomenRehab AI" i],
+  a[aria-label*="WomenRehab AI" i] {
+    bottom: 60px;
+  }
+}

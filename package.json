@@ -1,0 +1,47 @@
+{
+  "name": "womenrehab",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "typecheck": "tsc --noEmit",
+    "fetch:formcheck-assets": "node scripts/fetch-formcheck-assets.mjs",
+    "deploy": "node scripts/fetch-formcheck-assets.mjs && opennextjs-cloudflare build && opennextjs-cloudflare deploy",
+    "check:branding": "node scripts/check-branding.mjs",
+    "set-domain": "node scripts/set-domain.mjs"
+  },
+  "dependencies": {
+    "@mediapipe/tasks-vision": "1.2.3",
+    "@opennextjs/cloudflare": "1.20.13",
+    "@supabase/ssr": "^0.5.1",
+    "@supabase/supabase-js": "^2.45.0",
+    "lucide-react": "^0.427.0",
+    "next": "15.5.29",
+    "react": "^19.3.0",
+    "react-dom": "^19.3.0",
+    "three": "^0.180.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.15",
+    "@types/react": "^18.3.3",
+    "@types/react-dom": "^18.3.0",
+    "@types/three": "^0.180.0",
+    "autoprefixer": "^10.4.19",
+    "eslint": "^9.39.1",
+    "eslint-config-next": "15.5.29",
+    "postcss": "^8.5.23",
+    "tailwindcss": "^3.4.7",
+    "typescript": "^5.5.4",
+    "wrangler": "4.156.0"
+  },
+  "overrides": {
+    "glob": "^14.0.2",
+    "minimatch": "^11.0.1",
+    "postcss": "$postcss",
+    "postcss-selector-parser": "^6.1.5",
+    "rimraf": "^6.0.1",
+    "ws": "^8.23.1",
+    "terser": "^5.51.4"
+  }
+}

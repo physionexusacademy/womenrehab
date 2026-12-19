@@ -1,0 +1,261 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-heading: var(--font-display), "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-body: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+  --wr-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --wr-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --wr-duration: 0.28s;
+  --wr-duration-fast: 0.16s;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-white text-navy-900 font-body antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-heading text-navy-800;
+  }
+
+  img,
+  video {
+    max-width: 100%;
+    height: auto;
+  }
+
+  /* Visible focus states for keyboard navigation */
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible,
+  select:focus-visible {
+    outline: 2px solid #01828b;
+    outline-offset: 2px;
+  }
+}
+
+@layer utilities {
+  .container-content {
+    @apply mx-auto max-w-content px-5 sm:px-8 lg:px-10;
+  }
+
+  .section-padding {
+    @apply py-14 sm:py-20;
+  }
+
+  .input {
+    @apply w-full rounded-md border border-grey-300 bg-white px-3.5 py-2.5 text-sm text-navy-800 placeholder:text-navy-300 focus:border-teal-500 focus:outline-none focus:ring-1 focus:ring-teal-500;
+  }
+
+  .label {
+    @apply mb-1.5 block text-sm font-medium text-navy-700;
+  }
+}
+
+/* ============================================================
+   Global motion system — CSS-only, GPU-friendly, no libraries
+   ============================================================ */
+
+/* Soft page content entrance (one-time, lightweight) */
+@keyframes wr-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* (The page itself is no longer faded in: it hid all content at first paint and delayed
+   the main content on busy phones. Page changes animate with view transitions — motion.css.) */
+
+/* Interactive elements feel snappier site-wide */
+a,
+button {
+  transition:
+    color var(--wr-duration-fast) var(--wr-ease),
+    background-color var(--wr-duration-fast) var(--wr-ease),
+    border-color var(--wr-duration-fast) var(--wr-ease),
+    box-shadow var(--wr-duration) var(--wr-ease),
+    transform var(--wr-duration-fast) var(--wr-ease),
+    opacity var(--wr-duration-fast) var(--wr-ease);
+}
+
+/* Cards / feature blocks */
+.group.rounded-3xl,
+.group.rounded-2xl,
+.rounded-2xl.border,
+.rounded-3xl.border {
+  transition:
+    transform var(--wr-duration) var(--wr-ease),
+    box-shadow var(--wr-duration) var(--wr-ease),
+    border-color var(--wr-duration) var(--wr-ease);
+}
+/* A card gets its own compositor layer only while the pointer is on it. (It used to be permanent: on a page with 100 cards that
+   was 100 extra GPU layers, which is what made scrolling heavy on laptops.) */
+.group.rounded-3xl:hover,
+.group.rounded-2xl:hover,
+.rounded-2xl.border:hover,
+.rounded-3xl.border:hover {
+  will-change: transform;
+}
+
+/* Primary teal CTAs */
+a.rounded-full.bg-teal-700,
+button.rounded-full.bg-teal-700 {
+  transition:
+    background-color var(--wr-duration-fast) var(--wr-ease),
+    transform var(--wr-duration-fast) var(--wr-ease),
+    box-shadow var(--wr-duration) var(--wr-ease);
+}
+a.rounded-full.bg-teal-700:hover,
+button.rounded-full.bg-teal-700:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px -12px rgba(4, 90, 88, 0.55);
+}
+a.rounded-full.bg-teal-700:active,
+button.rounded-full.bg-teal-700:active {
+  transform: translateY(0) scale(0.97);
+}
+
+/* Outline / secondary pills */
+a.rounded-full.border.border-teal-200,
+button.rounded-full.border {
+  transition:
+    background-color var(--wr-duration-fast) var(--wr-ease),
+    border-color var(--wr-duration-fast) var(--wr-ease),
+    transform var(--wr-duration-fast) var(--wr-ease),
+    box-shadow var(--wr-duration) var(--wr-ease);
+}
+a.rounded-full.border.border-teal-200:hover {
+  transform: translateY(-1px);
+}
+a.rounded-full.border.border-teal-200:active,
+button.rounded-full.border:active {
+  transform: scale(0.98);
+}
+
+/* Mobile dock — snappy press feedback */
+.wr-mobile-dock-item {
+  transition:
+    color var(--wr-duration-fast) var(--wr-ease),
+    background var(--wr-duration-fast) var(--wr-ease),
+    border-color var(--wr-duration-fast) var(--wr-ease),
+    transform 0.14s var(--wr-ease);
+}
+.wr-mobile-dock-item:active {
+  transform: scale(0.93);
+}
+
+/* Soft lift on real hover devices only */
+@media (hover: hover) and (pointer: fine) {
+  .group.rounded-3xl:hover,
+  .group.rounded-2xl:hover,
+  .rounded-2xl.border:hover,
+  .rounded-3xl.border:hover {
+    transform: translateY(-3px);
+  }
+}
+
+/* Inputs feel polished without lag */
+input,
+textarea,
+select {
+  transition:
+    border-color var(--wr-duration-fast) var(--wr-ease),
+    box-shadow var(--wr-duration-fast) var(--wr-ease);
+}
+
+/* Respect reduced-motion preference site-wide */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  #main-content {
+    animation: none !important;
+  }
+
+  a.rounded-full.bg-teal-700:hover,
+  button.rounded-full.bg-teal-700:hover,
+  a.rounded-full.bg-teal-700:active,
+  button.rounded-full.bg-teal-700:active,
+  .group.rounded-3xl:hover,
+  .group.rounded-2xl:hover,
+  .rounded-2xl.border:hover,
+  .rounded-3xl.border:hover,
+  .wr-mobile-dock-item:active {
+    transform: none !important;
+  }
+}
+
+/* Floating mobile destination dock */
+.wr-mobile-dock{
+  position:fixed;left:12px;right:12px;bottom:calc(8px + env(safe-area-inset-bottom));z-index:80;
+  max-width:590px;margin-inline:auto;padding:7px;border:1px solid rgba(171,208,212,.83);border-radius:24px;
+  background:rgba(255,255,255,.96);box-shadow:0 14px 40px -13px rgba(8,45,67,.28),0 0 0 1px rgba(255,255,255,.7) inset;
+  -webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);
+}
+.wr-mobile-dock-grid{gap:3px}
+.wr-mobile-dock-item{
+  position:relative;min-width:0;min-height:59px;border:1px solid transparent;border-radius:17px;
+  color:#345c70;
+}
+.wr-mobile-dock-icon{width:21px;height:21px;stroke-width:2.1}
+.wr-mobile-dock-label{font-size: 11px;line-height:1.2;font-weight:850;letter-spacing:-.01em}
+.wr-mobile-dock-item.is-active{
+  color:#075a66;background:linear-gradient(140deg,#e5f6f3,#f0fbfc);border-color:#cfebe8;
+  box-shadow:0 4px 10px -9px rgba(0,104,110,.7);
+}
+.wr-mobile-dock-item.is-active::before{
+  content:"";position:absolute;top:-7px;left:31%;right:31%;height:3px;
+  border-radius:999px;background:#08a99d;
+}
+.wr-mobile-dock-item:focus-visible{outline:2px solid #048e95;outline-offset:1px}
+@media(max-width:1023px){body{padding-bottom:calc(104px + env(safe-area-inset-bottom))!important}}
+@media(min-width:1024px){.wr-mobile-dock{display:none}}
+@media(max-width:380px){
+  .wr-mobile-dock{left:7px;right:7px;padding:5px}
+  .wr-mobile-dock-item{min-height:56px}
+  .wr-mobile-dock-label{font-size: 11px}
+}
+/* Skills Lab 3D demonstrations (src/components/skills/Demo3DPlayer.tsx) */
+.d3-btn {
+  display: inline-flex;
+  height: 2.1rem;
+  width: 2.1rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  border: 1px solid rgb(226 232 240);
+  color: rgb(51 65 85);
+  background: #fff;
+}
+.d3-btn:hover { border-color: rgb(94 234 212); color: rgb(15 118 110); }
+.d3-btn.d3-on { background: #0a1f3d; border-color: #0a1f3d; color: #fff; }
+.d3-push { animation: d3-push 1.1s ease-in-out infinite; }
+@keyframes d3-push {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .d3-push { animation: none; }
+}

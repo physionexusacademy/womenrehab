@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Activity, ArrowRight, ClipboardList, Dumbbell, HeartPulse, UserCheck } from "lucide-react";
+import { Activity, ArrowRight, Bot, Camera, ClipboardList, Dumbbell, HeartPulse, UserCheck } from "lucide-react";
 import { HfhShell } from "@/components/hfh/Shell";
 import { T } from "@/components/rehabverse/useLang";
 
@@ -69,6 +69,16 @@ export default function HysteraCare() {
           {li([["Breathing and ankle pumps for circulation", "Circulation ke liye saans aur ankle pumps"], ["Heel slides and seated marching for gentle leg movement", "Naram tangon ki harkat ke liye heel slides aur seated marching"], ["Pelvic tilts for the lower back", "Kamar ke liye pelvic tilts"], ["Later, core and pelvic floor work when cleared", "Baad mein, ijazat milne par core aur pelvic floor ka kaam"]])}
           <div className="hfh-actions"><Link href="/rehabverse/library" className="hfh-btn soft"><T en="Watch them with the 3D guide" ru="3D guide ke saath dekhein" /></Link></div>
         </div>
+      </section>
+
+      <section className="hfh-sec" aria-labelledby="smart">
+        <h2 id="smart"><T en="Camera check and AI helper" ru="Camera check aur AI madadgar" /></h2>
+        <p><T en="Two optional helpers sit beside your therapist. They never replace her or him." ru="Do optional madadgar aap ke therapist ke saath hain. Ye un ki jagah nahi lete." /></p>
+        <div className="hfh-grid">
+          <div className="hfh-card l"><span className="hfh-ico"><Camera size={20} aria-hidden="true" /></span><h3><T en="Camera form check" ru="Camera form check" /></h3><p><T en="On supported exercises such as the bridge and supine marching, your phone camera tracks your movement on your own device and gives gentle cues: slow down, keep your hips level, hold a little longer. It estimates angles; it cannot see inside the body." ru="Bridge aur supine marching jaisi exercises par aap ka phone camera aap ki harkat apne hi device par dekhta hai aur naram hidayat deta hai: aahista, kulhe barabar, thora zyada rukein. Ye andaza lagata hai; jism ke andar nahi dekh sakta." /></p></div>
+          <div className="hfh-card s"><span className="hfh-ico"><Bot size={20} aria-hidden="true" /></span><h3><T en="AI helper" ru="AI madadgar" /></h3><p><T en="It explains an exercise in simple words, helps with your daily check-in and flags worries to your therapist. It never diagnoses or prescribes, and a warning sign stops the programme." ru="Ye exercise saada alfaaz mein samjhata hai, rozana check-in mein madad karta hai aur fikr therapist tak pohanchata hai. Ye diagnosis ya prescription nahi karta, aur khatre ki alamat programme rok deti hai." /></p></div>
+        </div>
+        <p><T en="Both are switched on for you by your clinic after you register." ru="Dono register karne ke baad aap ke liye clinic on karti hai." /></p>
       </section>
 
       <section className="hfh-sec" aria-labelledby="sup">

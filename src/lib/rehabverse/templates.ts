@@ -163,6 +163,17 @@ export const TEMPLATES: ProgrammeTemplate[] = [
     ],
   },
   {
+    id: "hysterectomy-strength", title: "Hystera Care — rebuilding strength (camera-checked)", regions: ["lumbar", "hip"], frequency: "Once a day",
+    goal: "Rebuild hip, back and core strength for everyday life, only after the surgeon has cleared exercise on the floor. Each movement can be checked by the camera for form.",
+    summary: "3 days: knee to chest and supine marching, then the bridge, then the pelvic floor bridge. The optional camera checks your movement and gives gentle cues; your physiotherapist reviews your feedback before the next day opens.",
+    nonStudy: true,
+    days: [
+      { title: "Gentle hips and trunk", note: HYST_NOTE, exercises: [{ id: "diaphragmatic-breathing", sets: 2, reps: 8 }, { id: "knee-to-chest", sets: 2, reps: 6 }, { id: "supine-marching", sets: 2, reps: 8 }] },
+      { title: "The bridge", note: HYST_NOTE, exercises: [{ id: "diaphragmatic-breathing", sets: 2, reps: 8 }, { id: "supine-marching", sets: 2, reps: 10 }, { id: "glute-bridge", sets: 2, reps: 8 }] },
+      { title: "Pelvic floor bridge", note: HYST_NOTE, exercises: [{ id: "glute-bridge", sets: 2, reps: 8 }, { id: "pelvic-floor-bridge", sets: 2, reps: 8 }, { id: "knee-to-chest", sets: 2, reps: 6 }] },
+    ],
+  },
+  {
     id: "women-movement-screen", title: "Women's movement screen (camera)", regions: ["lumbar", "hip"], frequency: "Day 1 and 3 are the screen; day 2 is practice",
     goal: "A short camera-checked screen of trunk and hip control for women: bridge, bird-dog and curl-up. Measures limb angles, hold time and compensation; compare day 1 with day 3.",
     summary: "3 days with the same three movements. The camera reads limb angles, hold time and compensation from the side or feet; it cannot see the pelvic floor or the deep abdominal muscles, so use it together with your hands-on assessment.",

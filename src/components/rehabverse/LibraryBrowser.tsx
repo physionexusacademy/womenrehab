@@ -1,5 +1,6 @@
 "use client";
 
+import { hasFormCheck } from "@/lib/formcheck/ids";
 import dynamic from "next/dynamic";
 import { useEffect, useMemo, useState } from "react";
 import { Clock, Package, Search, X } from "lucide-react";
@@ -102,6 +103,7 @@ export function LibraryBrowser({ initialId, initialRegion }: { initialId?: strin
                   <span className="flex flex-wrap items-center gap-1.5">
                     <span className="rv-chip rv-chip-teal">{t(REGION_LABEL[e.regions[0]]).replace(/ \(.*\)/, "")}</span>
                     {isMckenzie(e) ? <span className="rv-chip">McKenzie</span> : null}
+                    {hasFormCheck(e.id) ? <span className="rv-chip rv-chip-teal">{lang === "ru" ? "Camera check" : "Camera check"}</span> : null}
                   </span>
                   <strong className="mt-1.5 block text-[15px] leading-5 text-navy-800">{t(e.name)}</strong>
                   <span className="mt-0.5 block text-[13px] leading-5 text-slate-500">{t(CATEGORY_LABEL[e.category])}</span>

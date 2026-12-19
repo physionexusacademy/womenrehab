@@ -7,11 +7,11 @@ import { submitAssessmentAction } from "@/app/rehabverse/actions";
 import type { IntakeResult } from "@/app/rehabverse/actions";
 import { INTAKE_DURATION, INTAKE_ONSET, INTAKE_RED_FLAGS, PAIN_WORDS } from "@/lib/rehabverse/intake";
 import { SURGERY_SINCE, SURGERY_TYPES, WOMEN_STAGES, womenLine, type WomenState } from "@/lib/rehabverse/women-intake";
-import { CONCERNS, GENERAL_FLAG_IDS, GOALS, WOMEN_FLAG_IDS } from "@/lib/rehabverse/women-assessment";
+import { CONCERNS, CONDITIONS, GENERAL_FLAG_IDS, GOALS, WOMEN_FLAG_IDS } from "@/lib/rehabverse/women-assessment";
 import { T, useRvLang } from "./useLang";
 
 type Ovaries = "kept" | "removed" | "unsure";
-const STEPS = ["about", "feel", "life", "safety"] as const;
+const STEPS = ["about", "conditions", "feel", "life", "safety"] as const;
 const STAGE_ORDER = ["after_hysterectomy", "after_delivery", "pregnant_1", "pregnant_2", "pregnant_3", "planning", "later", "none"];
 
 function Pill({ on, onClick, children }: { on: boolean; onClick: () => void; children: React.ReactNode }) {
@@ -33,6 +33,7 @@ export default function WomenAssessment({ ageYears: _age }: { ageYears?: number 
   const [w, setW] = useState<WomenState>({ signs: [] });
   const [ovaries, setOvaries] = useState<Ovaries | null>(null);
   const [concerns, setConcerns] = useState<string[]>([]);
+  const [conds, setConds] = useState<string[]>([]);
   const [pain, setPain] = useState<number | null>(null);
   const [duration, setDuration] = useState("");
   const [onset, setOnset] = useState("");
@@ -59,6 +60,7 @@ export default function WomenAssessment({ ageYears: _age }: { ageYears?: number 
       const regions = [...new Set(picked.map((c) => c.region))];
       const symptoms = [...new Set(picked.map((c) => c.symptom))];
       const line = womenLine({ ...w, signs: [] });
+      const condText = CONDITIONS.filter((c) => conds.includes(c.id)).map((c) => c.en).join("; ");
       const ov = ovaries ? `ovaries ${ovaries === "kept" ? "kept" : ovaries === "removed" ? "removed" : "unsure"}` : "";
       const goalText = GOALS.filter((g) => goals.includes(g.id)).map((g) => g.label.en).join("; ");
       const r = await submitAssessmentAction({
@@ -66,7 +68,7 @@ export default function WomenAssessment({ ageYears: _age }: { ageYears?: number 
         regions: regions.length ? regions : ["lumbar", "hip"], symptoms, pain_now: pain ?? 0,
         duration: duration || undefined, onset: onset || (hyst ? "after_surgery" : undefined),
         functional_limitations: goalText ? `Goals: ${goalText}` : undefined,
-        medical_conditions: [line, ov].filter(Boolean).join(" ").slice(0, 900) || undefined,
+        medical_conditions: [line, ov, condText ? `Known conditions: ${condText}.` : ""].filter(Boolean).join(" ").slice(0, 900) || undefined,
         medications: meds || undefined,
         other_symptoms: picked.map((c) => c.label.en).join("; ").slice(0, 900) || undefined,
         own_words: words || undefined,
@@ -123,6 +125,16 @@ export default function WomenAssessment({ ageYears: _age }: { ageYears?: number 
           ) : null}
           {w.stage && w.stage !== "none" ? <div><p className="rv-label"><T en="Has your doctor or surgeon said exercise is fine?" ru="Kya doctor ya surgeon ne kaha hai ke exercise theek hai?" /></p><div className="flex flex-wrap gap-2">
             {([["yes", "Yes", "Haan"], ["no", "Not yet", "Abhi nahi"], ["unsure", "Not sure", "Pata nahi"]] as const).map(([id, en, ru]) => <Pill key={id} on={w.doctor === id} onClick={() => setW({ ...w, doctor: id })}>{lang === "ru" ? ru : en}</Pill>)}</div></div> : null}
+        </div>
+      ) : null}
+
+      {step === "conditions" ? (
+        <div className="space-y-4">
+          <h1 className="font-heading text-2xl font-bold text-navy-800"><T en="Conditions you already know about" ru="Woh conditions jo aap pehle se jaanti hain" /></h1>
+          <p className="text-[14px] text-slate-600"><T en="Tick any that apply, or none. This only helps your physiotherapist choose safely." ru="Jo theek ho tick karein, ya koi nahi. Is se physiotherapist ko mehfooz intekhab mein madad milti hai." /></p>
+          <div className="grid gap-2 sm:grid-cols-2">{CONDITIONS.map((c) => <Card key={c.id} on={conds.includes(c.id)} onClick={() => toggle(conds, setConds, c.id)}>{c.label[lang]}</Card>)}</div>
+          {conds.some((c) => ["pelvic_pain", "intimacy_pain"].includes(c)) ? <p className="rounded-xl bg-amber-50 p-3 text-[13.5px] leading-6 text-amber-950"><T en="With pelvic pain or pain with intercourse your physiotherapist will check you before any squeezing exercises. Relaxation exercises often suit better." ru="Pelvic dard ya ta'alluq mein dard ho to squeeze exercises se pehle physiotherapist aap ko check karenge. Aksar relaxation exercises behtar hoti hain." /></p> : null}
+          {conds.includes("spine_fracture") || conds.includes("osteoporosis") ? <p className="rounded-xl bg-amber-50 p-3 text-[13.5px] leading-6 text-amber-950"><T en="Your physiotherapist will avoid bending forward under load and high-impact moves unless your clinician clears them." ru="Aap ke physiotherapist bojh ke saath aage jhukne aur zor wali harkaton se parhez karenge jab tak clinician ijazat na de." /></p> : null}
         </div>
       ) : null}
 

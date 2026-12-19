@@ -28,13 +28,19 @@ export const WOMEN_COLLECTIONS: WomenCollection[] = [
     id: "pelvic-relax", label: { en: "Pelvic pain and relaxation", ru: "Pelvic dard aur dheela karna" },
     blurb: { en: "Soften and lengthen a tight or painful pelvic floor and hips with slow breathing and gentle positions. No squeezing.", ru: "Tight ya dardnaak pelvic floor aur kulhon ko aahista saans aur naram positions se dheela karein. Squeeze nahi." },
     caution: { en: "Pelvic pain that is new, severe or unexplained, or pain with intercourse, needs a medical and physiotherapy assessment. These exercises support that care; they do not replace it.", ru: "Naya, shadeed ya be-wajah pelvic dard, ya ta'alluq mein dard ke liye medical aur physiotherapy assessment zaroori hai. Ye exercises us ka saath deti hain, uski jagah nahi." },
-    ids: ["pelvic-floor-relax-lying", "pelvic-floor-relax-sitting", "diaphragmatic-breathing", "happy-baby", "lying-butterfly", "child-pose-rock-back", "deep-squat-hold", "cat-camel", "knee-rock", "figure-4-stretch"],
+    ids: ["pelvic-floor-relax-lying", "pelvic-floor-relax-sitting", "pelvic-comfort-breathing", "diaphragmatic-breathing", "happy-baby", "lying-butterfly", "child-pose-rock-back", "deep-squat-hold", "cat-camel", "knee-rock", "figure-4-stretch"],
   },
   {
     id: "bowel", label: { en: "Bowel habits", ru: "Pakhane ki aadat" },
     blurb: { en: "Posture and breathing that help the bowel empty without straining.", ru: "Aisi posture aur saans jo bina zor lagaye pakhana nikalne mein madad karein." },
     caution: { en: "Blood in the stool, unexplained weight loss, or a lasting change in bowel habit needs a doctor first.", ru: "Pakhane mein khoon, be-wajah wazan kam hona, ya aadat mein lambi tabdeeli ho to pehle doctor ko dikhayein." },
-    ids: ["toilet-posture-belly-breathing", "diaphragmatic-breathing", "pelvic-floor-relax-lying", "child-pose-rock-back", "knee-to-chest", "knee-rock"],
+    ids: ["toilet-posture-belly-breathing", "abdominal-self-massage", "diaphragmatic-breathing", "pelvic-floor-relax-lying", "child-pose-rock-back", "knee-to-chest", "knee-rock"],
+  },
+  {
+    id: "scar", label: { en: "Caesarean and scar care", ru: "Caesarean aur scar ki dekh-bhal" },
+    blurb: { en: "Gentle scar touch and mobility after the wound has fully healed, with trunk and hip movement.", ru: "Zakhm poori tarah bharne ke baad scar ka naram chhuna aur harkat, saath trunk aur kulhon ki harkat." },
+    caution: { en: "Never touch or massage an open, infected or unhealed wound. Fever, more redness, discharge or growing pain needs medical review.", ru: "Khule, infected ya na bhare zakhm ko kabhi na chhuein. Bukhar, zyada laali, discharge ya barhta dard ho to medical review karwayein." },
+    ids: ["scar-gentle-touch", "diaphragmatic-breathing", "pelvic-tilt", "knee-to-chest", "glute-bridge", "belly-draw-in"],
   },
   {
     id: "core-back", label: { en: "Core and back", ru: "Core aur kamar" },

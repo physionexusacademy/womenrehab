@@ -32,5 +32,24 @@ export const GOALS: { id: string; label: Bi }[] = [
 ];
 
 /** Women-specific warning signs, as database flag ids, then the general ones that matter for her. */
-export const WOMEN_FLAG_IDS = ["wf_bleeding", "wf_wound", "wf_urine", "wf_bulge", "wf_pregnancy"] as const;
+export const WOMEN_FLAG_IDS = ["wf_bleeding", "wf_wound", "wf_urine", "wf_bulge", "wf_pregnancy", "wf_pm_bleeding", "wf_uti", "wf_stool_blood", "wf_arm_swelling", "wf_pelvic_pain"] as const;
 export const GENERAL_FLAG_IDS = ["rf_dvt", "rf_chest", "rf_bladder", "rf_cardiac_exercise_unsafe", "rf_falls_blackouts"] as const;
+
+/** Conditions she may already know about (tick any). The physiotherapist reads them with everything else; none of them is a diagnosis made here. */
+export const CONDITIONS: { id: string; label: Bi; en: string }[] = [
+  { id: "prolapse", label: { en: "Pelvic organ prolapse (a bulge or dropping feeling)", ru: "Pelvic organ prolapse (ubhaar ya neeche girne ka ehsaas)" }, en: "pelvic organ prolapse" },
+  { id: "pelvic_pain", label: { en: "Long-lasting pelvic pain", ru: "Pelvic ka lamba dard" }, en: "chronic pelvic pain" },
+  { id: "intimacy_pain", label: { en: "Pain with intercourse", ru: "Ta'alluq mein dard" }, en: "pain with intercourse" },
+  { id: "endometriosis", label: { en: "Endometriosis or very painful periods", ru: "Endometriosis ya bohat dardnaak periods" }, en: "endometriosis or severe period pain" },
+  { id: "pcos", label: { en: "PCOS", ru: "PCOS" }, en: "PCOS" },
+  { id: "osteoporosis", label: { en: "Osteoporosis or low bone density", ru: "Osteoporosis ya haddiyon ki kam density" }, en: "osteoporosis or low bone density" },
+  { id: "spine_fracture", label: { en: "A broken bone in my spine", ru: "Reerh ki haddi mein fracture" }, en: "previous spinal fracture" },
+  { id: "menopause", label: { en: "Menopause or perimenopause", ru: "Menopause ya perimenopause" }, en: "menopause or perimenopause" },
+  { id: "knee_oa", label: { en: "Knee arthritis", ru: "Ghutne ka arthritis" }, en: "knee osteoarthritis" },
+  { id: "breast_surgery", label: { en: "Breast or lymph node surgery or radiotherapy", ru: "Breast ya lymph node ki surgery ya radiotherapy" }, en: "breast or lymph node surgery or radiotherapy" },
+  { id: "lymphoedema", label: { en: "Arm swelling (lymphoedema)", ru: "Bazu ki sooj (lymphoedema)" }, en: "arm lymphoedema" },
+  { id: "carpal", label: { en: "Tingling or numb hands", ru: "Haathon mein jhunjhuni ya sunn-pan" }, en: "tingling or numb hands (carpal tunnel)" },
+  { id: "constipation", label: { en: "Long-term constipation", ru: "Lamba qabz" }, en: "long-term constipation" },
+  { id: "diastasis", label: { en: "Tummy separation after pregnancy (diastasis recti)", ru: "Hamal ke baad pait ka alag hona (diastasis recti)" }, en: "diastasis recti" },
+  { id: "scar", label: { en: "A caesarean or abdominal scar that is sore or tight", ru: "Caesarean ya pait ka nishan jo dukhta ya khinchta hai" }, en: "sore or tight caesarean or abdominal scar" },
+];

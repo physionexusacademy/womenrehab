@@ -26,6 +26,14 @@ const WOMEN_NOTE = "Breathe out as you squeeze and lift gently; never hold your 
 
 const HYST_NOTE = "After a hysterectomy your surgeon decides when each step may start. Do not lift, strain or push down, and breathe out as you move. Stop and contact your surgeon or doctor today for fever, a wound that is red, leaking or opening, foul-smelling discharge, heavy bleeding, a hot swollen calf, chest pain or breathlessness.";
 
+
+const PELVIC_RELAX_NOTE = "Let everything soften; never push, bear down or squeeze. Stop and tell your physiotherapist about new or worsening pain, bleeding, fever or burning when passing urine. If pain with intercourse or pelvic pain is new or severe, see your doctor first.";
+const PROLAPSE_NOTE = "Breathe out on every effort and never hold your breath or bear down. Squeeze exercises are only for the stage and symptoms your physiotherapist has assessed. Stop and tell us about new bleeding, a bigger bulge, burning when passing urine or severe pain.";
+const PREGNANCY_NOTE = "Only with your doctor's or midwife's agreement. After the first trimester avoid lying flat on your back for long: use side-lying or sitting as your clinician advises. Stop and get urgent help for bleeding, fluid leaking, chest pain, severe breathlessness or a painful swollen calf.";
+const BONE_NOTE = "If you have had a spinal fracture or have very high fracture risk, avoid bending forward under load and high-impact moves unless your clinician clears them. Hold a firm support for standing exercises and stop if you feel dizzy.";
+const ARM_NOTE = "Only after your surgeon or lymphoedema team allows. Gentle movement only, no weights. New rapid swelling, redness, warmth, fever or sudden arm pain needs medical review the same day.";
+const SCREEN_NOTE = "Exercise helps but does not cure underlying disease. Keep seeing your doctor. Stop and report chest pain, fainting, breathlessness or a painful swollen calf.";
+
 export const TEMPLATES: ProgrammeTemplate[] = [
   {
     id: "low-back-gentle", title: "Low back — gentle start", regions: ["lumbar", "hip"], frequency: "Once a day",
@@ -171,6 +179,145 @@ export const TEMPLATES: ProgrammeTemplate[] = [
       { title: "Gentle hips and trunk", note: HYST_NOTE, exercises: [{ id: "diaphragmatic-breathing", sets: 2, reps: 8 }, { id: "knee-to-chest", sets: 2, reps: 6 }, { id: "supine-marching", sets: 2, reps: 8 }] },
       { title: "The bridge", note: HYST_NOTE, exercises: [{ id: "diaphragmatic-breathing", sets: 2, reps: 8 }, { id: "supine-marching", sets: 2, reps: 10 }, { id: "glute-bridge", sets: 2, reps: 8 }] },
       { title: "Pelvic floor bridge", note: HYST_NOTE, exercises: [{ id: "glute-bridge", sets: 2, reps: 8 }, { id: "pelvic-floor-bridge", sets: 2, reps: 8 }, { id: "knee-to-chest", sets: 2, reps: 6 }] },
+    ],
+  },
+  {
+    id: "pelvic-relaxation", title: "Pelvic pain and relaxation: first 4 days", regions: ["lumbar", "hip"], frequency: "Once a day",
+    goal: "Soften and lengthen a tight or painful pelvic floor and hips, with slow breathing and gentle positions (no squeezing).",
+    summary: "4 days: breathing and relaxation lying, then the happy baby and butterfly, then sitting relaxation and a supported squat.",
+    nonStudy: true,
+    days: [
+      { title: "Breathe and soften", note: PELVIC_RELAX_NOTE, exercises: [{ id: "diaphragmatic-breathing", sets: 2, reps: 8 }, { id: "pelvic-floor-relax-lying", sets: 2, reps: 10 }] },
+      { title: "Open the hips gently", note: PELVIC_RELAX_NOTE, exercises: [{ id: "pelvic-floor-relax-lying", sets: 2, reps: 10 }, { id: "lying-butterfly", sets: 2, hold: 30 }, { id: "child-pose-rock-back", sets: 2, reps: 8 }] },
+      { title: "Happy baby", note: PELVIC_RELAX_NOTE, exercises: [{ id: "pelvic-comfort-breathing", sets: 1, reps: 1 }, { id: "happy-baby", sets: 2, hold: 30 }, { id: "knee-rock", sets: 2, reps: 8 }] },
+      { title: "Sitting and squatting softly", note: PELVIC_RELAX_NOTE, exercises: [{ id: "pelvic-floor-relax-sitting", sets: 2, reps: 10 }, { id: "deep-squat-hold", sets: 2, hold: 20 }, { id: "cat-camel", sets: 2, reps: 8 }] },
+    ],
+  },
+  {
+    id: "prolapse-support", title: "Pelvic organ prolapse: supervised support, first 4 days", regions: ["lumbar", "hip"], frequency: "Once a day",
+    goal: "Learn to manage pressure and support the pelvic floor for suitable early prolapse, with breathing and exhale-on-effort practice.",
+    summary: "4 days: breathing and relaxation, then pelvic floor lifts, the Knack and standing up with a breath out. Suitable only for the stage your physiotherapist has assessed.",
+    nonStudy: true,
+    days: [
+      { title: "Breathe and find the muscle", note: PROLAPSE_NOTE, exercises: [{ id: "diaphragmatic-breathing", sets: 2, reps: 8 }, { id: "pelvic-floor-lying", sets: 2, reps: 8 }] },
+      { title: "Hold and count", note: PROLAPSE_NOTE, exercises: [{ id: "pelvic-floor-relax-lying", sets: 2, reps: 8 }, { id: "kegel-hold-and-count", sets: 2, reps: 8, hold: 5 }] },
+      { title: "Use it when you move", note: PROLAPSE_NOTE, exercises: [{ id: "exhale-on-effort-sit-to-stand", sets: 2, reps: 8 }, { id: "the-knack", sets: 2, reps: 6 }] },
+      { title: "Bridge and stand", note: PROLAPSE_NOTE, exercises: [{ id: "pelvic-floor-bridge", sets: 2, reps: 8 }, { id: "kegel-standing", sets: 2, reps: 8, hold: 5 }, { id: "exhale-on-effort-sit-to-stand", sets: 2, reps: 8 }] },
+    ],
+  },
+  {
+    id: "diastasis-start", title: "Tummy separation (diastasis recti): first 4 days", regions: ["lumbar", "hip"], frequency: "Once a day",
+    goal: "Rebuild deep tummy control after pregnancy with breathing, gentle activation and progressive trunk work.",
+    summary: "4 days: breathing and belly draw-in, then heel slides and marching, then bridges, then dead bug and bird-dog. Stop any exercise that makes the tummy dome.",
+    nonStudy: true,
+    days: [
+      { title: "Breathe and draw in", note: PELVIC_RELAX_NOTE, exercises: [{ id: "diaphragmatic-breathing", sets: 2, reps: 8 }, { id: "belly-draw-in", sets: 2, reps: 8, hold: 5 }] },
+      { title: "Slide and march", note: PELVIC_RELAX_NOTE, exercises: [{ id: "belly-draw-in", sets: 2, reps: 8, hold: 5 }, { id: "heel-slide", sets: 2, reps: 8 }, { id: "supine-marching", sets: 2, reps: 8 }] },
+      { title: "Bridge", note: PELVIC_RELAX_NOTE, exercises: [{ id: "belly-draw-in", sets: 2, reps: 8, hold: 5 }, { id: "glute-bridge", sets: 2, reps: 8 }, { id: "supine-marching", sets: 2, reps: 10 }] },
+      { title: "Dead bug and bird-dog", note: PELVIC_RELAX_NOTE, exercises: [{ id: "belly-draw-in", sets: 2, reps: 8, hold: 5 }, { id: "dead-bug", sets: 2, reps: 6 }, { id: "bird-dog", sets: 2, reps: 6 }] },
+    ],
+  },
+  {
+    id: "pregnancy-comfort", title: "Pregnancy: comfort for back and pelvis, first 3 days", regions: ["lumbar", "hip"], frequency: "Once a day",
+    goal: "Ease back and pelvic girdle strain with gentle movement in positions that suit pregnancy.",
+    summary: "3 days: side-lying and all-fours movement, breathing, then hips and legs standing.",
+    nonStudy: true,
+    days: [
+      { title: "Breathe and move", note: PREGNANCY_NOTE, exercises: [{ id: "cat-camel", sets: 2, reps: 8 }, { id: "kegel-side-lying", sets: 2, reps: 8, hold: 5 }] },
+      { title: "Side-lying hips", note: PREGNANCY_NOTE, exercises: [{ id: "clamshell", sets: 2, reps: 10 }, { id: "cat-camel", sets: 2, reps: 8 }, { id: "child-pose-rock-back", sets: 2, reps: 8 }] },
+      { title: "Standing strength", note: PREGNANCY_NOTE, exercises: [{ id: "standing-hip-abduction", sets: 2, reps: 10 }, { id: "wall-squat", sets: 2, reps: 8 }, { id: "sit-to-stand", sets: 2, reps: 8 }] },
+    ],
+  },
+  {
+    id: "bowel-habits", title: "Constipation and bowel habits: first 3 days", regions: ["lumbar", "hip"], frequency: "Once a day",
+    goal: "Easier bowel emptying with posture, breathing and relaxation.",
+    summary: "3 days: toilet posture and belly breathing, relaxation, and gentle movement.",
+    nonStudy: true,
+    days: [
+      { title: "Posture and breath", note: SCREEN_NOTE, exercises: [{ id: "toilet-posture-belly-breathing", sets: 1, reps: 10 }, { id: "diaphragmatic-breathing", sets: 2, reps: 8 }] },
+      { title: "Relax and stretch", note: SCREEN_NOTE, exercises: [{ id: "pelvic-floor-relax-lying", sets: 2, reps: 10 }, { id: "child-pose-rock-back", sets: 2, reps: 8 }, { id: "knee-to-chest", sets: 2, reps: 6 }] },
+      { title: "Add a gentle massage", note: SCREEN_NOTE, exercises: [{ id: "abdominal-self-massage", sets: 1, reps: 1 }, { id: "toilet-posture-belly-breathing", sets: 1, reps: 10 }, { id: "knee-rock", sets: 2, reps: 8 }] },
+    ],
+  },
+  {
+    id: "bone-health-start", title: "Menopause and bone health: first 4 days", regions: ["lumbar", "hip"], frequency: "3 times a week",
+    goal: "Strength, balance and gentle weight-bearing to protect muscle and bone and lower the risk of falls.",
+    summary: "4 days: sit-to-stand and heel work, then squats and steps, then balance, then back extension and bird-dog.",
+    nonStudy: true,
+    days: [
+      { title: "Stand up and heels", note: BONE_NOTE, exercises: [{ id: "sit-to-stand", sets: 2, reps: 8 }, { id: "heel-drops", sets: 2, reps: 10 }] },
+      { title: "Squat and step", note: BONE_NOTE, exercises: [{ id: "mini-squat", sets: 2, reps: 8 }, { id: "step-up", sets: 2, reps: 8 }, { id: "heel-drops", sets: 2, reps: 10 }] },
+      { title: "Balance", note: BONE_NOTE, exercises: [{ id: "tandem-stance", sets: 2, hold: 20 }, { id: "single-leg-stance", sets: 2, hold: 15 }, { id: "sit-to-stand", sets: 2, reps: 10 }] },
+      { title: "Back and hips", note: BONE_NOTE, exercises: [{ id: "prone-back-extension", sets: 2, reps: 8 }, { id: "bird-dog", sets: 2, reps: 6 }, { id: "heel-drops", sets: 2, reps: 10 }] },
+    ],
+  },
+  {
+    id: "pcos-fitness", title: "Weight, PCOS and fitness: first 4 days", regions: ["lumbar", "hip"], frequency: "3 times a week",
+    goal: "Build steady activity and strength to support metabolic health.",
+    summary: "4 days: marching, stands and squats, steps and rows, then a full circuit. Add walking on other days toward 150 minutes a week if your doctor agrees.",
+    nonStudy: true,
+    days: [
+      { title: "March and stand", note: SCREEN_NOTE, exercises: [{ id: "marching", sets: 2, reps: 20 }, { id: "sit-to-stand", sets: 2, reps: 10 }] },
+      { title: "Squat and bridge", note: SCREEN_NOTE, exercises: [{ id: "mini-squat", sets: 2, reps: 10 }, { id: "glute-bridge", sets: 2, reps: 10 }, { id: "marching", sets: 2, reps: 20 }] },
+      { title: "Steps and row", note: SCREEN_NOTE, exercises: [{ id: "step-up", sets: 2, reps: 10 }, { id: "seated-band-row", sets: 2, reps: 10 }, { id: "sit-to-stand", sets: 2, reps: 10 }] },
+      { title: "Circuit", note: SCREEN_NOTE, exercises: [{ id: "goblet-squat", sets: 2, reps: 8 }, { id: "bird-dog", sets: 2, reps: 8 }, { id: "step-up", sets: 2, reps: 10 }, { id: "marching", sets: 2, reps: 20 }] },
+    ],
+  },
+  {
+    id: "knee-arthritis-start", title: "Knee arthritis: first 4 days", regions: ["knee", "hip"], frequency: "Once a day",
+    goal: "Leg and hip strength, stairs and balance to ease knee pain and improve walking.",
+    summary: "4 days: quad sets and leg raises, then sit-to-stand and squats, then steps and hips.",
+    nonStudy: true,
+    days: [
+      { title: "Wake up the thigh", note: SCREEN_NOTE, exercises: [{ id: "quad-set", sets: 2, reps: 10, hold: 5 }, { id: "short-arc-quad", sets: 2, reps: 10 }, { id: "straight-leg-raise", sets: 2, reps: 8 }] },
+      { title: "Stand up", note: SCREEN_NOTE, exercises: [{ id: "sit-to-stand", sets: 2, reps: 8 }, { id: "mini-squat", sets: 2, reps: 8 }] },
+      { title: "Wall and hips", note: SCREEN_NOTE, exercises: [{ id: "wall-squat", sets: 2, reps: 8 }, { id: "clamshell", sets: 2, reps: 10 }, { id: "terminal-knee-extension", sets: 2, reps: 10 }] },
+      { title: "Steps", note: SCREEN_NOTE, exercises: [{ id: "step-up", sets: 2, reps: 8 }, { id: "standing-hip-abduction", sets: 2, reps: 10 }, { id: "sit-to-stand", sets: 2, reps: 10 }] },
+    ],
+  },
+  {
+    id: "arm-care-after-breast-surgery", title: "Arm care after breast surgery: first 3 days", regions: ["shoulder"], frequency: "Once or twice a day",
+    goal: "Gentle arm and shoulder movement and breathing after breast or lymph node surgery.",
+    summary: "3 days: arm pumps and breathing, then pendulum and wand movement, then wall angels. Only as the surgeon or lymphoedema team allows.",
+    nonStudy: true,
+    days: [
+      { title: "Pump and breathe", note: ARM_NOTE, exercises: [{ id: "arm-pumps-raised", sets: 2, reps: 10 }, { id: "diaphragmatic-breathing", sets: 2, reps: 8 }] },
+      { title: "Swing and slide", note: ARM_NOTE, exercises: [{ id: "arm-pumps-raised", sets: 2, reps: 10 }, { id: "codman-pendulum", sets: 2, reps: 10 }, { id: "wand-flexion", sets: 2, reps: 8 }] },
+      { title: "Reach", note: ARM_NOTE, exercises: [{ id: "wand-flexion", sets: 2, reps: 8 }, { id: "wall-angel", sets: 2, reps: 8 }, { id: "shoulder-blade-squeeze", sets: 2, reps: 8 }] },
+    ],
+  },
+  {
+    id: "hands-in-pregnancy", title: "Hands in pregnancy: tingling and numbness, 3 days", regions: ["elbow_hand"], frequency: "Twice a day",
+    goal: "Gentle hand and nerve gliding for tingling or numbness, with a neutral wrist at night.",
+    summary: "3 days: tendon glides, nerve glides and wrist stretches. Do not force a glide into tingling.",
+    nonStudy: true,
+    days: [
+      { title: "Tendon glides", note: PREGNANCY_NOTE, exercises: [{ id: "tendon-glides", sets: 2, reps: 8 }] },
+      { title: "Glides and stretches", note: PREGNANCY_NOTE, exercises: [{ id: "tendon-glides", sets: 2, reps: 8 }, { id: "median-nerve-glide", sets: 2, reps: 6 }, { id: "wrist-flexor-stretch", sets: 2, hold: 20 }] },
+      { title: "Stretch both ways", note: PREGNANCY_NOTE, exercises: [{ id: "wrist-flexor-stretch", sets: 2, hold: 20 }, { id: "wrist-extensor-stretch", sets: 2, hold: 20 }, { id: "median-nerve-glide", sets: 2, reps: 6 }] },
+    ],
+  },
+  {
+    id: "endometriosis-pain-coping", title: "Endometriosis and pelvic pain: coping and movement, 4 days", regions: ["lumbar", "hip"], frequency: "Once a day",
+    goal: "Pain coping with relaxation, breathing and graded gentle movement.",
+    summary: "4 days: breathing and relaxation, hip opening, gentle mobility, then easy marching. Pelvic pain that is new or severe needs medical review.",
+    nonStudy: true,
+    days: [
+      { title: "Breathe and relax", note: PELVIC_RELAX_NOTE, exercises: [{ id: "diaphragmatic-breathing", sets: 2, reps: 8 }, { id: "pelvic-comfort-breathing", sets: 1, reps: 1 }] },
+      { title: "Open the hips", note: PELVIC_RELAX_NOTE, exercises: [{ id: "pelvic-floor-relax-lying", sets: 2, reps: 10 }, { id: "lying-butterfly", sets: 2, hold: 30 }, { id: "happy-baby", sets: 2, hold: 30 }] },
+      { title: "Gentle mobility", note: PELVIC_RELAX_NOTE, exercises: [{ id: "cat-camel", sets: 2, reps: 8 }, { id: "child-pose-rock-back", sets: 2, reps: 8 }, { id: "knee-rock", sets: 2, reps: 8 }] },
+      { title: "Easy activity", note: PELVIC_RELAX_NOTE, exercises: [{ id: "pelvic-floor-relax-sitting", sets: 2, reps: 10 }, { id: "marching", sets: 2, reps: 15 }, { id: "cat-camel", sets: 2, reps: 8 }] },
+    ],
+  },
+  {
+    id: "scar-care-start", title: "Caesarean scar care: first 3 days", regions: ["lumbar", "hip"], frequency: "Once a day",
+    goal: "After the wound has fully healed and your clinician agrees: gentle scar touch with trunk and hip movement.",
+    summary: "3 days: breathing and gentle touch, then tilts and knee-to-chest, then bridges.",
+    nonStudy: true,
+    days: [
+      { title: "Breathe and touch", note: PELVIC_RELAX_NOTE, exercises: [{ id: "scar-gentle-touch", sets: 1, reps: 1 }, { id: "diaphragmatic-breathing", sets: 2, reps: 8 }] },
+      { title: "Tilt and fold", note: PELVIC_RELAX_NOTE, exercises: [{ id: "scar-gentle-touch", sets: 1, reps: 1 }, { id: "pelvic-tilt", sets: 2, reps: 8 }, { id: "knee-to-chest", sets: 2, reps: 6 }] },
+      { title: "Bridge", note: PELVIC_RELAX_NOTE, exercises: [{ id: "scar-gentle-touch", sets: 1, reps: 1 }, { id: "glute-bridge", sets: 2, reps: 8 }, { id: "belly-draw-in", sets: 2, reps: 8, hold: 5 }] },
     ],
   },
   {

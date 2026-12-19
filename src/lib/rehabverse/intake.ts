@@ -79,6 +79,11 @@ export const INTAKE_RED_FLAGS: (Option & { level: "emergency" | "urgent" })[] = 
   { id: "wf_urine", level: "urgent", label: { en: "Burning or blood when passing urine", ru: "Peshab mein jalan ya khoon" } },
   { id: "wf_bulge", level: "urgent", label: { en: "A bulge or a heavy dragging feeling down below", ru: "Neeche ubhaar ya bhaari khinchao ka ehsaas" } },
   { id: "wf_pregnancy", level: "emergency", label: { en: "In pregnancy: severe headache, blurred vision or sudden swelling", ru: "Hamal mein: shadeed sar dard, dhundla nazar ya achanak sooj" } },
+  { id: "wf_pm_bleeding", level: "urgent", label: { en: "Vaginal bleeding after menopause, or new bleeding between periods", ru: "Menopause ke baad vaginal bleeding, ya periods ke darmiyan nayi bleeding" } },
+  { id: "wf_uti", level: "urgent", label: { en: "Repeated urine infections (three or more in a year)", ru: "Baar baar peshab ki infection (saal mein teen ya zyada)" } },
+  { id: "wf_stool_blood", level: "urgent", label: { en: "Blood in your stool, or a lasting change in bowel habit, or weight loss you cannot explain", ru: "Pakhane mein khoon, ya aadat mein lambi tabdeeli, ya be-wajah wazan kam hona" } },
+  { id: "wf_arm_swelling", level: "urgent", label: { en: "Sudden swelling, redness or warmth of an arm or breast after surgery", ru: "Surgery ke baad bazu ya chhaati mein achanak sooj, laali ya garmi" } },
+  { id: "wf_pelvic_pain", level: "emergency", label: { en: "Sudden severe pain in the lower tummy or pelvis", ru: "Nichle pait ya pelvis mein achanak shadeed dard" } },
 ];
 
 /** Safety questions asked after each exercise day and at each recovery check-in. */
